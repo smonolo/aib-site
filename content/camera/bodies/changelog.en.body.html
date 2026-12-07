@@ -1,201 +1,70 @@
 <h1>Changelog: AIB Camera</h1>
-<h2>1.3.1 (10 November 2026)</h2>
+<h2>1.3.0 (7 December 2026)</h2>
 <ul>
-  <li>
-    <strong>Android / zoom:</strong> 1× / 2× / 4× chips use expo-camera’s linear
-    mapping (<code>zoom</code> 0–1 × an assumed ~8× device max), so 2× and 4× no
-    longer look like 1× / ~2× on typical devices.
-  </li>
-  <li>
-    <strong>iOS / zoom:</strong> mapping aligned to expo-camera’s exponential
-    curve; zoom logic extracted into <code>useCameraZoom</code>.
-  </li>
-  <li>
-    <strong>Map:</strong> simplified Leaflet/WebView; HOT tiles with a larger
-    keep-buffer, load-after-zoom, and retry; fewer GPS injects while panning.
-  </li>
-  <li>Map button label <strong>Maps</strong> (was “Open in Maps”).</li>
-  <li>
-    Tab bar uses dark frosted glass (blur + dark wash, light icons); on Android
-    below API 31, opaque wash only (no unstable native blur).
-  </li>
-  <li>
-    Photos gallery: within each day, captures sort newest → oldest (latest shot
-    top-left); map “Save as photo” stamps the save time, not a stale GPS tick.
-  </li>
-</ul>
-<h2>1.3.0 (8 November 2026)</h2>
-<ul>
-  <li>
-    <strong>Video</strong> on Camera: Photo / Video toggle, clips up to
-    <strong>60 s</strong> with optional microphone (muted if mic is denied).
-  </li>
-  <li>
-    Stamp burned into the MP4 (same layout as photos) after stop; if overlay
-    fails, the unstamped clip is kept (needs a native rebuild with Nitro /
-    video-pipeline).
-  </li>
-  <li>
-    Gallery and viewer: JPEG poster (frame or placeholder) + Video badge, in-app
-    playback, share/delete MP4 like photos.
-  </li>
-  <li>
-    Permissions: microphone and video media-library access; fresh native rebuild
-    required.
-  </li>
+<li><strong>Camera / zoom:</strong> compact zoom menu next to the shutter (shows the live factor above 2×); on <strong>Android</strong>, 1× / 2× / 4× chips use <code>expo-camera</code>’s linear mapping (<code>zoom</code> 0–1 × an assumed ~8× device max) so 2× and 4× no longer look like 1× / ~2×; on <strong>iOS</strong>, mapping aligned to <code>expo-camera</code>’s exponential curve and zoom logic extracted into <code>useCameraZoom</code>.</li>
+<li><strong>Map:</strong> simplified Leaflet/WebView; HOT tiles with a larger keep-buffer, load-after-zoom, and retry; fewer GPS injects while panning; button label <strong>Maps</strong> (was “Open in Maps”); map “Save as photo” stamps the save time instead of a stale GPS tick.</li>
+<li><strong>Tab bar:</strong> dark frosted glass capsule (blur + dark wash, light icons); on Android below API 31, opaque wash only (no unstable native blur).</li>
+<li><strong>Photos gallery:</strong> within each day, captures sort newest → oldest (latest shot top-left), matching the viewer.</li>
+<li><strong>Stability / memory:</strong> explicit disposal of native Skia objects after each photo stamp.</li>
 </ul>
 <h2>1.2.2 (8 November 2026)</h2>
 <ul>
-  <li>
-    <strong>Current wind</strong> on the stamp (Camera and Map): speed and
-    direction from Open-Meteo for the effective point (Me or Aimed).
-  </li>
-  <li>
-    <strong>Wind</strong> toggle in Stamp settings; local cache; omitted
-    offline; shutter never waits on the network request.
-  </li>
-  <li>
-    Altitude on the stamp without the “a.s.l.” / «s.l.m.» suffix (meters only).
-  </li>
-  <li>
-    Place on the stamp: wider wrap (typically at most <strong>2 lines</strong>).
-  </li>
-  <li>
-    Aim sheet label: <strong>Distance</strong> (no “(m)”; the
-    <code>m</code> suffix stays on the field).
-  </li>
-  <li>
-    Aimed target: removed the <strong>50 km</strong> distance cap (typed
-    distance and map drag).
-  </li>
+<li><strong>Current wind</strong> on the stamp (Camera and Map): speed and direction from Open-Meteo for the effective point (Me or Aimed).</li>
+<li><strong>Wind</strong> toggle in Stamp settings; local cache; omitted offline; shutter never waits on the network request.</li>
+<li>Altitude on the stamp without the “a.s.l.” / «s.l.m.» suffix (meters only).</li>
+<li>Place on the stamp: wider wrap (typically at most <strong>2 lines</strong>).</li>
+<li>Aim sheet label: <strong>Distance</strong> (no “(m)”; the <code>m</code> suffix stays on the field).</li>
+<li>Aimed target: removed the <strong>50 km</strong> distance cap (typed distance and map drag).</li>
 </ul>
 <h2>1.2.1 (7 November 2026)</h2>
 <ul>
-  <li>
-    <strong>Unified map</strong>: Leaflet + OpenStreetMap HOT on
-    <strong>iOS and Android</strong> (no Apple Maps / Google Maps SDK; no API
-    key). Dark mode no longer uses CARTO (their tiles require a key since 2026).
-  </li>
-  <li>
-    Taller map with the same <strong>live stamp</strong> overlay as Camera
-    (replacing the separate info card).
-  </li>
-  <li>
-    Map actions: <strong>Copy</strong>, <strong>Open in Maps</strong>,
-    <strong>Save as photo</strong> (map + pins + stamp into the in-app gallery,
-    same path as a camera shot).
-  </li>
-  <li>
-    Gallery: <strong>3 columns</strong> in portrait, <strong>5</strong> in
-    landscape.
-  </li>
-  <li>
-    <strong>Photos</strong> permission requested early after Camera (like
-    Location), to sync the «AIB Camera» album.
-  </li>
-  <li>
-    Light theme: clearer camera chrome and tab selection; zoom chip black
-    (light) / white (dark).
-  </li>
-  <li>
-    <strong>Android zoom</strong>: correct mapping to the device max zoom; 1× /
-    2× / 4× chips and more reliable pinch.
-  </li>
-  <li>
-    <strong>Aimed target</strong>: distance presets
-    <strong>1 / 2 / 5 / 10 km</strong>; custom meters field with an
-    <strong>m</strong> suffix; larger pin touch target for dragging.
-  </li>
-  <li>
-    <strong>Coordinate format</strong> in stamp settings (N/E, decimal, DMS),
-    alongside date format.
-  </li>
+<li><strong>Unified map</strong>: Leaflet + OpenStreetMap HOT on <strong>iOS and Android</strong> (no Apple Maps / Google Maps SDK; no API key). Dark mode no longer uses CARTO (their tiles require a key since 2026).</li>
+<li>Taller map with the same <strong>live stamp</strong> overlay as Camera (replacing the separate info card).</li>
+<li>Map actions: <strong>Copy</strong>, <strong>Open in Maps</strong>, <strong>Save as photo</strong> (map + pins + stamp into the in-app gallery, same path as a camera shot).</li>
+<li>Gallery: <strong>3 columns</strong> in portrait, <strong>5</strong> in landscape.</li>
+<li><strong>Photos</strong> permission requested early after Camera (like Location), to sync the «AIB Camera» album.</li>
+<li>Light theme: clearer camera chrome and tab selection; zoom chip black (light) / white (dark).</li>
+<li><strong>Android zoom</strong>: correct mapping to the device max zoom; 1× / 2× / 4× chips and more reliable pinch.</li>
+<li><strong>Aimed target</strong>: distance presets <strong>1 / 2 / 5 / 10 km</strong>; custom meters field with an <strong>m</strong> suffix; larger pin touch target for dragging.</li>
+<li><strong>Coordinate format</strong> in stamp settings (N/E, decimal, DMS), alongside date format.</li>
 </ul>
 <h2>1.2.0 (5 November 2026)</h2>
 <ul>
-  <li>
-    <strong>Map tab</strong>: live map of the effective point (Me or Aimed),
-    with stamp-parity location lines, copy/share, and open in the system Maps
-    app.
-  </li>
-  <li>
-    Aimed red pin is <strong>draggable</strong> on the map; on drop, meters and
-    bearing update from live GPS.
-  </li>
-  <li>Same <strong>Aim</strong> sheet from Camera and Map.</li>
-  <li>
-    <strong>Photo viewer</strong> with swipe between shots and a bottom
-    filmstrip (share/delete the current shot).
-  </li>
+<li><strong>Map tab</strong>: live map of the effective point (Me or Aimed), with stamp-parity location lines, copy/share, and open in the system Maps app.</li>
+<li>Aimed red pin is <strong>draggable</strong> on the map; on drop, meters and bearing update from live GPS.</li>
+<li>Same <strong>Aim</strong> sheet from Camera and Map.</li>
+<li><strong>Photo viewer</strong> with swipe between shots and a bottom filmstrip (share/delete the current shot).</li>
 </ul>
 <h2>1.1.0 (3 November 2026)</h2>
 <ul>
-  <li><strong>Device rotation</strong> support (portrait and landscape).</li>
-  <li>
-    Adaptive letterbox viewfinder: in landscape, controls move to the
-    <strong>side rails</strong>.
-  </li>
-  <li>
-    Compass heading on the stamp is <strong>corrected</strong> for screen
-    orientation so it tracks the camera in landscape.
-  </li>
-  <li>
-    Fix for the <code>expo-screen-orientation</code> dependency in native
-    builds.
-  </li>
+<li><strong>Device rotation</strong> support (portrait and landscape).</li>
+<li>Adaptive letterbox viewfinder: in landscape, controls move to the <strong>side rails</strong>.</li>
+<li>Compass heading on the stamp is <strong>corrected</strong> for screen orientation so it tracks the camera in landscape.</li>
+<li>Fix for the <code>expo-screen-orientation</code> dependency in native builds.</li>
 </ul>
 <h2>1.0.2 (3 November 2026)</h2>
 <ul>
-  <li>
-    Shared floating <strong>glass tab bar</strong> on iOS and Android
-    (<code>expo-blur</code>), replacing iOS-only native liquid glass.
-  </li>
-  <li><strong>Solar Linear</strong> icons unified on both platforms.</li>
-  <li>Updated Android adaptive icon.</li>
+<li>Shared floating <strong>glass tab bar</strong> on iOS and Android (<code>expo-blur</code>), replacing iOS-only native liquid glass.</li>
+<li><strong>Solar Linear</strong> icons unified on both platforms.</li>
+<li>Updated Android adaptive icon.</li>
 </ul>
 <h2>1.0.1 (29 October 2026)</h2>
 <ul>
-  <li>
-    <strong>Aimed target</strong>: distance (presets or custom meters) + GPS +
-    compass to estimate coordinates of what you point at; stamp label “Aimed
-    target (estimated)”.
-  </li>
-  <li>
-    <strong>English</strong> UI selectable in Settings (Italian remains the
-    default).
-  </li>
-  <li><strong>Terms of use</strong> published on the site.</li>
-  <li>Share <strong>multiple images</strong> from the gallery.</li>
-  <li>
-    GPS/compass/place improvements: heading accuracy gate, circular smoothing,
-    stickier place labels.
-  </li>
-  <li>
-    PolyForm Noncommercial license, privacy/store URLs, and local build/submit
-    flow.
-  </li>
+<li><strong>Aimed target</strong>: distance (presets or custom meters) + GPS + compass to estimate coordinates of what you point at; stamp label “Aimed target (estimated)”.</li>
+<li><strong>English</strong> UI selectable in Settings (Italian remains the default).</li>
+<li><strong>Terms of use</strong> published on the site.</li>
+<li>Share <strong>multiple images</strong> from the gallery.</li>
+<li>GPS/compass/place improvements: heading accuracy gate, circular smoothing, stickier place labels.</li>
+<li>PolyForm Noncommercial license, privacy/store URLs, and local build/submit flow.</li>
 </ul>
 <h2>1.0.0 (23 October 2026)</h2>
 <p>First public release.</p>
 <ul>
-  <li>
-    Field camera with letterboxed viewfinder and
-    <strong>live stamp</strong> (date/time Europe/Rome, GPS, altitude, heading,
-    place, custom text).
-  </li>
-  <li>
-    Stamp <strong>burned into</strong> the JPEG (Skia) and best-effort EXIF
-    (capture ID, GPS, JSON UserComment).
-  </li>
-  <li>
-    <strong>In-app gallery</strong> as source of truth; optional Photos album
-    “AIB Camera”.
-  </li>
-  <li>
-    On-device <strong>capture log</strong> (UUID) with CSV export; install ID in
-    Settings.
-  </li>
-  <li>Stamp field toggles in Settings; pinch-to-zoom on the viewfinder.</li>
-  <li>Offline-first, no account or cloud sync; shutter works without GPS.</li>
-  <li>Expo SDK 58, brand icon and splash.</li>
+<li>Field camera with letterboxed viewfinder and <strong>live stamp</strong> (date/time Europe/Rome, GPS, altitude, heading, place, custom text).</li>
+<li>Stamp <strong>burned into</strong> the JPEG (Skia) and best-effort EXIF (capture ID, GPS, JSON UserComment).</li>
+<li><strong>In-app gallery</strong> as source of truth; optional Photos album “AIB Camera”.</li>
+<li>On-device <strong>capture log</strong> (UUID) with CSV export; install ID in Settings.</li>
+<li>Stamp field toggles in Settings; pinch-to-zoom on the viewfinder.</li>
+<li>Offline-first, no account or cloud sync; shutter works without GPS.</li>
+<li>Expo SDK 58, brand icon and splash.</li>
 </ul>
