@@ -102,6 +102,7 @@ L’app **non** è realizzata, approvata né affiliata a Protezione Civile, Vigi
 - Si consiglia un **dispositivo fisico** (non solo simulatore o emulatore).
 - Orientamento: **verticale e orizzontale**. In orizzontale la fotocamera sposta i controlli ai lati (flash/mira/timbro a sinistra; scatto / anteprima / zoom a destra).
 - Lingua dell’interfaccia: **italiano** (predefinita) o **inglese**, selezionabile in **Impostazioni** e memorizzata sul dispositivo.
+- Tema dell’app: **Sistema** (predefinito, sincronizzato con il tema del sistema operativo), **Chiaro** o **Scuro**, selezionabile in **Impostazioni** e memorizzato sul dispositivo.
 - Fuso orario sul timbro: sempre **Europe/Rome**, indipendente dal fuso impostato sul telefono.
 
 Informazioni aggiornate su disponibilità e distribuzione: [smnl.dev/aib-camera](https://smnl.dev/aib-camera). Per adozioni organizzate (distribuzione a più dispositivi, build dedicate), contattare lo sviluppatore (vedi § 17).
@@ -249,7 +250,7 @@ La scheda **Mappa** mostra il punto geo **effettivo** usato anche dal timbro:
 - sullo stesso riquadro della mappa, il **timbro live** come in Fotocamera (data/ora, coordinate, meta, luogo e testo personalizzato, secondo la Configurazione);
 - **Copia** il testo negli appunti; **Mappe** apre Apple Maps / Google Maps; **Salva come foto** cattura la mappa (con i pin) e la salva in Foto dell’app con lo stesso timbro delle scatti dalla fotocamera.
 
-Senza GPS la scheda resta utilizzabile: compare un avviso e non c’è marker. I tile richiedono rete: su **iOS** e **Android** Leaflet con OpenStreetMap HOT (nessuna chiave API). Copia e condivisione del testo funzionano comunque quando le coordinate sono disponibili.
+Senza GPS la scheda resta utilizzabile: compare un avviso e non c’è marker. I tile richiedono rete: su **iOS** e **Android** Leaflet con OpenTopoMap (nessuna chiave API). Copia e condivisione del testo funzionano comunque quando le coordinate sono disponibili.
 
 ---
 

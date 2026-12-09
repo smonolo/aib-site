@@ -234,7 +234,7 @@ const it: AibCopy = {
       'La <strong>fotocamera</strong> è necessaria per scattare foto.',
       'La <strong>posizione</strong> è opzionale e serve a stampare coordinate, altitudine, direzione, vento (se disponibile) e luogo sulla foto, a mostrarli nella scheda <strong>Mappa</strong>, e a scrivere i campi GPS corrispondenti nell’EXIF JPEG quando possibile. Puoi anche bloccare un <strong>punto mirato</strong> (GPS + bussola + distanza inserita): le coordinate stimate possono sostituire la tua posizione sul timbro e sulla mappa finché non le cancelli.',
       'L’accesso alla <strong>libreria Foto</strong> è opzionale (chiesto subito dopo la fotocamera, come la posizione) e serve a salvare le foto timbrate nell’album «AIB Camera» e a rimuovere quelle copie quando elimini gli elementi dall’app.',
-      'La rete serve per la <strong>geocodifica inversa opzionale</strong> (da GPS a etichetta di luogo), per il <strong>vento attuale opzionale</strong> sul punto del timbro (Open-Meteo: velocità e direzione; in cache sul dispositivo; omesso offline; lo scatto non attende la richiesta) e per i <strong>tile della mappa</strong> (OpenStreetMap HOT via Leaflet su iOS e Android, senza Google Maps) quando apri la scheda Mappa. Etichette di luogo e campioni di vento vicini possono restare in cache per riuso offline. Copiare le coordinate o aprire un link mappe non richiede i tile. Salvare la mappa come foto cattura la vista sullo schermo e applica il timbro sul dispositivo.',
+      'La rete serve per la <strong>geocodifica inversa opzionale</strong> (da GPS a etichetta di luogo), per il <strong>vento attuale opzionale</strong> sul punto del timbro (Open-Meteo: velocità e direzione; in cache sul dispositivo; omesso offline; lo scatto non attende la richiesta) e per i <strong>tile della mappa</strong> (OpenTopoMap via Leaflet su iOS e Android, senza Google Maps) quando apri la scheda Mappa. Etichette di luogo e campioni di vento vicini possono restare in cache per riuso offline. Copiare le coordinate o aprire un link mappe non richiede i tile. Salvare la mappa come foto cattura la vista sullo schermo e applica il timbro sul dispositivo.',
     ],
     dataTitle: 'Dati trattati dall’app',
     colData: 'Dato',
@@ -295,12 +295,12 @@ const it: AibCopy = {
       {
         data: 'Impostazioni dell’app',
         where: 'Sul dispositivo (archivio locale)',
-        why: 'Ricordare le preferenze del timbro e la lingua dell’interfaccia',
+        why: 'Ricordare le preferenze del timbro, il tema e la lingua dell’interfaccia',
       },
       {
         data: 'Vista mappa (opzionale)',
         where:
-          'Solo sul dispositivo; tile OpenStreetMap HOT via Leaflet quando online',
+          'Solo sul dispositivo; tile OpenTopoMap via Leaflet quando online',
         why: 'Mostrare il punto effettivo; copiare le coordinate; salvare la mappa come foto locale',
       },
     ],
@@ -503,7 +503,7 @@ const en: AibCopy = {
       'The <strong>camera</strong> is required to take photos.',
       '<strong>Location</strong> is optional and is used to print coordinates, altitude, heading, wind (when available), and place on photos, show them on the <strong>Map</strong> tab, and write matching GPS EXIF fields when possible. You can also lock an <strong>aimed target</strong> (GPS + compass + entered distance): estimated coordinates can replace your position on the stamp and map until you clear them.',
       '<strong>Photos library</strong> access is optional (requested early after Camera, like Location) and is used to save stamped photos into the “AIB Camera” album and remove those copies when you delete items in the app.',
-      'Network is used for optional <strong>reverse geocoding</strong> (GPS → place label), optional <strong>current wind</strong> for the stamp point (Open-Meteo: speed and direction; cached on device; omitted offline; capture never waits on the request), and for <strong>map tiles</strong> (OpenStreetMap HOT via Leaflet on iOS and Android: not Google Maps) when you open the Map tab. Nearby place labels and wind samples may stay cached for offline reuse. Copying coordinates or opening a maps link does not require map tiles. Saving the map as a photo captures the on-screen view and stamps it on device.',
+      'Network is used for optional <strong>reverse geocoding</strong> (GPS → place label), optional <strong>current wind</strong> for the stamp point (Open-Meteo: speed and direction; cached on device; omitted offline; capture never waits on the request), and for <strong>map tiles</strong> (OpenTopoMap via Leaflet on iOS and Android: not Google Maps) when you open the Map tab. Nearby place labels and wind samples may stay cached for offline reuse. Copying coordinates or opening a maps link does not require map tiles. Saving the map as a photo captures the on-screen view and stamps it on device.',
     ],
     dataTitle: 'Data processed by the app',
     colData: 'Data',
@@ -561,12 +561,11 @@ const en: AibCopy = {
       {
         data: 'App settings',
         where: 'On device (local storage)',
-        why: 'Remember stamp preferences and UI language',
+        why: 'Remember stamp preferences, theme, and UI language',
       },
       {
         data: 'Map view (optional)',
-        where:
-          'On device only; OpenStreetMap HOT tiles via Leaflet when online',
+        where: 'On device only; OpenTopoMap tiles via Leaflet when online',
         why: 'Show the effective point; copy coordinates; save map as a local photo',
       },
     ],

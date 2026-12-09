@@ -102,6 +102,7 @@ The app is **not** built, endorsed, or affiliated with Civil Protection, the Fir
 - A **physical device** is recommended (not only a simulator or emulator).
 - Orientation: **portrait and landscape**. In landscape the camera moves controls to the side rails (flash/aim/stamp on the left; shutter / last-shot / zoom on the right).
 - UI language: **Italian** (default) or **English**, selectable in **Settings** and stored on the device.
+- App theme: **System** (default, synced with the OS theme), **Light**, or **Dark**, selectable in **Settings** and stored on the device.
 - Stamp timezone: always **Europe/Rome**, independent of the phone timezone.
 
 Up-to-date availability and distribution: [smnl.dev/aib-camera](https://smnl.dev/aib-camera). For organized rollouts (many devices, dedicated builds), contact the developer (see § 17).
@@ -249,7 +250,7 @@ The **Map** tab shows the same effective geo point used by the stamp:
 - on the map itself, the same **live stamp** as Camera (date/time, coordinates, meta, place, and custom text, per Stamp settings);
 - **Copy** puts the text on the clipboard; **Maps** opens Apple Maps / Google Maps; **Save as photo** captures the map (with pins) and saves it into the in-app Photos gallery with the same stamp as a camera shot.
 
-Without GPS the tab stays usable: a hint appears and there is no marker. Map tiles need a network: on **iOS** and **Android**, Leaflet with OpenStreetMap HOT (no API key). Copy and opening Maps still work when coordinates are available.
+Without GPS the tab stays usable: a hint appears and there is no marker. Map tiles need a network: on **iOS** and **Android**, Leaflet with OpenTopoMap (no API key). Copy and opening Maps still work when coordinates are available.
 
 ---
 

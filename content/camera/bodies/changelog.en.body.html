@@ -1,11 +1,12 @@
 <h1>Changelog: AIB Camera</h1>
-<h2>1.3.0 (7 December 2026)</h2>
+<h2>1.3.0 (9 December 2026)</h2>
 <ul>
+<li><strong>In-app theme:</strong> <strong>Theme</strong> selector in Settings (<strong>System</strong>, <strong>Light</strong>, or <strong>Dark</strong>), stored on device and synced with the OS theme when set to System.</li>
 <li><strong>Camera / zoom:</strong> compact zoom menu next to the shutter (shows the live factor above 2×); on <strong>Android</strong>, 1× / 2× / 4× chips use <code>expo-camera</code>’s linear mapping (<code>zoom</code> 0–1 × an assumed ~8× device max) so 2× and 4× no longer look like 1× / ~2×; on <strong>iOS</strong>, mapping aligned to <code>expo-camera</code>’s exponential curve and zoom logic extracted into <code>useCameraZoom</code>.</li>
-<li><strong>Map:</strong> simplified Leaflet/WebView; HOT tiles with a larger keep-buffer, load-after-zoom, and retry; fewer GPS injects while panning; button label <strong>Maps</strong> (was “Open in Maps”); map “Save as photo” stamps the save time instead of a stale GPS tick.</li>
-<li><strong>Tab bar:</strong> dark frosted glass capsule (blur + dark wash, light icons); on Android below API 31, opaque wash only (no unstable native blur).</li>
+<li><strong>Map:</strong> <strong>OpenTopoMap</strong> tiles with Retina/HiDPI support (<code>detectRetina</code>), safe over-zoom beyond native zoom 17, simplified Leaflet/WebView with a larger keep-buffer, load-after-zoom, retry, and safe offline fallback; fewer GPS injects while panning; button label <strong>Maps</strong> (was “Open in Maps”); map “Save as photo” stamps the save time instead of a stale GPS tick.</li>
+<li><strong>Tab bar:</strong> frosted glass capsule adapted for both light and dark themes; on Android below API 31, opaque wash only (no unstable native blur).</li>
 <li><strong>Photos gallery:</strong> within each day, captures sort newest → oldest (latest shot top-left), matching the viewer.</li>
-<li><strong>Stability / memory:</strong> explicit disposal of native Skia objects after each photo stamp.</li>
+<li><strong>Stability / memory:</strong> explicit disposal of native Skia objects after each photo stamp and clean map WebView recovery on low-memory devices.</li>
 </ul>
 <h2>1.2.2 (8 November 2026)</h2>
 <ul>

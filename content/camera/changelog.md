@@ -2,13 +2,14 @@
 
 # Novità: AIB Camera
 
-## 1.3.0 (7 dicembre 2026)
+## 1.3.0 (9 dicembre 2026)
 
+- **Tema in-app:** selettore **Tema** in Impostazioni (**Sistema**, **Chiaro** o **Scuro**), salvato sul dispositivo e sincronizzato con il tema del sistema operativo quando impostato su Sistema.
 - **Fotocamera / zoom:** menu zoom compatto accanto allo scatto (mostra il fattore live oltre 2×); su **Android** i chip 1× / 2× / 4× usano il mapping lineare di `expo-camera` (`zoom` 0–1 × rapporto massimo assunto ~8×) così 2× e 4× non risultano più quasi identici a 1× / 2×; su **iOS** mapping allineato alla curva esponenziale di `expo-camera` e logica zoom estratta in `useCameraZoom`.
-- **Mappa:** implementazione Leaflet/WebView semplificata; tile HOT con buffer più ampio, caricamento a fine zoom e retry; meno inject GPS durante il pan; pulsante **Mappe** (prima «Apri nelle mappe»); «Salva come foto» sulla mappa stampa l’ora del salvataggio anziché un tick GPS vecchio.
-- **Tab bar:** capsula a vetro scuro semitrasparente (blur + wash scuro, icone chiare); su Android sotto API 31 solo wash opaco (niente blur nativo instabile).
+- **Mappa:** tile **OpenTopoMap** con supporto Retina/HiDPI (`detectRetina`), over-zoom sicuro oltre il livello nativo 17, implementazione Leaflet/WebView semplificata con buffer più ampio, caricamento a fine zoom, retry e fallback offline sicuro; meno inject GPS durante il pan; pulsante **Mappe** (prima «Apri nelle mappe»); «Salva come foto» sulla mappa stampa l’ora del salvataggio anziché un tick GPS vecchio.
+- **Tab bar:** capsula a vetro semitrasparente adattata a tema chiaro e scuro; su Android sotto API 31 solo wash opaco (niente blur nativo instabile).
 - **Galleria Foto:** dentro ogni giorno gli scatti sono ordinati dal più recente al più vecchio (ultimo scatto in alto a sinistra), allineato al visualizzatore.
-- **Stabilità / memoria:** rilascio esplicito degli oggetti nativi Skia dopo ogni timbro su foto.
+- **Stabilità / memoria:** rilascio esplicito degli oggetti nativi Skia dopo ogni timbro su foto e ripristino pulito della WebView mappa su dispositivi con poca memoria.
 
 ## 1.2.2 (8 novembre 2026)
 

@@ -2,13 +2,14 @@
 
 # Changelog: AIB Camera
 
-## 1.3.0 (7 December 2026)
+## 1.3.0 (9 December 2026)
 
+- **In-app theme:** **Theme** selector in Settings (**System**, **Light**, or **Dark**), stored on device and synced with the OS theme when set to System.
 - **Camera / zoom:** compact zoom menu next to the shutter (shows the live factor above 2×); on **Android**, 1× / 2× / 4× chips use `expo-camera`’s linear mapping (`zoom` 0–1 × an assumed ~8× device max) so 2× and 4× no longer look like 1× / ~2×; on **iOS**, mapping aligned to `expo-camera`’s exponential curve and zoom logic extracted into `useCameraZoom`.
-- **Map:** simplified Leaflet/WebView; HOT tiles with a larger keep-buffer, load-after-zoom, and retry; fewer GPS injects while panning; button label **Maps** (was “Open in Maps”); map “Save as photo” stamps the save time instead of a stale GPS tick.
-- **Tab bar:** dark frosted glass capsule (blur + dark wash, light icons); on Android below API 31, opaque wash only (no unstable native blur).
+- **Map:** **OpenTopoMap** tiles with Retina/HiDPI support (`detectRetina`), safe over-zoom beyond native zoom 17, simplified Leaflet/WebView with a larger keep-buffer, load-after-zoom, retry, and safe offline fallback; fewer GPS injects while panning; button label **Maps** (was “Open in Maps”); map “Save as photo” stamps the save time instead of a stale GPS tick.
+- **Tab bar:** frosted glass capsule adapted for both light and dark themes; on Android below API 31, opaque wash only (no unstable native blur).
 - **Photos gallery:** within each day, captures sort newest → oldest (latest shot top-left), matching the viewer.
-- **Stability / memory:** explicit disposal of native Skia objects after each photo stamp.
+- **Stability / memory:** explicit disposal of native Skia objects after each photo stamp and clean map WebView recovery on low-memory devices.
 
 ## 1.2.2 (8 November 2026)
 
