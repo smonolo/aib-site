@@ -2,6 +2,13 @@
 
 # Changelog: AIB Camera
 
+## 1.3.1 (16 December 2026)
+
+- **Navigation bar:** on **iOS**, switches to `NativeTabs` for native Apple **Liquid Glass** with Solar icons (icons only); on **Android**, a standard non-floating docked bottom bar with a pill active indicator and Solar icons; unified spacing between the camera viewfinder, shutter button, and navbar on both platforms.
+- **Map:** non-scrolling flex layout so panning the map or dragging the aimed pin never scrolls the page; **OpenTopoMap** tiles always stay in light theme (with matching high-contrast stamp overlay) even when the app is in dark theme.
+- **Camera (Android):** disabled `expo-camera`’s native full-screen white shutter flash on capture, keeping only the clean viewfinder shutter feedback.
+- **Older & low-power hardware reliability:** safe downscaling of oversized high-resolution photos under GPU texture limits during Skia stamping with a CPU raster fallback; automatic Map WebView recovery when the OS kills the renderer process; automatic cleanup of temporary cache JPEGs after capture; no repeated Photos permission prompts when permanently denied; document-file JSON storage for captures and the audit log (avoiding Android’s 2 MB SQLite row limit); native base64 writes for map snapshots.
+
 ## 1.3.0 (9 December 2026)
 
 - **In-app theme:** **Theme** selector in Settings (**System**, **Light**, or **Dark**), stored on device and synced with the OS theme when set to System.

@@ -2,6 +2,13 @@
 
 # Novità: AIB Camera
 
+## 1.3.1 (16 dicembre 2026)
+
+- **Barra di navigazione:** su **iOS** passa a `NativeTabs` con **Liquid Glass** nativo e icone Solar (solo icone); su **Android** barra inferiore standard non flottante ancorata al fondo con indicatore a pillola attivo e icone Solar; spaziatura tra mirino, pulsante di scatto e barra allineata su entrambe le piattaforme.
+- **Mappa:** layout flessibile senza scorrimento della pagina, così trascinare la mappa o il pin mirato non fa mai scorrere lo schermo; i tile **OpenTopoMap** restano sempre in tema chiaro (con timbro ad alto contrasto) anche quando il tema dell’app è scuro.
+- **Fotocamera (Android):** disattivato il flash bianco a tutto schermo nativo di `expo-camera` allo scatto, mantenendo solo il feedback pulito sul mirino.
+- **Stabilità su dispositivi datati o con poca memoria:** ridimensionamento sicuro delle foto ad altissima risoluzione sotto i limiti GPU durante il timbro Skia con fallback CPU raster; ripristino automatico della WebView mappa se il sistema termina il renderer; pulizia automatica dei file JPEG temporanei in cache; nessun nuovo prompt di permesso Foto se negato definitivamente; salvataggio di galleria e registro scatti in file JSON locali (oltre il limite di 2 MB per riga di SQLite su Android); scrittura base64 nativa per lo snapshot mappa.
+
 ## 1.3.0 (9 dicembre 2026)
 
 - **Tema in-app:** selettore **Tema** in Impostazioni (**Sistema**, **Chiaro** o **Scuro**), salvato sul dispositivo e sincronizzato con il tema del sistema operativo quando impostato su Sistema.
