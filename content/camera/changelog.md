@@ -2,6 +2,12 @@
 
 # Novità: AIB Camera
 
+## 1.3.2 (23 dicembre 2026)
+
+- **Permessi al primo avvio:** richieste **in sequenza** (Fotocamera → Posizione → Foto) anziché sovrapposte, così la finestra di sistema per l’accesso a Foto compare in modo affidabile senza bloccare il mirino.
+- **Libreria Foto coerente:** richiesta unica in lettura/scrittura allineata alle **Impostazioni**, così il salvataggio nell’album «AIB Camera», l’eliminazione e lo stato mostrato in Impostazioni corrispondono sempre.
+- **Avviso non bloccante:** se il permesso Foto è negato, lo scatto mostra una sola volta per sessione un avviso discreto che ricorda che la foto resta salvata nell’app e può essere sincronizzata abilitando Foto nelle Impostazioni.
+
 ## 1.3.1 (16 dicembre 2026)
 
 - **Barra di navigazione:** su **iOS** passa a `NativeTabs` con **Liquid Glass** nativo e icone Solar (solo icone); su **Android** barra inferiore standard non flottante ancorata al fondo con indicatore a pillola attivo e icone Solar; spaziatura tra mirino, pulsante di scatto e barra allineata su entrambe le piattaforme.
