@@ -2,12 +2,21 @@
 
 # Novità: AIB Camera
 
-## 1.3.2 (23 dicembre 2026)
+## 1.4.0 (23 dicembre 2026)
 
 - **Permessi al primo avvio:** richieste **in sequenza** (Fotocamera → Posizione → Foto) anziché sovrapposte, così la finestra di sistema per l’accesso a Foto compare in modo affidabile senza bloccare il mirino.
 - **Libreria Foto coerente:** richiesta unica in lettura/scrittura allineata alle **Impostazioni**, così il salvataggio nell’album «AIB Camera», l’eliminazione e lo stato mostrato in Impostazioni corrispondono sempre.
 - **Avviso non bloccante:** se il permesso Foto è negato, lo scatto mostra una sola volta per sessione un avviso discreto che ricorda che la foto resta salvata nell’app e può essere sincronizzata abilitando Foto nelle Impostazioni.
-- **Mappa e Punto mirato:** migliorata la stabilità della WebView mappa su Android (evitando crash al cambio scheda e con punto mirato attivo), impedito il rendering del timbro a dimensione zero al primo frame, e reso sempre cliccabile il pulsante **Blocca punto** così mostra chiaramente se mancano GPS o bussola.
+- **Mappa, risolto il crash su Android:** l’app poteva chiudersi aprendo la scheda Mappa con la posizione già disponibile, perché il timbro veniva disegnato a dimensione zero al primo frame.
+- **Risolta un’altra chiusura su Android:** dopo aver cambiato dimensione del testo o lingua del telefono con l’app aperta, aprire Punta o la configurazione del timbro poteva chiudere l’app.
+- **Eliminazione completa:** eliminando una foto dall’app si elimina anche la copia in galleria, senza più doppioni della prima foto. Se la conferma del telefono viene rifiutata, la foto resta in entrambe.
+- **Mappa offline:** la mappa è ora inclusa nell’app. Posizione e pin compaiono anche senza rete, con un avviso se manca lo sfondo; se la mappa non si avvia compare **Ricarica la mappa**.
+- **Mappa più leggibile:** timbro su fondo chiaro, crediti sempre visibili e pulsante per ricentrare dopo aver spostato la mappa.
+- **Posizione:** l’app usa il GPS ad alta precisione, riparte da sola quando concedi il permesso in un secondo momento e non riusa posizioni più vecchie di 5 minuti.
+- **Punto mirato:** il blocco è immediato anche senza rete, il pulsante **Blocca punto** spiega se mancano GPS o bussola, e un trascinamento non valido riporta il pin al suo posto.
+- **Scatto più rapido:** la foto viene scattata subito, senza attendere la posizione. Se la fotocamera è occupata compare un avviso con **Riprova**; se il timbro non riesce, l’app lo segnala.
+- **Galleria e registro scatti:** salvataggio più sicuro in caso di chiusura improvvisa o di scatti ravvicinati; su iOS le foto restano visibili dopo un aggiornamento dell’app.
+- **Batteria e memoria:** fotocamera e mappa vengono rilasciate quando si usa un’altra scheda.
 
 ## 1.3.1 (16 dicembre 2026)
 

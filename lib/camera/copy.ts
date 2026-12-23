@@ -203,7 +203,7 @@ const it: AibCopy = {
       'Guida operativa in italiano di AIB Camera: permessi, fotocamera, timbro, galleria, registro scatti, limiti e checklist sul campo. Leggibile nel browser e scaricabile in PDF.',
     heading: 'Guida operativa',
     leadHtml:
-      'Come funziona AIB Camera sul campo: permessi, scatto, timbro, galleria e registro scatti. Versione di riferimento <strong>1.3.2</strong>.',
+      'Come funziona AIB Camera sul campo: permessi, scatto, timbro, galleria e registro scatti. Versione di riferimento <strong>1.4.0</strong>.',
     downloadPdf: 'Scarica PDF',
     openPdf: 'Apri PDF',
     pdfHref: '/docs/aib-camera-guida-operativa.pdf',
@@ -215,7 +215,7 @@ const it: AibCopy = {
       'Registro delle versioni di AIB Camera: cosa è cambiato in ogni rilascio, dalla 1.0.0 alla versione corrente.',
     heading: 'Novità',
     leadHtml:
-      'Cosa è cambiato in ogni versione rilasciata. Versione corrente <strong>1.3.2</strong>.',
+      'Cosa è cambiato in ogni versione rilasciata. Versione corrente <strong>1.4.0</strong>.',
   },
   privacy: {
     title: 'Informativa privacy: AIB Camera',
@@ -300,7 +300,7 @@ const it: AibCopy = {
       {
         data: 'Vista mappa (opzionale)',
         where:
-          'Solo sul dispositivo; tile OpenTopoMap via Leaflet quando online',
+          'Solo sul dispositivo; software mappa incluso nell’app; sfondo OpenTopoMap quando online',
         why: 'Mostrare il punto effettivo; copiare le coordinate; salvare la mappa come foto locale',
       },
     ],
@@ -473,7 +473,7 @@ const en: AibCopy = {
       'AIB Camera field guide in English: permissions, camera, stamp, gallery, capture log, limits, and field checklist. Readable in the browser and downloadable as PDF.',
     heading: 'Field guide',
     leadHtml:
-      'How AIB Camera works in the field: permissions, capture, stamp, gallery, and capture log. Reference version <strong>1.3.2</strong>.',
+      'How AIB Camera works in the field: permissions, capture, stamp, gallery, and capture log. Reference version <strong>1.4.0</strong>.',
     downloadPdf: 'Download PDF',
     openPdf: 'Open PDF',
     pdfHref: '/docs/aib-camera-field-guide.pdf',
@@ -485,7 +485,7 @@ const en: AibCopy = {
       'AIB Camera release notes: what changed in each version, from 1.0.0 to the current release.',
     heading: 'Changelog',
     leadHtml:
-      'What changed in each released version. Current version <strong>1.3.2</strong>.',
+      'What changed in each released version. Current version <strong>1.4.0</strong>.',
   },
   privacy: {
     title: 'Privacy policy: AIB Camera',
@@ -565,7 +565,8 @@ const en: AibCopy = {
       },
       {
         data: 'Map view (optional)',
-        where: 'On device only; OpenTopoMap tiles via Leaflet when online',
+        where:
+          'On device only; map software bundled in the app; OpenTopoMap background when online',
         why: 'Show the effective point; copy coordinates; save map as a local photo',
       },
     ],

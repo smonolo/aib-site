@@ -2,12 +2,21 @@
 
 # Changelog: AIB Camera
 
-## 1.3.2 (23 December 2026)
+## 1.4.0 (23 December 2026)
 
 - **First-launch permissions:** prompts are now **sequenced** (Camera → Location → Photos) instead of overlapping, so the system Photos dialog appears reliably without blocking the camera preview.
 - **Consistent Photos access:** uses a single read/write permission request aligned with **Settings**, so saving to the «AIB Camera» album, deleting copies, and the status shown in Settings always agree.
 - **Non-blocking notice:** if Photos permission is denied, the camera shows a one-time notice per session letting you know the photo is saved in the app only and that enabling Photos in Settings syncs a copy to your phone gallery.
-- **Map and Aim mode:** hardened the Android map WebView (preventing crashes when switching tabs with an aimed target active), avoided zero-size stamp rendering on the first frame, and kept **Lock target** tappable so it clearly explains when GPS or compass heading is missing.
+- **Map, Android crash fixed:** the app could close when you opened the Map tab with a position already available, because the stamp was drawn at zero size on the first frame.
+- **Another Android crash fixed:** after changing the phone’s text size or language with the app open, opening Aim or Stamp settings could close the app.
+- **Complete delete:** deleting a photo in the app also deletes its gallery copy, and the first photo is no longer duplicated. If you decline the phone’s confirmation, the photo stays in both.
+- **Offline map:** the map is now built into the app. Your position and pins show without a network, with a notice if the background is missing; if the map can’t start, a **Reload map** button appears.
+- **Easier to read:** the map stamp has a light background, credits are always visible, and a button recenters the map after you pan.
+- **Position:** the app uses high-accuracy GPS, picks up by itself when you grant permission later, and no longer reuses positions older than 5 minutes.
+- **Aimed target:** locking is immediate even offline, **Lock target** explains when GPS or compass is missing, and an invalid drag puts the pin back.
+- **Faster shutter:** the photo is taken right away, without waiting for a position. If the camera is busy you get a message with **Try again**; if stamping fails, the app tells you.
+- **Gallery and capture log:** safer saving if the app closes suddenly or you shoot in quick succession; on iOS, photos stay visible after an app update.
+- **Battery and memory:** the camera and map are released while you use another tab.
 
 ## 1.3.1 (16 December 2026)
 

@@ -1,5 +1,5 @@
 <h1>Changelog: AIB Camera</h1>
-<h2>1.3.2 (23 December 2026)</h2>
+<h2>1.4.0 (23 December 2026)</h2>
 <ul>
   <li>
     <strong>First-launch permissions:</strong> prompts are now
@@ -20,11 +20,53 @@
     your phone gallery.
   </li>
   <li>
-    <strong>Map and Aim mode:</strong> hardened the Android map WebView
-    (preventing crashes when switching tabs with an aimed target active),
-    avoided zero-size stamp rendering on the first frame, and kept
-    <strong>Lock target</strong> tappable so it clearly explains when GPS or
-    compass heading is missing.
+    <strong>Map, Android crash fixed:</strong> the app could close when you
+    opened the Map tab with a position already available, because the stamp was
+    drawn at zero size on the first frame.
+  </li>
+  <li>
+    <strong>Another Android crash fixed:</strong> after changing the phone’s
+    text size or language with the app open, opening Aim or Stamp settings could
+    close the app.
+  </li>
+  <li>
+    <strong>Complete delete:</strong> deleting a photo in the app also deletes
+    its gallery copy, and the first photo is no longer duplicated. If you
+    decline the phone’s confirmation, the photo stays in both.
+  </li>
+  <li>
+    <strong>Offline map:</strong> the map is now built into the app. Your
+    position and pins show without a network, with a notice if the background is
+    missing; if the map can’t start, a <strong>Reload map</strong> button
+    appears.
+  </li>
+  <li>
+    <strong>Easier to read:</strong> the map stamp has a light background,
+    credits are always visible, and a button recenters the map after you pan.
+  </li>
+  <li>
+    <strong>Position:</strong> the app uses high-accuracy GPS, picks up by
+    itself when you grant permission later, and no longer reuses positions older
+    than 5 minutes.
+  </li>
+  <li>
+    <strong>Aimed target:</strong> locking is immediate even offline,
+    <strong>Lock target</strong> explains when GPS or compass is missing, and an
+    invalid drag puts the pin back.
+  </li>
+  <li>
+    <strong>Faster shutter:</strong> the photo is taken right away, without
+    waiting for a position. If the camera is busy you get a message with
+    <strong>Try again</strong>; if stamping fails, the app tells you.
+  </li>
+  <li>
+    <strong>Gallery and capture log:</strong> safer saving if the app closes
+    suddenly or you shoot in quick succession; on iOS, photos stay visible after
+    an app update.
+  </li>
+  <li>
+    <strong>Battery and memory:</strong> the camera and map are released while
+    you use another tab.
   </li>
 </ul>
 <h2>1.3.1 (16 December 2026)</h2>

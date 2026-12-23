@@ -250,7 +250,7 @@ The **Map** tab shows the same effective geo point used by the stamp:
 - on the map itself, the same **live stamp** as Camera (date/time, coordinates, meta, place, and custom text, per Stamp settings);
 - **Copy** puts the text on the clipboard; **Maps** opens Apple Maps / Google Maps; **Save as photo** captures the map (with pins) and saves it into the in-app Photos gallery with the same stamp as a camera shot.
 
-Without GPS the tab stays usable: a hint appears and there is no marker. Map tiles need a network: on **iOS** and **Android**, Leaflet with OpenTopoMap (no API key). Copy and opening Maps still work when coordinates are available.
+Without GPS the tab stays usable: a hint appears and there is no marker. The map background (OpenTopoMap) needs a network: without it, your position and pins stay visible and a notice tells you. If the map can’t start, use **Reload map**. After panning, the button at the bottom right recenters it. Copy and opening Maps still work when coordinates are available.
 
 ---
 
@@ -264,11 +264,11 @@ Without GPS the tab stays usable: a hint appears and there is no marker. Map til
 
 ### In-app gallery vs system album
 
-| Comparison               | In-app gallery                                                    | “AIB Camera” album                               |
-| ------------------------ | ----------------------------------------------------------------- | ------------------------------------------------ |
-| Role                     | **Source of truth**                                               | Copy in the phone library (if permission allows) |
-| Needs Photos permission? | No                                                                | Yes, if you want the copy                        |
-| Delete in app            | Removes the local file and, when present, the Photos library copy | n/a                                              |
+| Comparison               | In-app gallery                                                                                                       | “AIB Camera” album                               |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Role                     | **Source of truth**                                                                                                  | Copy in the phone library (if permission allows) |
+| Needs Photos permission? | No                                                                                                                   | Yes, if you want the copy                        |
+| Delete in app            | Removes the local file and the Photos library copy; if you decline the phone’s confirmation, the photo stays in both | n/a                                              |
 
 <aside class="callout">
 
@@ -319,7 +319,7 @@ After stamping the app tries to write on the JPEG, among other fields:
 
 Without network or GPS, the stamp shows fallback text (_Coordinates unavailable_, _Place unavailable_) and omits wind, without blocking the shutter.
 
-On older or constrained devices, the app **degrades quietly**: if Skia stamp fails the unstamped JPEG stays in the gallery; without native EXIF, photo + gallery + log remain; without Photos permission only the in-app gallery remains; fonts and haptics use system fallbacks. The shutter must not block for these details.
+On older or constrained devices, the app **degrades quietly**: if Skia stamp fails the unstamped JPEG stays in the gallery and a message tells you; without native EXIF, photo + gallery + log remain; without Photos permission only the in-app gallery remains; fonts and haptics use system fallbacks. The shutter must not block for these details.
 
 ---
 

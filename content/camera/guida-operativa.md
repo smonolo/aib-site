@@ -250,7 +250,7 @@ La scheda **Mappa** mostra il punto geo **effettivo** usato anche dal timbro:
 - sullo stesso riquadro della mappa, il **timbro live** come in Fotocamera (data/ora, coordinate, meta, luogo e testo personalizzato, secondo la Configurazione);
 - **Copia** il testo negli appunti; **Mappe** apre Apple Maps / Google Maps; **Salva come foto** cattura la mappa (con i pin) e la salva in Foto dell’app con lo stesso timbro delle scatti dalla fotocamera.
 
-Senza GPS la scheda resta utilizzabile: compare un avviso e non c’è marker. I tile richiedono rete: su **iOS** e **Android** Leaflet con OpenTopoMap (nessuna chiave API). Copia e condivisione del testo funzionano comunque quando le coordinate sono disponibili.
+Senza GPS la scheda resta utilizzabile: compare un avviso e non c’è marker. Lo sfondo della mappa (OpenTopoMap) richiede rete: senza, posizione e pin restano visibili e un avviso lo segnala. Se la mappa non si avvia, usa **Ricarica la mappa**. Dopo averla spostata, il pulsante in basso a destra la ricentra. Copia e condivisione del testo funzionano comunque quando le coordinate sono disponibili.
 
 ---
 
@@ -264,11 +264,11 @@ Senza GPS la scheda resta utilizzabile: compare un avviso e non c’è marker. I
 
 ### Galleria in-app e album di sistema
 
-| Confronto               | Galleria in-app                                                        | Album «AIB Camera»                                             |
-| ----------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Ruolo                   | **Fonte di verità**                                                    | Copia nella libreria del telefono (se il permesso lo consente) |
-| Serve il permesso Foto? | No                                                                     | Sì, se si vuole la copia                                       |
-| Eliminazione dall’app   | Rimuove il file locale e, se presente, anche la copia in Libreria Foto | n/d                                                            |
+| Confronto               | Galleria in-app                                                                                                       | Album «AIB Camera»                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Ruolo                   | **Fonte di verità**                                                                                                   | Copia nella libreria del telefono (se il permesso lo consente) |
+| Serve il permesso Foto? | No                                                                                                                    | Sì, se si vuole la copia                                       |
+| Eliminazione dall’app   | Rimuove il file locale e la copia in Libreria Foto; se si rifiuta la conferma del telefono, la foto resta in entrambe | n/d                                                            |
 
 <aside class="callout">
 
@@ -319,7 +319,7 @@ Dopo il timbro l’app prova a scrivere sul JPEG, tra l’altro:
 
 Senza rete o senza GPS, il timbro mostra i testi di fallback (_Coordinate non disponibili_, _Luogo non disponibile_) e omette il vento, senza bloccare lo scatto.
 
-Su dispositivi più vecchi o con moduli nativi limitati, l’app **degrada in silenzio**: se il timbro Skia fallisce resta il JPEG non timbrato in galleria; senza EXIF nativo restano foto + galleria + registro; senza permesso Foto resta solo la galleria in-app; font e vibrazione usano fallback di sistema. Lo scatto non deve bloccarsi per questi dettagli.
+Su dispositivi più vecchi o con moduli nativi limitati, l’app **degrada in silenzio**: se il timbro Skia fallisce resta il JPEG non timbrato in galleria e compare un avviso; senza EXIF nativo restano foto + galleria + registro; senza permesso Foto resta solo la galleria in-app; font e vibrazione usano fallback di sistema. Lo scatto non deve bloccarsi per questi dettagli.
 
 ---
 

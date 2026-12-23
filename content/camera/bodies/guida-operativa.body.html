@@ -619,11 +619,12 @@
   </li>
 </ul>
 <p>
-  Senza GPS la scheda resta utilizzabile: compare un avviso e non c’è marker. I
-  tile richiedono rete: su <strong>iOS</strong> e
-  <strong>Android</strong> Leaflet con OpenTopoMap (nessuna chiave API). Copia e
-  condivisione del testo funzionano comunque quando le coordinate sono
-  disponibili.
+  Senza GPS la scheda resta utilizzabile: compare un avviso e non c’è marker. Lo
+  sfondo della mappa (OpenTopoMap) richiede rete: senza, posizione e pin restano
+  visibili e un avviso lo segnala. Se la mappa non si avvia, usa
+  <strong>Ricarica la mappa</strong>. Dopo averla spostata, il pulsante in basso
+  a destra la ricentra. Copia e condivisione del testo funzionano comunque
+  quando le coordinate sono disponibili.
 </p>
 <hr />
 <h2>10. Galleria (scheda Foto)</h2>
@@ -674,7 +675,8 @@
     <tr>
       <td>Eliminazione dall’app</td>
       <td>
-        Rimuove il file locale e, se presente, anche la copia in Libreria Foto
+        Rimuove il file locale e la copia in Libreria Foto; se si rifiuta la
+        conferma del telefono, la foto resta in entrambe
       </td>
       <td>n/d</td>
     </tr>
@@ -777,9 +779,10 @@
 <p>
   Su dispositivi più vecchi o con moduli nativi limitati, l’app
   <strong>degrada in silenzio</strong>: se il timbro Skia fallisce resta il JPEG
-  non timbrato in galleria; senza EXIF nativo restano foto + galleria +
-  registro; senza permesso Foto resta solo la galleria in-app; font e vibrazione
-  usano fallback di sistema. Lo scatto non deve bloccarsi per questi dettagli.
+  non timbrato in galleria e compare un avviso; senza EXIF nativo restano foto +
+  galleria + registro; senza permesso Foto resta solo la galleria in-app; font e
+  vibrazione usano fallback di sistema. Lo scatto non deve bloccarsi per questi
+  dettagli.
 </p>
 <hr />
 <h2>14. Condivisione</h2>

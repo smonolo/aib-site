@@ -594,10 +594,11 @@
   </li>
 </ul>
 <p>
-  Without GPS the tab stays usable: a hint appears and there is no marker. Map
-  tiles need a network: on <strong>iOS</strong> and <strong>Android</strong>,
-  Leaflet with OpenTopoMap (no API key). Copy and opening Maps still work when
-  coordinates are available.
+  Without GPS the tab stays usable: a hint appears and there is no marker. The
+  map background (OpenTopoMap) needs a network: without it, your position and
+  pins stay visible and a notice tells you. If the map can’t start, use
+  <strong>Reload map</strong>. After panning, the button at the bottom right
+  recenters it. Copy and opening Maps still work when coordinates are available.
 </p>
 <hr />
 <h2>10. Gallery (Photos tab)</h2>
@@ -646,7 +647,10 @@
     </tr>
     <tr>
       <td>Delete in app</td>
-      <td>Removes the local file and, when present, the Photos library copy</td>
+      <td>
+        Removes the local file and the Photos library copy; if you decline the
+        phone’s confirmation, the photo stays in both
+      </td>
       <td>n/a</td>
     </tr>
   </tbody>
@@ -742,10 +746,10 @@
 </p>
 <p>
   On older or constrained devices, the app <strong>degrades quietly</strong>: if
-  Skia stamp fails the unstamped JPEG stays in the gallery; without native EXIF,
-  photo + gallery + log remain; without Photos permission only the in-app
-  gallery remains; fonts and haptics use system fallbacks. The shutter must not
-  block for these details.
+  Skia stamp fails the unstamped JPEG stays in the gallery and a message tells
+  you; without native EXIF, photo + gallery + log remain; without Photos
+  permission only the in-app gallery remains; fonts and haptics use system
+  fallbacks. The shutter must not block for these details.
 </p>
 <hr />
 <h2>14. Sharing</h2>
