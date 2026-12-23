@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { DocumentLang } from '@/components/layout/document-lang'
+import { GoogleAnalytics } from '@/components/layout/google-analytics'
 import { themeBootScript } from '@/lib/theme'
 import { SITE_ORIGIN } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="flex min-h-full flex-col bg-aib-canvas text-aib-fg antialiased dark:bg-aib-canvas-inverse dark:text-aib-fg-inverse">
         <DocumentLang />
         {children}
+        <GoogleAnalytics />
       </body>
     </html>
   )
