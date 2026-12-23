@@ -7,6 +7,7 @@
 - **First-launch permissions:** prompts are now **sequenced** (Camera → Location → Photos) instead of overlapping, so the system Photos dialog appears reliably without blocking the camera preview.
 - **Consistent Photos access:** uses a single read/write permission request aligned with **Settings**, so saving to the «AIB Camera» album, deleting copies, and the status shown in Settings always agree.
 - **Non-blocking notice:** if Photos permission is denied, the camera shows a one-time notice per session letting you know the photo is saved in the app only and that enabling Photos in Settings syncs a copy to your phone gallery.
+- **Map and Aim mode:** hardened the Android map WebView (preventing crashes when switching tabs with an aimed target active), avoided zero-size stamp rendering on the first frame, and kept **Lock target** tappable so it clearly explains when GPS or compass heading is missing.
 
 ## 1.3.1 (16 December 2026)
 

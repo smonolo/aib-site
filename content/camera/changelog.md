@@ -7,6 +7,7 @@
 - **Permessi al primo avvio:** richieste **in sequenza** (Fotocamera → Posizione → Foto) anziché sovrapposte, così la finestra di sistema per l’accesso a Foto compare in modo affidabile senza bloccare il mirino.
 - **Libreria Foto coerente:** richiesta unica in lettura/scrittura allineata alle **Impostazioni**, così il salvataggio nell’album «AIB Camera», l’eliminazione e lo stato mostrato in Impostazioni corrispondono sempre.
 - **Avviso non bloccante:** se il permesso Foto è negato, lo scatto mostra una sola volta per sessione un avviso discreto che ricorda che la foto resta salvata nell’app e può essere sincronizzata abilitando Foto nelle Impostazioni.
+- **Mappa e Punto mirato:** migliorata la stabilità della WebView mappa su Android (evitando crash al cambio scheda e con punto mirato attivo), impedito il rendering del timbro a dimensione zero al primo frame, e reso sempre cliccabile il pulsante **Blocca punto** così mostra chiaramente se mancano GPS o bussola.
 
 ## 1.3.1 (16 dicembre 2026)
 
