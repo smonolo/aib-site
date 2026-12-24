@@ -11,9 +11,10 @@ This file describes the marketing site. AIB Camera and AIB SITAC share the neutr
 | Mark        | `lib/brand/mark.ts`            | One colour, never outlined                                                                  |
 | Terrain     | `scripts/generate-terrain.mjs` | One sheet of ground for everything. Show different parts of it; never draw a second terrain |
 | Profile     | `lib/brand/profile.ts`         | A section cut through that same terrain. It closes every page, above the footer             |
+| Relief      | `public/brand/relief.svg`      | That same terrain raised and seen at an angle, always on the dark canvas                    |
 | Instruments | `lib/brand/drawings.ts`        | Plain path data, shared by the site, the share cards and the exported files                 |
 
-- `npm run brand:terrain` rebuilds the terrain and the profile, `npm run brand:kit` exports every piece as SVG (light and dark) to `brand/`, and `npm run brand:share-cards` rebuilds `public/og/`. Run the last two after changing a drawing. Never edit the output by hand.
+- `npm run brand:terrain` rebuilds the terrain, the relief and the profile, `npm run brand:kit` exports every piece as SVG (light and dark) to `brand/`, and `npm run brand:share-cards` rebuilds `public/og/`. Run the last two after changing a drawing. Never edit the output by hand. The share cards need a browser: set `PUPPETEER_EXECUTABLE_PATH` if puppeteer cannot find one.
 - Terrain lines are thin, with every fourth line thicker, as on a printed map. They are always neutral, except on the sample incident map.
 - Instruments use only the tones in `drawings.ts`: ink, faint, paper, solid and red, with a 1.5px line and one dash pattern. A new drawing must be a real instrument or survey sign that explains the feature next to it: no people, documents, devices or clouds.
 - Each drawing has exactly one red accent, on the thing being measured or read.
@@ -46,7 +47,8 @@ Headings are sentence case. Class strings live in `lib/styles.ts`. The stamp dra
 - Shell: `shellClass`, `max-w-5xl`. Pages scroll normally; no nested scroll panels.
 - Header: the mark already says AIB, so its links are just “Camera” and “SITAC”. Every control that opens a menu has a chevron. Languages are written out, never shown as flags. Links that leave the site carry an outgoing arrow.
 - Header and product tabs are solid. The header is transparent only over the hub hero, before scrolling.
-- The footer is dark in both themes and closes every page.
+- Both header bars are `fixed`, never `sticky`: a sticky bar moves with the macOS overscroll bounce and opens a gap under the header.
+- The hub hero and the footer are dark in both themes. The footer closes every page.
 - Camera and SITAC get equal weight wherever they appear together, Camera first.
 - Sections have 72px of vertical padding on phones and 112px from `sm`. On the hub and product homes they alternate between `aib-canvas` and `aib-surface`; use `sectionClass` and `raisedSectionClass`. Documents stay on one tone.
 - Lists of facts use hairline rows, not cards. Features, symbols and principles use connected hairline cells (`cellGridClass`, `cellClass`) that meet the sheet frame. Panels are for things you look at or operate.
@@ -72,7 +74,7 @@ Headings are sentence case. Class strings live in `lib/styles.ts`. The stamp dra
 | `Ridge`         | The terrain profile above the footer, with a survey point on the summit                       |
 | `StampReader`   | The stamp explained; pointing at a row highlights its line on the photo                       |
 
-These are decoration: hide them from assistive technology and keep them behind the content. Only faint terrain may pass behind text.
+`Relief`, `Contours`, `SheetFrame`, `Ruler`, `CompassTape`, `CompassRose`, `SurveyPlate` and `Ridge` are decoration: hide them from assistive technology and keep them behind the content. Only faint terrain may pass behind text; stronger lines fade out before they reach it. The other pieces are content and need accessible names and keyboard access.
 
 ## Imagery
 
@@ -83,7 +85,9 @@ These are decoration: hide them from assistive technology and keep them behind t
 - Sample data on stamps and maps carries the visible note from `uiCopy().demo.note`.
 - Never show institutional logos, uniforms or vehicles in a way that suggests endorsement.
 
-## Motion
+## Motion and interaction
+
+Interactions explain the product: each one lets people try or read something real from the apps, and stays simple. Check behaviour and wording against `../aib-camera` and `../aib-sitac` before adding one.
 
 Motion only follows a user's action, scrolling and pointing included. Every transition has a `motion-reduce` fallback. The compass turns with a CSS scroll timeline and stays still where that is unsupported.
 
@@ -91,23 +95,34 @@ Motion only follows a user's action, scrolling and pointing included. Every tran
 - Demo controls behave like the app: same timing, colours and labels. Keep the screen's inactive parts out of the accessibility tree.
 - The phone is drawn in iPhone points: `PhoneFrame` sets `--pt` and rescales `--spacing`, so inside it `size-10` is 40pt. The screen is 402 × 874pt with a thin black bezel; do not add grey rings around it. The tab bar is the floating iOS capsule, icons only, like the app's native tabs.
 - Language and theme in the phone's settings change the site itself.
-- Anything a pointer can do on a map also works from a labelled button or slider outside the map.
-- Below 480px of height (the `short` variant: landscape phones, strong zoom) the sub-bar scrolls away and dialogs use a shallower map.
-- Touch targets are 44px. Compact link rows are only for a mouse (`pointer-fine`).
-- High-contrast mode drops shadows and backgrounds, so focus and selected states also get an outline there (`app/globals.css`).
 
 ## Accessibility
 
 - Target WCAG 2.2 AA. Font sizes are in `rem` so they follow the reader's browser setting.
 - Focus is a solid 2px ring in the foreground colour (white over photos), from `lib/focus.ts`. Never lower its opacity.
-- Touch targets are at least 44px. Accessible names start with the visible text.
+- Touch targets are at least 44px. Compact link rows are only for a mouse (`pointer-fine`). Accessible names start with the visible text.
 - Wide tables go in `TableRegion`. Stepper buttons use `aria-disabled` at the ends so keyboard focus is not lost.
 - Text over photos gets its contrast from a smooth dark gradient on the photo. Never use a text shadow outside the app's own photo stamp.
+- Below 480px of height (the `short` variant: landscape phones, strong zoom) the sub-bar scrolls away and dialogs use a shallower map.
+- High-contrast mode drops shadows and backgrounds, so focus and selected states also get an outline there (`app/globals.css`).
+- Anything a pointer can do on a map also works from a labelled button or slider outside the map.
 - Theme-dependent images switch in CSS (`dark:`), so they are right before JavaScript loads.
 
 ## Writing
 
+- Headings are specific to the section (“Dallo scatto al registro”), never generic (“Cosa fa”). Italian is written first, then English.
 - Say what a feature does for the person in the field, in one or two short sentences. Product homes list at most six features.
 - Leave implementation terms (protocols, storage, file tags) to the guide and privacy pages.
 - AIB Camera is public on the App Store for iPhone and coming soon to Android. Never say it is available on Android or link Google Play until it is published there. Its product page and guide say it does not replace calling 112.
 - AIB SITAC is a test version. Its hub section, product page, guide and terms say it is not for managing real emergencies, and its buttons say "Prova l’app".
+
+## Tried and rejected
+
+These were built, then dropped. Do not propose them again without a new reason.
+
+- **Dot grids** beside the content: too close to the text and not specific to AIB.
+- **Mixed illustrations** of people, files or devices: they made the site a collection instead of a brand.
+- **Grey ring around the phone** and a flat row of tab icons: neither looks like a current iPhone.
+- **Repeating “AIB”** in the header links, bare two-letter language labels on wide screens, and menus without a chevron.
+- **A fire photo as the hub hero:** it did not match the brand and competed with the photo inside the phone.
+- **The smoke photo redrawn as contour lines:** nobody could tell what it was. Contour lines are for ground; a real fire needs a real photo. A drawing must be understood without its caption.
