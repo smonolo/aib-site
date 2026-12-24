@@ -16,6 +16,8 @@
 - **Punto mirato:** il blocco è immediato anche senza rete, il pulsante **Blocca punto** spiega se mancano GPS o bussola, e un trascinamento non valido riporta il pin al suo posto.
 - **Scatto più rapido:** la foto viene scattata subito, senza attendere la posizione. Se la fotocamera è occupata compare un avviso con **Riprova**; se il timbro non riesce, l’app lo segnala.
 - **Galleria e registro scatti:** salvataggio più sicuro in caso di chiusura improvvisa o di scatti ravvicinati; su iOS le foto restano visibili dopo un aggiornamento dell’app.
+- **Barra di stato (iPhone):** ora e batteria restano leggibili anche quando il tema dell’app è diverso da quello del telefono.
+- **Crediti meteo:** in Impostazioni c’è il link a Open-Meteo, che fornisce i dati del vento.
 - **Batteria e memoria:** fotocamera e mappa vengono rilasciate quando si usa un’altra scheda.
 
 ## 1.3.1 (16 dicembre 2026)

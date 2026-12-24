@@ -105,7 +105,7 @@ L’app **non** è realizzata, approvata né affiliata a Protezione Civile, Vigi
 - Tema dell’app: **Sistema** (predefinito, sincronizzato con il tema del sistema operativo), **Chiaro** o **Scuro**, selezionabile in **Impostazioni** e memorizzato sul dispositivo.
 - Fuso orario sul timbro: sempre **Europe/Rome**, indipendente dal fuso impostato sul telefono.
 
-L’app è **in fase di test** e non è ancora disponibile pubblicamente. Non farci affidamento in un’emergenza reale. Informazioni aggiornate su disponibilità e distribuzione: [aib.smnl.dev/camera](https://aib.smnl.dev/camera). Per adozioni organizzate (distribuzione a più dispositivi, build dedicate), contattare lo sviluppatore (vedi § 17).
+L’app è **disponibile per iPhone su App Store** e arriverà **presto su Android**, dove è in fase di test. Non sostituisce la chiamata al 112. Informazioni aggiornate su disponibilità e distribuzione: [aib.smnl.dev/camera](https://aib.smnl.dev/camera). Per adozioni organizzate (distribuzione a più dispositivi, build dedicate), contattare lo sviluppatore (vedi § 17).
 
 ---
 
@@ -132,7 +132,7 @@ Barra a schede in basso, con **solo icone**: su iOS è quella nativa del sistema
 1. **Fotocamera**: scatto e anteprima del timbro
 2. **Mappa**: punto effettivo (Qui o Mirato), stesso foglio **Punta** della fotocamera, stesse informazioni del timbro, copia / condivisione e apertura nelle Mappe di sistema
 3. **Foto**: galleria in-app
-4. **Impostazioni**: lingua (Italiano / English), permessi, versione e ID installazione (tocca per copiare), registro scatti, link a questa guida e informativa privacy. La configurazione del timbro si apre dall’icona in alto a destra sulla fotocamera.
+4. **Impostazioni**: lingua (Italiano / English), permessi, versione e ID installazione (tocca per copiare), registro scatti, link a questa guida, all’informativa privacy, ai termini e ai crediti dei dati meteo. La configurazione del timbro si apre dall’icona in alto a destra sulla fotocamera.
 
 I nomi restano disponibili a VoiceOver / TalkBack tramite etichette di accessibilità.
 

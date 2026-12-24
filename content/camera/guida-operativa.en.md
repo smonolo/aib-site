@@ -105,7 +105,7 @@ The app is **not** built, endorsed, or affiliated with Civil Protection, the Fir
 - App theme: **System** (default, synced with the OS theme), **Light**, or **Dark**, selectable in **Settings** and stored on the device.
 - Stamp timezone: always **Europe/Rome**, independent of the phone timezone.
 
-The app is **in testing** and not publicly available yet. Do not rely on it in a real emergency. Up-to-date availability and distribution: [aib.smnl.dev/camera](https://aib.smnl.dev/camera). For organized rollouts (many devices, dedicated builds), contact the developer (see § 17).
+The app is **available for iPhone on the App Store** and **coming soon to Android**, where it is in testing. It does not replace calling 112. Up-to-date availability and distribution: [aib.smnl.dev/camera](https://aib.smnl.dev/camera). For organized rollouts (many devices, dedicated builds), contact the developer (see § 17).
 
 ---
 
@@ -132,7 +132,7 @@ A bottom tab bar with **icons only**: the native system bar on iOS, docked to th
 1. **Camera**: capture and stamp preview
 2. **Map**: effective point (Me or Aimed), the same **Aim** sheet as Camera, stamp-parity info, copy, open in system Maps, and save the map as a stamped in-app photo
 3. **Photos**: in-app gallery
-4. **Settings**: language (Italiano / English), permissions, version and install ID (tap to copy), capture log, links to this guide and the privacy policy. Stamp settings open from the icon at the top right of the camera.
+4. **Settings**: language (Italiano / English), permissions, version and install ID (tap to copy), capture log, links to this guide, the privacy policy, the terms, and the weather data credit. Stamp settings open from the icon at the top right of the camera.
 
 Names stay available to VoiceOver / TalkBack via accessibility labels.
 

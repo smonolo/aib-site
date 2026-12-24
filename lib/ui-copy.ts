@@ -128,7 +128,7 @@ const it: UiCopy = {
     cameraTitle: 'Ogni foto sa dove e quando',
     sitacTitle: 'L’intervento, segno dopo segno',
     cameraBody:
-      'Una fotocamera che imprime data, ora e posizione su ogni scatto. Per documentare un incendio, condividere la foto o leggere le coordinate a chi risponde (ad es. 112). È in fase di test: non farci affidamento in un’emergenza reale.',
+      'Una fotocamera che imprime data, ora e posizione su ogni scatto. Per documentare un incendio, condividere la foto o leggere le coordinate a chi risponde (ad es. 112). È su App Store per iPhone e arriverà presto su Android.',
     sitacBody:
       'Una mappa tattica da disegnare insieme. Ogni segno ha un orario, e la timeline fa ripercorrere l’intervento dall’inizio. È una versione di prova, non per emergenze reali.',
     discoverCamera: 'Scopri AIB Camera',
@@ -226,7 +226,7 @@ const en: UiCopy = {
     cameraTitle: 'Every photo knows where and when',
     sitacTitle: 'The incident, mark by mark',
     cameraBody:
-      'A camera that prints date, time and position on every shot. Use it to document a fire, share the photo or read the coordinates to responders (e.g. 112). It is in testing: do not rely on it in a real emergency.',
+      'A camera that prints date, time and position on every shot. Use it to document a fire, share the photo or read the coordinates to responders (e.g. 112). It is on the App Store for iPhone and coming soon to Android.',
     sitacBody:
       'A tactical map you draw together. Every mark has a time, and the timeline replays the incident from the start. It is a test version, not for real emergencies.',
     discoverCamera: 'Explore AIB Camera',

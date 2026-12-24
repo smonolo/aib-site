@@ -141,14 +141,14 @@ const it: AibCopy = {
   home: {
     title: 'AIB Camera',
     description:
-      'Fotocamera di campo per incendi boschivi: ogni foto porta impressi data, ora, posizione e luogo. Funziona offline, senza account. In fase di test.',
+      'Fotocamera di campo per incendi boschivi: ogni foto porta impressi data, ora, posizione e luogo. Funziona offline, senza account. Su iPhone, presto su Android.',
     lead: 'La fotocamera che scrive su ogni foto dove e quando è stata scattata.',
     status:
-      'In fase di test: non è ancora disponibile pubblicamente. Non farci affidamento in un’emergenza reale.',
-    testerCta: 'Partecipa al test',
-    testerSubject: 'Test di AIB Camera',
+      'Disponibile per iPhone su App Store. Presto su Android. Non sostituisce la chiamata al 112.',
+    testerCta: 'Prova la versione Android',
+    testerSubject: 'Test di AIB Camera per Android',
     testerBody:
-      'Ciao, vorrei provare AIB Camera.\n\nTelefono (modello e Android o iPhone):\nEmail dell’account Google o Apple del telefono:\n',
+      'Ciao, vorrei provare AIB Camera su Android.\n\nModello del telefono e versione di Android:\nEmail dell’account Google del telefono:\n',
     intro1:
       'Serve a documentare un incendio boschivo: scatti, condividi la foto con chi deve vederla, oppure leggi le coordinate a chi risponde all’emergenza (ad es. 112).',
     intro2:
@@ -220,14 +220,14 @@ const it: AibCopy = {
       'Registro delle versioni di AIB Camera: cosa è cambiato in ogni versione, dalla 1.0.0 alla versione corrente.',
     heading: 'Novità',
     leadHtml:
-      'Cosa è cambiato in ogni versione. Quella corrente è la <strong>1.4.0</strong>, in fase di test.',
+      'Cosa è cambiato in ogni versione. Quella corrente è la <strong>1.4.0</strong>, su App Store per iPhone e presto su Android.',
   },
   privacy: {
     title: 'Informativa privacy: AIB Camera',
     description:
-      'Informativa privacy di AIB Camera: app aperta a chiunque. Fotografia di campo sul dispositivo; foto, impostazioni, registro scatti e posizione restano sul telefono.',
+      'Informativa privacy di AIB Camera: app aperta a chiunque. Fotografia di campo sul dispositivo; foto, impostazioni e registro scatti restano sul telefono.',
     heading: 'Informativa privacy: AIB Camera',
-    updated: 'Ultimo aggiornamento: 7 dicembre 2026',
+    updated: 'Ultimo aggiornamento: 24 dicembre 2026',
     intro1Html:
       'AIB Camera è un’app mobile per la fotografia di campo nell’antincendio boschivo (AIB) e situazioni simili. È aperta a chiunque: utile per scattare foto geolocalizzate timbrate, condividerle (WhatsApp, Telegram, …) o leggere coordinate a chi risponde all’emergenza (ad es. 112).',
     intro2:
@@ -240,6 +240,7 @@ const it: AibCopy = {
       'La <strong>posizione</strong> è opzionale e serve a stampare coordinate, altitudine, direzione, vento (se disponibile) e luogo sulla foto, a mostrarli nella scheda <strong>Mappa</strong>, e a scrivere i campi GPS corrispondenti nell’EXIF JPEG quando possibile. Puoi anche bloccare un <strong>punto mirato</strong> (GPS + bussola + distanza inserita): le coordinate stimate possono sostituire la tua posizione sul timbro e sulla mappa finché non le cancelli.',
       'L’accesso alla <strong>libreria Foto</strong> è opzionale (chiesto subito dopo la fotocamera, come la posizione) e serve a salvare le foto timbrate nell’album «AIB Camera» e a rimuovere quelle copie quando elimini gli elementi dall’app.',
       'La rete serve per la <strong>geocodifica inversa opzionale</strong> (da GPS a etichetta di luogo), per il <strong>vento attuale opzionale</strong> sul punto del timbro (Open-Meteo: velocità e direzione; in cache sul dispositivo; omesso offline; lo scatto non attende la richiesta) e per i <strong>tile della mappa</strong> (OpenTopoMap via Leaflet su iOS e Android, senza Google Maps) quando apri la scheda Mappa. Etichette di luogo e campioni di vento vicini possono restare in cache per riuso offline. Copiare le coordinate o aprire un link mappe non richiede i tile. Salvare la mappa come foto cattura la vista sullo schermo e applica il timbro sul dispositivo.',
+      'La richiesta del vento invia a <strong>Open-Meteo</strong> le coordinate esatte del punto del timbro, senza nome, foto, ID di scatto o ID installazione. Open-Meteo dichiara che i log dei suoi server possono contenere indirizzi IP e coordinate e vengono eliminati dopo 90 giorni (<a href="https://open-meteo.com/en/terms">termini di Open-Meteo</a>). Per evitarlo, disattiva <strong>Vento</strong> nella configurazione del timbro.',
     ],
     dataTitle: 'Dati trattati dall’app',
     colData: 'Dato',
@@ -406,14 +407,14 @@ const en: AibCopy = {
   home: {
     title: 'AIB Camera',
     description:
-      'Field camera for wildfires: every photo carries its date, time, position and place. Works offline, no account. Currently in testing.',
+      'Field camera for wildfires: every photo carries its date, time, position and place. Works offline, no account. On iPhone, coming soon to Android.',
     lead: 'The camera that writes where and when on every photo.',
     status:
-      'In testing: not publicly available yet. Do not rely on it in a real emergency.',
-    testerCta: 'Join the test',
-    testerSubject: 'AIB Camera testing',
+      'Available for iPhone on the App Store. Coming soon to Android. It does not replace calling 112.',
+    testerCta: 'Try the Android version',
+    testerSubject: 'AIB Camera testing on Android',
     testerBody:
-      'Hi, I would like to try AIB Camera.\n\nPhone (model, and Android or iPhone):\nEmail of the phone’s Google or Apple account:\n',
+      'Hi, I would like to try AIB Camera on Android.\n\nPhone model and Android version:\nEmail of the phone’s Google account:\n',
     intro1:
       'Use it to document a wildfire: take the photo, share it with whoever needs to see it, or read the coordinates to emergency responders (e.g. 112).',
     intro2:
@@ -486,14 +487,14 @@ const en: AibCopy = {
       'AIB Camera release notes: what changed in each version, from 1.0.0 to the current release.',
     heading: 'Changelog',
     leadHtml:
-      'What changed in each version. The current one is <strong>1.4.0</strong>, in testing.',
+      'What changed in each version. The current one is <strong>1.4.0</strong>, on the App Store for iPhone and coming soon to Android.',
   },
   privacy: {
     title: 'Privacy policy: AIB Camera',
     description:
-      'AIB Camera privacy policy: app open to anyone. On-device field photography; photos, settings, capture log, and location stay on the phone.',
+      'AIB Camera privacy policy: app open to anyone. On-device field photography; photos, settings, and capture log stay on the phone.',
     heading: 'Privacy policy: AIB Camera',
-    updated: 'Last updated: 7 December 2026',
+    updated: 'Last updated: 24 December 2026',
     intro1Html:
       'AIB Camera is a mobile app for field photography in wildfire response (AIB) and similar situations. It is open to anyone: useful for stamped, geotagged photos, sharing them (WhatsApp, Telegram, …), or reading coordinates to emergency responders (e.g. 112).',
     intro2: 'This policy describes how the app handles data on the device.',
@@ -505,6 +506,7 @@ const en: AibCopy = {
       '<strong>Location</strong> is optional and is used to print coordinates, altitude, heading, wind (when available), and place on photos, show them on the <strong>Map</strong> tab, and write matching GPS EXIF fields when possible. You can also lock an <strong>aimed target</strong> (GPS + compass + entered distance): estimated coordinates can replace your position on the stamp and map until you clear them.',
       '<strong>Photos library</strong> access is optional (requested early after Camera, like Location) and is used to save stamped photos into the “AIB Camera” album and remove those copies when you delete items in the app.',
       'Network is used for optional <strong>reverse geocoding</strong> (GPS → place label), optional <strong>current wind</strong> for the stamp point (Open-Meteo: speed and direction; cached on device; omitted offline; capture never waits on the request), and for <strong>map tiles</strong> (OpenTopoMap via Leaflet on iOS and Android: not Google Maps) when you open the Map tab. Nearby place labels and wind samples may stay cached for offline reuse. Copying coordinates or opening a maps link does not require map tiles. Saving the map as a photo captures the on-screen view and stamps it on device.',
+      'The wind lookup sends the exact coordinates of the stamp point to <strong>Open-Meteo</strong>, without your name, photos, capture ID, or install ID. Open-Meteo states that its server logs may contain IP addresses and coordinates and are deleted after 90 days (<a href="https://open-meteo.com/en/terms">Open-Meteo terms</a>). To avoid this, turn off <strong>Wind</strong> in the stamp settings.',
     ],
     dataTitle: 'Data processed by the app',
     colData: 'Data',

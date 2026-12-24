@@ -72,5 +72,5 @@ Motion only follows a user's action. Every transition has a `motion-reduce` fall
 
 - Say what a feature does for the person in the field, in one or two short sentences. Product homes list at most six features.
 - Leave implementation terms (protocols, storage, file tags) to the guide and privacy pages.
-- Never say AIB Camera is available or link a store until it is published. While it is in testing, the hub, its product page and the guide say so, and say not to rely on it in a real emergency.
+- AIB Camera is public on the App Store for iPhone and coming soon to Android. Never say it is available on Android or link Google Play until it is published there. Its product page and guide say it does not replace calling 112.
 - AIB SITAC is a test version. Its hub section, product page, guide and terms say it is not for managing real emergencies, and its buttons say "Prova l’app".

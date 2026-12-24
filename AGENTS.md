@@ -15,7 +15,7 @@ Marketing site for the AIB product family at **aib.smnl.dev**. Product apps live
 ## Product constraints
 
 - **Public audience.** Never imply membership, affiliation, or restricted access.
-- **Test status.** AIB Camera is in testing and AIB SITAC is a test version. Keep the notices described in [DESIGN.md](./DESIGN.md).
+- **Test status.** AIB Camera is public on iOS and coming soon on Android (in testing there); AIB SITAC is a test version. Keep the notices described in [DESIGN.md](./DESIGN.md).
 - **Unofficial.** No Protezione Civile / VVF / Regione logos or endorsement language.
 - **Design system.** Follow [DESIGN.md](./DESIGN.md) for type, colour, imagery and signature components. Match AIB Camera + AIB SITAC web tokens (`aib-*` colors, radii `12`/`16`, primary = dark/light fill not brand-red CTAs; brand `#AF2525` is identity/destructive only).
 - **Wider layout** than the old narrow column: shell `max-w-5xl`; hairline feature lists on product homes.

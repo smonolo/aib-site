@@ -16,6 +16,8 @@
 - **Aimed target:** locking is immediate even offline, **Lock target** explains when GPS or compass is missing, and an invalid drag puts the pin back.
 - **Faster shutter:** the photo is taken right away, without waiting for a position. If the camera is busy you get a message with **Try again**; if stamping fails, the app tells you.
 - **Gallery and capture log:** safer saving if the app closes suddenly or you shoot in quick succession; on iOS, photos stay visible after an app update.
+- **Status bar (iPhone):** the clock and battery stay readable when the app theme differs from the phone’s.
+- **Weather credit:** Settings now links to Open-Meteo, which provides the wind data.
 - **Battery and memory:** the camera and map are released while you use another tab.
 
 ## 1.3.1 (16 December 2026)
