@@ -1,22 +1,24 @@
-const CC_BY_SA_3 = {
-  name: 'CC BY-SA 3.0',
-  href: 'https://creativecommons.org/licenses/by-sa/3.0/',
+const CC_BY_2 = {
+  name: 'CC BY 2.0',
+  href: 'https://creativecommons.org/licenses/by/2.0/',
 }
 
 export const photos = {
-  tuscolo: {
-    src: '/photos/tuscolo-2007.jpg',
-    place: { it: 'Monte Tuscolo, 2007', en: 'Monte Tuscolo, Italy, 2007' },
-    author: 'Stef Mec',
-    source: 'https://commons.wikimedia.org/wiki/File:Incendio_castelli.jpg',
-    license: CC_BY_SA_3,
+  smokeCloud: {
+    src: '/photos/smoke-cloud-2012.jpg',
+    place: { it: 'Wyoming, USA, 2012', en: 'Wyoming, USA, 2012' },
+    author: 'Tony Hisgett',
+    source:
+      'https://commons.wikimedia.org/wiki/File:Forest_Fire_(8045036104).jpg',
+    license: CC_BY_2,
   },
-  genoa: {
-    src: '/photos/genoa-2009.jpg',
-    place: { it: 'Genova, 2009', en: 'Genoa, Italy, 2009' },
-    author: 'Janurah',
-    source: 'https://commons.wikimedia.org/wiki/File:Bush_fire-_Genoa_2009.JPG',
-    license: CC_BY_SA_3,
+  simiValley: {
+    src: '/photos/simi-valley-2003.jpg',
+    place: { it: 'Simi Valley, USA, 2003', en: 'Simi Valley, USA, 2003' },
+    author: 'Dennis W. Goff, U.S. Air Force',
+    source:
+      'https://commons.wikimedia.org/wiki/File:Simi_Valley_fire_California_USA.jpg',
+    license: null,
   },
   lasConchas: {
     src: '/photos/las-conchas-2011.jpg',
@@ -24,10 +26,7 @@ export const photos = {
     author: 'Craig D. Allen, USGS',
     source:
       'https://commons.wikimedia.org/wiki/File:ConchasFire_Apache_Mesa_BAND_IMG_0325_cda.jpg',
-    license: {
-      name: 'CC BY 2.0',
-      href: 'https://creativecommons.org/licenses/by/2.0/',
-    },
+    license: CC_BY_2,
   },
   smokeColumn: {
     src: '/photos/smoke-column-2013.jpg',

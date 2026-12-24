@@ -19,7 +19,8 @@ Marketing site for the AIB product family at **aib.smnl.dev**. Product apps live
 - **Unofficial.** No Protezione Civile / VVF / Regione logos or endorsement language.
 - **Design system.** Follow [DESIGN.md](./DESIGN.md) for type, colour, imagery and signature components. Match AIB Camera + AIB SITAC web tokens (`aib-*` colors, radii `12`/`16`, primary = dark/light fill not brand-red CTAs; brand `#AF2525` is identity/destructive only).
 - **Wider layout** than the old narrow column: shell `max-w-5xl`; hairline feature lists on product homes.
-- **i18n.** Site-wide IT default + EN via `?lang=en` (and `localStorage` `aib-site-lang`). Copy: `lib/ui-copy.ts` (chrome/hub), `lib/camera/copy.ts`, `lib/sitac/copy.ts`.
+- **i18n.** Italian is the primary language and has no prefix (`/camera`); English lives under `/en` (`/en/camera`). The URL alone decides the language. Every page needs a route in both `app/(it)` and `app/(en)/en`, sharing its component from `components/pages/`; build internal links with `aibLocaleHref`. `proxy.ts` redirects old `?lang=` links. Copy: `lib/ui-copy.ts` (chrome/hub), `lib/camera/copy.ts`, `lib/sitac/copy.ts`.
+- **Consent.** Google Analytics loads only after the visitor accepts in the cookie banner (`lib/consent.ts`). If the site stores or sends anything new, update `lib/cookies-copy.ts`.
 - **License.** Source-available, all rights reserved: see [LICENSE](./LICENSE). Never call the project open source, and do not change the license or its notices unless the owner asks.
 
 ## Stack rules
@@ -27,6 +28,7 @@ Marketing site for the AIB product family at **aib.smnl.dev**. Product apps live
 - Next.js App Router under `app/`. Shared UI in `components/`; copy and helpers in `lib/`.
 - shadcn primitives in `components/ui/*` restyled to AIB tokens.
 - Marketing copy for Camera: `lib/camera/copy.ts` + `content/camera/` (+ bodies). SITAC: `lib/sitac/copy.ts`.
+- Page metadata goes through `pageMetadata` in `lib/metadata.ts`; share images live in `public/og/`.
 - Canonical host: `https://aib.smnl.dev` (`lib/site.ts`). Old `smnl.dev/aib-*` paths redirect from the personal site.
 
 ## Commands
@@ -38,6 +40,7 @@ npm run build
 npm run check
 npm run format
 npm run brand:terrain
+npm run brand:share-cards
 npm run docs:camera-guide
 npm run docs:camera-changelog
 ```

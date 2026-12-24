@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { Suspense } from 'react'
 import { AibMark } from '@/components/brand/aib-mark'
+import { CookieSettingsButton } from '@/components/layout/cookie-settings-button'
 import { aibCopy } from '@/lib/camera/copy'
 import { focusRingClass } from '@/lib/focus'
 import { aibLocaleHref } from '@/lib/locale'
@@ -18,9 +18,11 @@ const footerLinkClass = cn(
   'inline-flex min-h-11 min-w-11 touch-manipulation items-center rounded-aib-sm text-[0.9375rem] text-aib-muted transition-colors hover:text-aib-fg motion-reduce:transition-none sm:min-h-9 dark:text-aib-muted-dark dark:hover:text-aib-fg-inverse'
 )
 
+const legalLinkClass = cn(footerLinkClass, 'text-[0.8125rem]')
+
 const footerHeadingClass = 'text-[0.9375rem] font-semibold'
 
-function SiteFooterInner() {
+export function SiteFooter() {
   const locale = useSiteLocale()
   const copy = uiCopy(locale)
   const camera = aibCopy(locale).nav
@@ -116,22 +118,25 @@ function SiteFooterInner() {
       <div
         className={cn(
           shellClass,
-          'flex flex-col gap-1 pb-8 text-[0.8125rem] text-aib-muted sm:flex-row sm:justify-between dark:text-aib-muted-dark'
+          'flex flex-col gap-1 pb-8 text-[0.8125rem] text-aib-muted md:flex-row md:items-center md:justify-between dark:text-aib-muted-dark'
         )}
       >
         <p>
           © {site.copyrightYear} {site.credits.author.name}
         </p>
+        <div className="flex flex-wrap gap-x-6">
+          <Link
+            href={aibLocaleHref('/cookies', locale)}
+            className={legalLinkClass}
+          >
+            {copy.consent.policyLink}
+          </Link>
+          <CookieSettingsButton className={legalLinkClass}>
+            {copy.consent.settings}
+          </CookieSettingsButton>
+        </div>
         <p>{copy.footerUnaffiliated}</p>
       </div>
     </footer>
-  )
-}
-
-export function SiteFooter() {
-  return (
-    <Suspense fallback={<div className="h-48" aria-hidden />}>
-      <SiteFooterInner />
-    </Suspense>
   )
 }

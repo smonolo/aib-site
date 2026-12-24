@@ -1,6 +1,5 @@
 'use client'
 
-import { Suspense } from 'react'
 import { useSyncExternalStore } from 'react'
 import { AppIcon } from '@/components/icons/app-icon'
 import {
@@ -21,7 +20,7 @@ import { uiCopy } from '@/lib/ui-copy'
 import { useSiteLocale } from '@/lib/use-site-locale'
 import { cn } from '@/lib/utils'
 
-function ThemeToggleInner({ className }: { className?: string }) {
+export function ThemeToggle({ className }: { className?: string }) {
   const copy = uiCopy(useSiteLocale())
   const preference = useSyncExternalStore(
     subscribeThemePreference,
@@ -67,20 +66,5 @@ function ThemeToggleInner({ className }: { className?: string }) {
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
-  )
-}
-
-export function ThemeToggle({ className }: { className?: string }) {
-  return (
-    <Suspense
-      fallback={
-        <div
-          className={cn('inline-flex min-h-11 min-w-11', className)}
-          aria-hidden
-        />
-      }
-    >
-      <ThemeToggleInner className={className} />
-    </Suspense>
   )
 }

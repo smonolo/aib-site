@@ -34,9 +34,10 @@ const it = {
   },
   home: {
     title: 'AIB SITAC',
+    metaTitle: 'AIB SITAC: mappa tattica condivisa per incendi boschivi',
     description:
-      'Mappa di situazione tattica per incendi boschivi: segni con timestamp, stanze condivise, timeline. Versione di prova, non per emergenze reali.',
-    lead: 'Mappa di situazione tattica per incendi boschivi.',
+      'Disegna simboli, aree e frecce su una mappa condivisa e ripercorri l’intervento. Dal browser, senza account. Versione di prova, non per emergenze reali.',
+    lead: 'Mappa di situazione tattica (SITAC) per incendi boschivi.',
     status: 'Versione di prova: non usarla per gestire emergenze reali.',
     intro1:
       'Disegna simboli, aree e frecce su una mappa condivisa. Ogni segno ha un orario, così puoi ripercorrere come si è evoluto l’intervento.',
@@ -79,9 +80,9 @@ const it = {
     contactsTitle: 'Contatti',
   },
   guide: {
-    title: 'AIB SITAC: Guida',
+    title: 'Guida: AIB SITAC',
     description:
-      'Come usare AIB SITAC: interventi, profilo, simboli, timeline, password ed export.',
+      'Come usare AIB SITAC: creare un intervento, disegnare simboli e aree sulla mappa, scorrere la timeline, impostare una password ed esportare.',
     heading: 'Guida',
     lead: 'Guida breve per provare la mappa. L’interfaccia è in italiano; tema chiaro o scuro (predefinito: sistema).',
     status: 'Versione di prova: non usarla per gestire emergenze reali.',
@@ -141,11 +142,11 @@ const it = {
     seeAlsoAnd: 'e',
   },
   privacy: {
-    title: 'Privacy: AIB SITAC',
+    title: 'Informativa privacy: AIB SITAC',
     description:
-      'Informativa privacy di AIB SITAC: dati in database, niente account, password opzionale.',
+      'Quali dati salva AIB SITAC, quali sono pubblici, cosa resta nel browser e come funziona la password opzionale.',
     heading: 'Privacy',
-    updated: 'Ultimo aggiornamento: 29 ottobre 2026',
+    updated: 'Ultimo aggiornamento: 24 dicembre 2026',
     intro:
       'AIB SITAC è uno strumento per mappe di situazione tattica su incendi boschivi: stanze condivise, segni con timestamp e timeline.',
     summaryTitle: 'In sintesi',
@@ -153,7 +154,7 @@ const it = {
       'Metadati dell’intervento e lo storico eventi (segni) sono salvati nel database PostgreSQL del prodotto quando crei o apri una stanza.',
       'L’elenco interventi in home (e l’API di elenco) è pubblico: per ogni stanza compaiono titolo, data di creazione (Europe/Rome), eventuale creatore e se è protetta da password; centro mappa e zoom delle stanze protette non sono esposti nell’elenco. Aprire o vedere i segni resta vincolato al link e, se impostata, alla password.',
       'Niente account in v1: l’accesso è il link dell’intervento e, se impostata, la password.',
-      'Nessun SDK analytics incluso di default.',
+      'L’app non include SDK di analytics di default.',
       'Il nome visualizzato (profilo in home o in mappa) resta in localStorage del browser; alla creazione di un intervento può essere salvato come creatore (createdBy), e quando aggiungi, sposti, modifichi o rimuovi un segno viene copiato sull’evento come actorLabel.',
       'La preferenza di tema (sistema / chiaro / scuro) resta in localStorage se la cambi dal predefinito (sistema).',
       'Le tile della mappa arrivano da server HOT OSM / openstreetmap.fr, che possono vedere IP e coordinate delle tile richieste.',
@@ -218,9 +219,9 @@ const it = {
     contactTitle: 'Contatto',
   },
   terms: {
-    title: 'Termini: AIB SITAC',
+    title: 'Termini di utilizzo: AIB SITAC',
     description:
-      'Termini di utilizzo di AIB SITAC: strumento non ufficiale, licenza, uso responsabile.',
+      'Termini di utilizzo di AIB SITAC: strumento non ufficiale in versione di prova, licenza e uso responsabile.',
     heading: 'Termini di utilizzo',
     updated: 'Ultimo aggiornamento: 24 dicembre 2026',
     intro:
@@ -271,9 +272,10 @@ const en = {
   },
   home: {
     title: 'AIB SITAC',
+    metaTitle: 'AIB SITAC: shared tactical map for wildfires',
     description:
-      'Tactical situation map for wildfires: timestamped marks, shared rooms, timeline. Test version, not for real emergencies.',
-    lead: 'Tactical situation map for wildfires.',
+      'Draw symbols, areas and arrows on a shared map and replay the incident. In the browser, no account needed. Test version, not for real emergencies.',
+    lead: 'Tactical situation map (SITAC) for wildfires.',
     status: 'Test version: do not use it to manage real emergencies.',
     intro1:
       'Draw symbols, areas and arrows on a shared map. Every mark has a time, so you can replay how the incident evolved.',
@@ -316,9 +318,9 @@ const en = {
     contactsTitle: 'Contact',
   },
   guide: {
-    title: 'AIB SITAC: Guide',
+    title: 'Guide: AIB SITAC',
     description:
-      'How to use AIB SITAC: incidents, profile, symbols, timeline, password, and export.',
+      'How to use AIB SITAC: create an incident, draw symbols and areas on the map, move through the timeline, set a password and export.',
     heading: 'Guide',
     lead: 'Short guide to trying the map. The app UI is in Italian; light or dark theme (default: system).',
     status: 'Test version: do not use it to manage real emergencies.',
@@ -378,11 +380,11 @@ const en = {
     seeAlsoAnd: 'and',
   },
   privacy: {
-    title: 'Privacy: AIB SITAC',
+    title: 'Privacy policy: AIB SITAC',
     description:
-      'AIB SITAC privacy policy: data in the database, no accounts, optional password.',
+      'What data AIB SITAC stores, what is public, what stays in the browser and how the optional password works.',
     heading: 'Privacy',
-    updated: 'Last updated: 29 October 2026',
+    updated: 'Last updated: 24 December 2026',
     intro:
       'AIB SITAC is a tool for tactical situation maps on wildfires: shared rooms, timestamped marks, and a timeline.',
     summaryTitle: 'In brief',
@@ -390,7 +392,7 @@ const en = {
       'Incident metadata and event history (marks) are stored in the product PostgreSQL database when you create or open a room.',
       'The incident list on home (and the list API) is public: for each room you see title, creation date (Europe/Rome), optional creator, and whether it is password-protected; map center and zoom for protected rooms are not exposed in the list. Opening or viewing marks still requires the link and, if set, the password.',
       'No accounts in v1: access is the incident link and, if set, the password.',
-      'No analytics SDK included by default.',
+      'The app includes no analytics SDK by default.',
       'The display name (profile on home or in the map) stays in the browser’s localStorage; when creating an incident it may be saved as creator (createdBy), and when you add, move, edit, or remove a mark it is copied onto the event as actorLabel.',
       'Theme preference (system / light / dark) stays in localStorage if you change it from the default (system).',
       'Map tiles come from HOT OSM / openstreetmap.fr servers, which may see your IP and the coordinates of requested tiles.',
@@ -455,9 +457,9 @@ const en = {
     contactTitle: 'Contact',
   },
   terms: {
-    title: 'Terms: AIB SITAC',
+    title: 'Terms of use: AIB SITAC',
     description:
-      'AIB SITAC terms of use: unofficial tool, license, responsible use.',
+      'AIB SITAC terms of use: an unofficial tool in testing, its license and responsible use.',
     heading: 'Terms of use',
     updated: 'Last updated: 24 December 2026',
     intro:

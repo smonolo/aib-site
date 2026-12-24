@@ -1,12 +1,11 @@
 'use client'
 
-import { Suspense } from 'react'
 import { focusRingClass } from '@/lib/focus'
 import { uiCopy } from '@/lib/ui-copy'
 import { useSiteLocale } from '@/lib/use-site-locale'
 import { cn } from '@/lib/utils'
 
-function SkipLinkInner() {
+export function SkipLink() {
   const copy = uiCopy(useSiteLocale())
   return (
     <a
@@ -19,13 +18,5 @@ function SkipLinkInner() {
     >
       {copy.skipToContent}
     </a>
-  )
-}
-
-export function SkipLink() {
-  return (
-    <Suspense fallback={null}>
-      <SkipLinkInner />
-    </Suspense>
   )
 }

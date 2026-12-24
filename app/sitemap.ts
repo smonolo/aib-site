@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { absoluteUrl } from '@/lib/site'
+import { localeAlternates } from '@/lib/metadata'
 
 const routes = [
   '/',
@@ -12,11 +12,15 @@ const routes = [
   '/sitac/guide',
   '/sitac/privacy',
   '/sitac/terms',
+  '/cookies',
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map(path => ({
-    url: absoluteUrl(path),
-    lastModified: new Date(),
-  }))
+  return routes.flatMap(path => {
+    const languages = localeAlternates(path)
+    return [languages.it, languages.en].map(url => ({
+      url,
+      alternates: { languages },
+    }))
+  })
 }

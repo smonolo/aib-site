@@ -1,4 +1,4 @@
-import type { AibLocale } from '@/lib/camera/locale'
+import type { AibLocale } from '@/lib/locale'
 
 type Feature = { title: string; body: string }
 type DataRow = { data: string; where: string; why: string }
@@ -19,6 +19,7 @@ export type AibCopy = {
   }
   home: {
     title: string
+    metaTitle: string
     description: string
     lead: string
     status: string
@@ -142,8 +143,9 @@ const it: AibCopy = {
   },
   home: {
     title: 'AIB Camera',
+    metaTitle: 'AIB Camera: foto con data, ora e GPS per incendi boschivi',
     description:
-      'Fotocamera di campo per incendi boschivi: ogni foto porta impressi data, ora, posizione e luogo. Funziona offline, senza account. Su iPhone, presto su Android.',
+      'App gratuita per iPhone che imprime data, ora e coordinate GPS sulle foto di un incendio boschivo. Funziona offline, senza account. Presto su Android.',
     lead: 'La fotocamera che scrive su ogni foto dove e quando è stata scattata.',
     status:
       'Disponibile per iPhone su App Store. Presto su Android. Non sostituisce la chiamata al 112.',
@@ -156,7 +158,7 @@ const it: AibCopy = {
     intro1:
       'Serve a documentare un incendio boschivo: scatti, condividi la foto con chi deve vederla, oppure leggi le coordinate a chi risponde all’emergenza (ad es. 112).',
     intro2:
-      'È pensata per chiunque: cittadini, volontari e operatori. Non richiede un account ed è creata da un volontario.',
+      'È pensata per chiunque: cittadini, volontari e operatori. È gratuita, non richiede un account ed è creata da un volontario.',
     stampTitle: 'Cosa dice il timbro',
     stampLead:
       'Quattro righe, impresse nella foto. Restano leggibili ovunque la invii.',
@@ -197,7 +199,7 @@ const it: AibCopy = {
     ],
     guideTitle: 'Guida operativa',
     guideBodyHtml:
-      'Come usare l’app sul campo, dai permessi alla checklist. Si legge sul web o in PDF.',
+      'Come usare l’app sul campo, dai permessi alla checklist. Si legge sul web o in PDF. <a data-aib="guide">Apri la guida</a>.',
     guideLink: 'Apri la guida',
     privacyTitle: 'Privacy e termini',
     privacyBodyHtml:
@@ -209,7 +211,7 @@ const it: AibCopy = {
   guide: {
     title: 'Guida operativa: AIB Camera',
     description:
-      'Guida operativa in italiano di AIB Camera: permessi, fotocamera, timbro, galleria, registro scatti, limiti e checklist sul campo. Leggibile nel browser e scaricabile in PDF.',
+      'Come usare AIB Camera sul campo: permessi, scatto, timbro con coordinate, galleria, registro scatti e limiti. Da leggere online o scaricare in PDF.',
     heading: 'Guida operativa',
     leadHtml:
       'Come funziona AIB Camera sul campo: permessi, scatto, timbro, galleria e registro scatti. Versione di riferimento <strong>1.4.0</strong>.',
@@ -229,7 +231,7 @@ const it: AibCopy = {
   privacy: {
     title: 'Informativa privacy: AIB Camera',
     description:
-      'Informativa privacy di AIB Camera: app aperta a chiunque. Fotografia di campo sul dispositivo; foto, impostazioni e registro scatti restano sul telefono.',
+      'Come AIB Camera tratta i dati: foto, impostazioni e registro scatti restano sul telefono. Cosa usa la rete e come disattivarlo.',
     heading: 'Informativa privacy: AIB Camera',
     updated: 'Ultimo aggiornamento: 24 dicembre 2026',
     intro1Html:
@@ -346,7 +348,7 @@ const it: AibCopy = {
   terms: {
     title: 'Termini di utilizzo: AIB Camera',
     description:
-      'Termini di utilizzo di AIB Camera: app indipendente non ufficiale, aperta a chiunque, per fotografia di campo AIB. Uso a proprio rischio, senza garanzia e senza affiliazione istituzionale.',
+      'Termini di utilizzo di AIB Camera: app indipendente e non ufficiale, aperta a chiunque, senza garanzia e senza affiliazione istituzionale.',
     heading: 'Termini di utilizzo: AIB Camera',
     updated: 'Ultimo aggiornamento: 24 dicembre 2026',
     intro1Html:
@@ -410,8 +412,9 @@ const en: AibCopy = {
   },
   home: {
     title: 'AIB Camera',
+    metaTitle: 'AIB Camera: photos with date, time and GPS for wildfires',
     description:
-      'Field camera for wildfires: every photo carries its date, time, position and place. Works offline, no account. On iPhone, coming soon to Android.',
+      'Free iPhone app that stamps date, time and GPS coordinates on wildfire photos. Works offline, no account needed. Coming soon to Android.',
     lead: 'The camera that writes where and when on every photo.',
     status:
       'Available for iPhone on the App Store. Coming soon to Android. It does not replace calling 112.',
@@ -424,7 +427,7 @@ const en: AibCopy = {
     intro1:
       'Use it to document a wildfire: take the photo, share it with whoever needs to see it, or read the coordinates to emergency responders (e.g. 112).',
     intro2:
-      'It is made for anyone: citizens, volunteers and operators. It needs no account and is built by a volunteer.',
+      'It is made for anyone: citizens, volunteers and operators. It is free, needs no account and is built by a volunteer.',
     stampTitle: 'What the stamp says',
     stampLead:
       'Four lines, burned into the photo. They stay readable wherever you send it.',
@@ -466,7 +469,7 @@ const en: AibCopy = {
     ],
     guideTitle: 'Field guide',
     guideBodyHtml:
-      'How to use the app in the field, from permissions to the checklist. Read it on the web or as a PDF.',
+      'How to use the app in the field, from permissions to the checklist. Read it on the web or as a PDF. <a data-aib="guide">Open the guide</a>.',
     guideLink: 'Open the guide',
     privacyTitle: 'Privacy and terms',
     privacyBodyHtml:
@@ -478,7 +481,7 @@ const en: AibCopy = {
   guide: {
     title: 'Field guide: AIB Camera',
     description:
-      'AIB Camera field guide in English: permissions, camera, stamp, gallery, capture log, limits, and field checklist. Readable in the browser and downloadable as PDF.',
+      'How to use AIB Camera in the field: permissions, capture, coordinate stamp, gallery, capture log and limits. Read it online or download the PDF.',
     heading: 'Field guide',
     leadHtml:
       'How AIB Camera works in the field: permissions, capture, stamp, gallery, and capture log. Reference version <strong>1.4.0</strong>.',
@@ -498,7 +501,7 @@ const en: AibCopy = {
   privacy: {
     title: 'Privacy policy: AIB Camera',
     description:
-      'AIB Camera privacy policy: app open to anyone. On-device field photography; photos, settings, and capture log stay on the phone.',
+      'How AIB Camera handles data: photos, settings and the capture log stay on the phone. What uses the network and how to turn it off.',
     heading: 'Privacy policy: AIB Camera',
     updated: 'Last updated: 24 December 2026',
     intro1Html:
@@ -604,14 +607,14 @@ const en: AibCopy = {
       'If this policy changes in a material way, the “Last updated” date above will be revised. Continuing to use the app after an update means you accept the revised policy.',
     contactsTitle: 'Contact',
     contactsBodyHtml:
-      'Developer site: <a href="https://smnl.dev/?ref=aib-camera-privacy">smnl.dev</a> · Policy URL: <a data-aib="privacy">aib.smnl.dev/camera/privacy</a> · Terms: <a data-aib="terms">aib.smnl.dev/camera/terms</a>',
+      'Developer site: <a href="https://smnl.dev/?ref=aib-camera-privacy">smnl.dev</a> · Policy URL: <a data-aib="privacy">aib.smnl.dev/en/camera/privacy</a> · Terms: <a data-aib="terms">aib.smnl.dev/en/camera/terms</a>',
     contactsMailHtml:
       'Privacy questions about AIB Camera: <a href="mailto:stefano@smnl.dev">stefano@smnl.dev</a>.',
   },
   terms: {
     title: 'Terms of use: AIB Camera',
     description:
-      'AIB Camera terms of use: independent unofficial app, open to anyone, for AIB field photography. Use at your own risk, as-is, with no institutional affiliation.',
+      'AIB Camera terms of use: an independent, unofficial app, open to anyone, provided as is and with no institutional affiliation.',
     heading: 'Terms of use: AIB Camera',
     updated: 'Last updated: 24 December 2026',
     intro1Html:
@@ -653,7 +656,7 @@ const en: AibCopy = {
       'The app and these terms may change. The “Last updated” date will be revised for material changes. Continuing to use the app after an update means you accept the revised terms.',
     contactsTitle: 'Contact',
     contactsBodyHtml:
-      'Developer site: <a href="https://smnl.dev/?ref=aib-camera-terms">smnl.dev</a> · Terms URL: <a data-aib="terms">aib.smnl.dev/camera/terms</a> · Privacy: <a data-aib="privacy">aib.smnl.dev/camera/privacy</a>',
+      'Developer site: <a href="https://smnl.dev/?ref=aib-camera-terms">smnl.dev</a> · Terms URL: <a data-aib="terms">aib.smnl.dev/en/camera/terms</a> · Privacy: <a data-aib="privacy">aib.smnl.dev/en/camera/privacy</a>',
     contactsMailHtml:
       'Questions about the terms or the app: <a href="mailto:stefano@smnl.dev">stefano@smnl.dev</a>.',
   },

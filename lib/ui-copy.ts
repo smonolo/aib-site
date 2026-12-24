@@ -1,3 +1,4 @@
+import type { ConsentChoice } from '@/lib/consent'
 import type { PhotoId } from '@/lib/photos'
 import type { AibLocale } from '@/lib/locale'
 
@@ -43,6 +44,22 @@ export type UiCopy = {
     publicDomain: string
     stampAlt: string
     alt: Record<PhotoId, string>
+  }
+  consent: {
+    title: string
+    body: string
+    details: string
+    current: Record<ConsentChoice, string>
+    accept: string
+    reject: string
+    settings: string
+    policyLink: string
+    appPolicyNote: string
+  }
+  notFound: {
+    title: string
+    body: string
+    home: string
   }
   hub: {
     metaTitle: string
@@ -111,17 +128,38 @@ const it: UiCopy = {
     stampAlt:
       'In alto il timbro di AIB Camera: data, ora, coordinate, letture dei sensori e luogo.',
     alt: {
-      tuscolo: 'Fumo da un incendio boschivo su un versante collinare.',
-      genoa:
-        'Di notte, una linea di fuoco lungo il crinale sopra le case di Genova.',
+      smokeCloud:
+        'Un’enorme nube di fumo bianco si alza dietro un crinale boscoso.',
+      simiValley:
+        'Un fronte di fiamme risale un crinale sotto dense nubi di fumo.',
       lasConchas: 'Fiamme lungo un crinale sotto una grande nube di fumo.',
       smokeColumn: 'Colonna di fumo sopra un crinale boscoso al tramonto.',
     },
   },
+  consent: {
+    title: 'Cookie statistici',
+    body: 'Con il tuo consenso usiamo Google Analytics per capire quali pagine sono utili. Se rifiuti, il sito funziona allo stesso modo.',
+    details: 'Dettagli sui cookie',
+    current: {
+      granted: 'Scelta attuale: accettati.',
+      denied: 'Scelta attuale: rifiutati.',
+    },
+    accept: 'Accetta',
+    reject: 'Rifiuta',
+    settings: 'Preferenze cookie',
+    policyLink: 'Privacy e cookie del sito',
+    appPolicyNote:
+      'Questa informativa riguarda l’app. Per il sito aib.smnl.dev vedi',
+  },
+  notFound: {
+    title: 'Pagina non trovata',
+    body: 'L’indirizzo potrebbe essere sbagliato o la pagina è stata spostata.',
+    home: 'Torna alla home',
+  },
   hub: {
-    metaTitle: 'AIB. Strumenti per il campo.',
+    metaTitle: 'AIB: app indipendenti per l’antincendio boschivo',
     metaDescription:
-      'AIB Camera e AIB SITAC: fotocamera di campo e mappa tattica per antincendio boschivo.',
+      'AIB Camera imprime data, ora e coordinate GPS sulle foto. AIB SITAC è una mappa tattica condivisa, in versione di prova. Non ufficiali, senza account.',
     title: 'Fotografa il punto.\nCondividi la mappa.',
     description:
       'Due strumenti indipendenti per l’antincendio boschivo: una fotocamera che timbra posizione e ora, una mappa tattica da aggiornare insieme.',
@@ -209,17 +247,37 @@ const en: UiCopy = {
     stampAlt:
       'The AIB Camera stamp is at the top: date, time, coordinates, sensor readings and place.',
     alt: {
-      tuscolo: 'Smoke from a wildfire on a hillside.',
-      genoa:
-        'At night, a line of fire along the ridge above the houses of Genoa.',
+      smokeCloud: 'A huge white smoke cloud rises behind a wooded ridge.',
+      simiValley:
+        'A wall of flames climbs a ridge under dense clouds of smoke.',
       lasConchas: 'Flames along a ridge under a large cloud of smoke.',
       smokeColumn: 'Column of smoke above a wooded ridge at sunset.',
     },
   },
+  consent: {
+    title: 'Analytics cookies',
+    body: 'With your consent, we use Google Analytics to see which pages are useful. If you reject, the site works just the same.',
+    details: 'Cookie details',
+    current: {
+      granted: 'Current choice: accepted.',
+      denied: 'Current choice: rejected.',
+    },
+    accept: 'Accept',
+    reject: 'Reject',
+    settings: 'Cookie preferences',
+    policyLink: 'Site privacy and cookies',
+    appPolicyNote:
+      'This policy is about the app. For the aib.smnl.dev site, see',
+  },
+  notFound: {
+    title: 'Page not found',
+    body: 'The address may be wrong, or the page has moved.',
+    home: 'Back to home',
+  },
   hub: {
-    metaTitle: 'AIB. Tools for the field.',
+    metaTitle: 'AIB: independent apps for wildfire response',
     metaDescription:
-      'AIB Camera and AIB SITAC: field camera and tactical map for wildfire response.',
+      'AIB Camera stamps date, time and GPS coordinates on photos. AIB SITAC is a shared tactical map, in testing. Unofficial, no account needed.',
     title: 'Capture the point.\nShare the map.',
     description:
       'Two independent tools for wildfire response: a camera that stamps place and time, and a tactical map you update together.',

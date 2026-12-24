@@ -2,13 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Suspense } from 'react'
 import { AibMark } from '@/components/brand/aib-mark'
 import { LanguageSelect } from '@/components/layout/language-select'
 import { ThemeToggle } from '@/components/layout/theme-toggle'
 import { controlItemClass } from '@/lib/control-trigger'
 import { focusRingClass, touchTargetClass } from '@/lib/focus'
-import { aibLocaleHref } from '@/lib/locale'
+import { aibLocaleHref, pathWithoutLocale } from '@/lib/locale'
 import { products } from '@/lib/site'
 import { shellClass } from '@/lib/styles'
 import { uiCopy } from '@/lib/ui-copy'
@@ -20,8 +19,8 @@ const links = [
   { path: products.sitac.path, label: 'SITAC' },
 ]
 
-function MainNavbarInner() {
-  const pathname = usePathname()
+export function MainNavbar() {
+  const pathname = pathWithoutLocale(usePathname())
   const locale = useSiteLocale()
   const copy = uiCopy(locale)
 
@@ -76,13 +75,5 @@ function MainNavbarInner() {
         <ThemeToggle />
       </div>
     </div>
-  )
-}
-
-export function MainNavbar() {
-  return (
-    <Suspense fallback={<div className="h-13 sm:h-16" aria-hidden />}>
-      <MainNavbarInner />
-    </Suspense>
   )
 }

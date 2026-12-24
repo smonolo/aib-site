@@ -1,18 +1,17 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { Suspense } from 'react'
 import {
   ProductSubnav,
   type ProductSubnavItem,
 } from '@/components/layout/product-subnav'
 import { aibCopy } from '@/lib/camera/copy'
-import { aibLocaleHref } from '@/lib/locale'
+import { aibLocaleHref, pathWithoutLocale } from '@/lib/locale'
 import { uiCopy } from '@/lib/ui-copy'
 import { useSiteLocale } from '@/lib/use-site-locale'
 
-function CameraSubnavInner() {
-  const pathname = usePathname()
+export function CameraSubnav() {
+  const pathname = pathWithoutLocale(usePathname())
   const locale = useSiteLocale()
   const copy = aibCopy(locale)
   const chrome = uiCopy(locale)
@@ -52,12 +51,4 @@ function CameraSubnavInner() {
   ]
 
   return <ProductSubnav ariaLabel={chrome.cameraSubnav} items={items} />
-}
-
-export function CameraSubnav() {
-  return (
-    <Suspense fallback={null}>
-      <CameraSubnavInner />
-    </Suspense>
-  )
 }

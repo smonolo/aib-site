@@ -1,18 +1,17 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { Suspense } from 'react'
 import {
   ProductSubnav,
   type ProductSubnavItem,
 } from '@/components/layout/product-subnav'
-import { aibLocaleHref } from '@/lib/locale'
+import { aibLocaleHref, pathWithoutLocale } from '@/lib/locale'
 import { aibSitacCopy } from '@/lib/sitac/copy'
 import { uiCopy } from '@/lib/ui-copy'
 import { useSiteLocale } from '@/lib/use-site-locale'
 
-function SitacSubnavInner() {
-  const pathname = usePathname()
+export function SitacSubnav() {
+  const pathname = pathWithoutLocale(usePathname())
   const locale = useSiteLocale()
   const copy = aibSitacCopy(locale)
   const chrome = uiCopy(locale)
@@ -44,12 +43,4 @@ function SitacSubnavInner() {
   ]
 
   return <ProductSubnav ariaLabel={chrome.sitacSubnav} items={items} />
-}
-
-export function SitacSubnav() {
-  return (
-    <Suspense fallback={null}>
-      <SitacSubnavInner />
-    </Suspense>
-  )
 }

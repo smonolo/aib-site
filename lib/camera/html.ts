@@ -1,4 +1,4 @@
-import { aibLocaleHref, type AibLocale } from '@/lib/camera/locale'
+import { aibLocaleHref, type AibLocale } from '@/lib/locale'
 import { SITE_ORIGIN } from '@/lib/site'
 
 const LINK_HREFS: Record<string, string> = {

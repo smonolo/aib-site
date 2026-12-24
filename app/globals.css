@@ -137,6 +137,9 @@
   html {
     scroll-padding-top: calc(env(safe-area-inset-top) + 8rem);
   }
+  html:has([data-consent-banner]) {
+    scroll-padding-bottom: min(16rem, 60dvh);
+  }
   body {
     @apply bg-background font-sans text-foreground antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -175,19 +178,11 @@
     @apply rounded-sm text-aib-fg underline underline-offset-2 transition-opacity outline-none hover:opacity-70 focus-visible:ring-2 focus-visible:ring-aib-fg focus-visible:ring-offset-2 focus-visible:ring-offset-aib-canvas dark:text-aib-fg-inverse dark:focus-visible:ring-aib-fg-inverse dark:focus-visible:ring-offset-aib-canvas-inverse;
   }
 
-  .aib-prose > h1:first-of-type {
-    @apply hidden;
-  }
-
-  .aib-prose h1 {
-    @apply mb-4 text-[1.875rem] leading-tight font-bold tracking-[-0.03em] text-aib-fg dark:text-aib-fg-inverse;
-  }
-
   .aib-prose h2 {
     @apply mt-12 mb-3 text-[1.375rem] leading-tight font-bold tracking-[-0.02em] text-aib-fg dark:text-aib-fg-inverse;
   }
 
-  .aib-prose > h1:first-of-type + h2 {
+  .aib-prose > h2:first-child {
     @apply mt-0;
   }
 
@@ -212,6 +207,18 @@
 
   .aib-prose ol {
     @apply list-decimal pl-5;
+  }
+
+  .aib-prose .doc-index {
+    @apply sm:columns-2 sm:gap-x-10;
+  }
+
+  .aib-prose .doc-index li {
+    @apply mb-0 break-inside-avoid;
+  }
+
+  .aib-prose .doc-index a {
+    @apply inline-flex min-h-11 items-center rounded-sm sm:min-h-8;
   }
 
   .aib-prose strong {
@@ -250,7 +257,7 @@
   }
 
   .aib-prose .doc-meta {
-    @apply mb-4 block w-full overflow-hidden rounded-aib bg-aib-surface text-[0.8125rem] dark:bg-aib-surface-dark;
+    @apply mb-4 table w-full border-separate border-spacing-0 overflow-hidden rounded-aib bg-aib-surface text-[0.8125rem] dark:bg-aib-surface-dark;
   }
 
   .aib-prose .doc-meta td {

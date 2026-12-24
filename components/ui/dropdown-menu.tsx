@@ -70,10 +70,13 @@ function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
   return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
 }
 
-function DropdownMenuItem({ className, ...props }: MenuPrimitive.Item.Props) {
+function DropdownMenuLinkItem({
+  className,
+  ...props
+}: MenuPrimitive.LinkItem.Props) {
   return (
-    <MenuPrimitive.Item
-      data-slot="dropdown-menu-item"
+    <MenuPrimitive.LinkItem
+      data-slot="dropdown-menu-link-item"
       className={cn(
         'flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-aib-sm px-2.5 py-2.5 text-[0.8125rem] font-medium outline-none select-none',
         'focus:bg-aib-surface-muted dark:focus:bg-aib-surface-muted-dark',
@@ -145,7 +148,7 @@ export {
   DropdownMenuContent,
   DropdownMenuLabel,
   DropdownMenuGroup,
-  DropdownMenuItem,
+  DropdownMenuLinkItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,

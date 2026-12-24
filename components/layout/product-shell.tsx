@@ -8,16 +8,18 @@ export function ProductShell({
   subnav,
   children,
 }: {
-  subnav: React.ReactNode
+  subnav?: React.ReactNode
   children: React.ReactNode
 }) {
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
       <SkipLink />
       <SiteHeader />
-      <div className="sticky top-[calc(env(safe-area-inset-top)+3.25rem)] z-20 border-b border-aib-border-strong bg-aib-canvas sm:top-[calc(env(safe-area-inset-top)+4rem)] dark:border-aib-border-dark dark:bg-aib-canvas-inverse">
-        <div className={shellClass}>{subnav}</div>
-      </div>
+      {subnav ? (
+        <div className="sticky top-[calc(env(safe-area-inset-top)+3.25rem)] z-20 border-b border-aib-border-strong bg-aib-canvas sm:top-[calc(env(safe-area-inset-top)+4rem)] dark:border-aib-border-dark dark:bg-aib-canvas-inverse">
+          <div className={shellClass}>{subnav}</div>
+        </div>
+      ) : null}
       <main
         id="contenuto-principale"
         tabIndex={-1}
