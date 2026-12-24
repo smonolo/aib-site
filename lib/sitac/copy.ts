@@ -90,7 +90,7 @@ const it = {
         title: '1. Crea o apri un intervento',
         paragraphs: [
           'Dalla home (scheda centrata, senza navbar/footer) scegli **Cerca** per trovare e aprire un intervento esistente (ricerca per titolo, paginazione) oppure **Crea** per uno nuovo (titolo e password opzionale, minimo 4 caratteri se la imposti).',
-          'In creazione, se il browser lo consente, la mappa può centrarsi sulla tua posizione; altrimenti usa il centro predefinito.',
+          'In creazione, se il browser lo consente, la mappa può centrarsi sulla tua posizione; altrimenti usa il centro predefinito. Se l’intervento ha già dei segni, all’apertura la mappa li inquadra tutti.',
           'Apri la stanza dal link o dall’elenco. Se è protetta, vedi la mappa (basemap) con un dialogo password obbligatorio: finché non sblocchi non partono richieste di dettaglio/eventi e gli strumenti restano disattivati. Dopo lo sblocco la password resta in sessionStorage del browser per quella stanza (si chiude con la sessione).',
         ],
       },
@@ -172,7 +172,7 @@ const it = {
       {
         data: 'Centro mappa e zoom iniziale',
         where: 'Database (solo dopo sblocco)',
-        why: 'Aprire la stanza al centro giusto; redatti nell’elenco pubblico se protetta',
+        why: 'Aprire le stanze senza segni al centro giusto; redatti nell’elenco pubblico se protetta',
       },
       {
         data: 'Hash della password (opzionale)',
@@ -327,7 +327,7 @@ const en = {
         title: '1. Create or open an incident',
         paragraphs: [
           'From home (centered card, no site navbar/footer) choose **Search** to find and open an existing incident (search by title, pagination) or **Create** for a new one (title and optional password, minimum 4 characters if you set one).',
-          'When creating, if the browser allows it, the map may center on your location; otherwise it uses the default center.',
+          'When creating, if the browser allows it, the map may center on your location; otherwise it uses the default center. If the incident already has marks, the map opens framed on all of them.',
           'Open the room from the link or the list. If it is protected, you see the map (basemap) with a required password dialog: until you unlock, detail/event requests do not run and tools stay disabled. After unlock, the password stays in the browser’s sessionStorage for that room (cleared when the session ends).',
         ],
       },
@@ -409,7 +409,7 @@ const en = {
       {
         data: 'Map center and initial zoom',
         where: 'Database (only after unlock)',
-        why: 'Open the room at the right center; redacted in the public list if protected',
+        why: 'Open rooms without marks at the right center; redacted in the public list if protected',
       },
       {
         data: 'Password hash (optional)',
