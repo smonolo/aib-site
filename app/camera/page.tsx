@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import { PhotoCredit } from '@/components/brand/photo-credit'
 import { StampedPhoto } from '@/components/camera/stamped-photo'
 import { Viewfinder } from '@/components/camera/viewfinder'
 import { FeatureList } from '@/components/layout/feature-list'
@@ -93,8 +94,8 @@ async function CameraHomePageContent({ searchParams }: Props) {
         </div>
         <figure className="max-w-full justify-self-center">
           <Viewfinder locale={locale} />
-          <figcaption className="mt-4 text-center text-[0.8125rem] text-aib-muted dark:text-aib-muted-dark">
-            {demo.note}
+          <figcaption className="mx-auto mt-4 max-w-[17.5rem] text-center text-[0.8125rem] text-aib-muted dark:text-aib-muted-dark">
+            {demo.note} <PhotoCredit photo="smokeColumn" locale={locale} />
           </figcaption>
         </figure>
       </header>
@@ -110,13 +111,18 @@ async function CameraHomePageContent({ searchParams }: Props) {
           {copy.home.stampLead}
         </p>
         <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-14">
-          <StampedPhoto
-            locale={locale}
-            alternate
-            sizes="(min-width: 768px) 1000px, 200vw"
-            className="aspect-4/3 rounded-aib md:aspect-auto"
-            stampClassName="text-[3.4cqw]"
-          />
+          <figure className="flex flex-col">
+            <StampedPhoto
+              photo="lasConchas"
+              locale={locale}
+              sizes="(min-width: 768px) 800px, 130vw"
+              className="aspect-4/3 rounded-aib md:aspect-auto md:flex-1"
+              stampClassName="text-[3.4cqw]"
+            />
+            <figcaption className="mt-3 text-[0.8125rem] text-aib-muted dark:text-aib-muted-dark">
+              <PhotoCredit photo="lasConchas" locale={locale} />
+            </figcaption>
+          </figure>
           <dl>
             {stampRows.map(row => (
               <div

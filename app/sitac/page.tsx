@@ -1,12 +1,15 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
+import { PhotoCredit } from '@/components/brand/photo-credit'
 import { FeatureList } from '@/components/layout/feature-list'
 import { IncidentMap } from '@/components/sitac/incident-map'
 import { TacticalBadge } from '@/components/sitac/tactical-badge'
 import { ButtonLink } from '@/components/ui/button-link'
 import { aibLocaleHref, localeFromSearchParams } from '@/lib/locale'
 import { aibSitacCopy } from '@/lib/sitac/copy'
+import { photos } from '@/lib/photos'
 import { tacticalSymbolIds } from '@/lib/sitac/symbols'
 import { absoluteUrl, SITAC_APP_URL } from '@/lib/site'
 import {
@@ -19,6 +22,7 @@ import {
   sectionTitleClass,
   statusClass,
 } from '@/lib/styles'
+import { uiCopy } from '@/lib/ui-copy'
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
@@ -105,6 +109,20 @@ async function SitacHomePageContent({ searchParams }: Props) {
         >
           {copy.home.featuresLabel}
         </h2>
+        <figure className="mb-10 sm:mb-14">
+          <div className="relative aspect-4/3 overflow-hidden rounded-aib sm:aspect-21/9">
+            <Image
+              src={photos.tuscolo.src}
+              alt={uiCopy(locale).photos.alt.tuscolo}
+              fill
+              sizes="(min-width: 1024px) 976px, 100vw"
+              className="object-cover object-[center_60%]"
+            />
+          </div>
+          <figcaption className="mt-3 text-[0.8125rem] text-aib-muted dark:text-aib-muted-dark">
+            <PhotoCredit photo="tuscolo" locale={locale} />
+          </figcaption>
+        </figure>
         <FeatureList items={copy.home.features} />
       </section>
 

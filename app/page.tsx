@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import { WildfirePhoto } from '@/components/brand/wildfire-photo'
+import Image from 'next/image'
+import { PhotoCredit } from '@/components/brand/photo-credit'
 import { StampedPhoto } from '@/components/camera/stamped-photo'
 import { Viewfinder } from '@/components/camera/viewfinder'
 import { SiteFooter } from '@/components/layout/site-footer'
@@ -9,6 +10,7 @@ import { SkipLink } from '@/components/layout/skip-link'
 import { IncidentMap } from '@/components/sitac/incident-map'
 import { ButtonLink } from '@/components/ui/button-link'
 import { aibLocaleHref, localeFromSearchParams } from '@/lib/locale'
+import { photos } from '@/lib/photos'
 import { absoluteUrl, products, SITAC_APP_URL } from '@/lib/site'
 import {
   bodyClass,
@@ -80,13 +82,20 @@ async function HubPageContent({ searchParams }: Props) {
       tabIndex={-1}
     >
       <section
-        className="relative isolate bg-black text-white"
+        className="relative isolate overflow-clip bg-black text-white"
         aria-labelledby="hub-hero-heading"
       >
         <div className="absolute inset-0 overflow-hidden" aria-hidden>
-          <WildfirePhoto sizes="100vw" priority />
-          <div className="absolute inset-0 bg-linear-to-b from-black/65 via-black/60 via-45% to-black/10 md:bg-linear-to-r md:from-black/75 md:via-black/55 md:via-50% md:to-black/10" />
-          <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-black/30" />
+          <Image
+            src={photos.genoa.src}
+            alt=""
+            fill
+            preload
+            sizes="(min-width: 768px) 125vw, 150vh"
+            className="object-cover object-[60%_35%] md:origin-left md:scale-125"
+          />
+          <div className="absolute inset-0 bg-linear-to-b from-black/65 via-black/60 via-45% to-black/10 md:bg-linear-to-r md:from-black/75 md:via-black/65 md:via-50% md:to-black/10" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-black/30" />
         </div>
         <div
           className={cn(
@@ -119,9 +128,19 @@ async function HubPageContent({ searchParams }: Props) {
               </ButtonLink>
             </div>
           </div>
-          <div className="h-96 max-w-full justify-self-center overflow-hidden px-1 pt-1 md:h-auto md:overflow-visible md:p-0">
+          <div className="max-w-full justify-self-center">
             <Viewfinder locale={locale} />
           </div>
+        </div>
+        <div
+          className={cn(
+            shellClass,
+            'relative py-4 text-[0.8125rem] text-white/85 [&_a]:focus-visible:ring-white [&_a]:focus-visible:ring-offset-black'
+          )}
+        >
+          <p>
+            <PhotoCredit photo="genoa" locale={locale} />
+          </p>
         </div>
       </section>
 
@@ -155,14 +174,14 @@ async function HubPageContent({ searchParams }: Props) {
           </div>
           <figure className="flex flex-col">
             <StampedPhoto
+              photo="lasConchas"
               locale={locale}
-              alternate
-              sizes="(min-width: 768px) 1100px, 200vw"
+              sizes="(min-width: 768px) 900px, 130vw"
               className="aspect-4/3 rounded-aib md:aspect-auto md:flex-1"
               stampClassName="text-[3.1cqw]"
             />
             <figcaption className="mt-3 text-[0.8125rem] text-aib-muted dark:text-aib-muted-dark">
-              {demo.note}
+              {demo.note} <PhotoCredit photo="lasConchas" locale={locale} />
             </figcaption>
           </figure>
         </div>

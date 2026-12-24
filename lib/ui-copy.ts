@@ -1,3 +1,4 @@
+import type { PhotoId } from '@/lib/photos'
 import type { AibLocale } from '@/lib/locale'
 
 export type UiCopy = {
@@ -24,7 +25,24 @@ export type UiCopy = {
   demo: {
     note: string
     place: string
-    photoAlt: string
+  }
+  phone: {
+    label: string
+    flash: string
+    shutter: string
+    taken: string
+    zoom: string
+    photos: string
+    photo: string
+    openLastPhoto: string
+    back: string
+  }
+  photos: {
+    label: string
+    cropped: string
+    publicDomain: string
+    stampAlt: string
+    alt: Record<PhotoId, string>
   }
   hub: {
     metaTitle: string
@@ -72,10 +90,33 @@ const it: UiCopy = {
   cameraSubnav: 'Navigazione secondaria AIB Camera',
   sitacSubnav: 'Navigazione secondaria AIB SITAC',
   demo: {
-    note: 'Immagine illustrativa e dati di esempio.',
+    note: 'Dati di esempio.',
     place: 'Località di esempio · Liguria',
-    photoAlt:
-      'Pendio boscoso in fiamme con il timbro di AIB Camera: data, ora, coordinate, letture dei sensori e luogo.',
+  },
+  phone: {
+    label: 'AIB Camera, demo interattiva',
+    flash: 'Flash',
+    shutter: 'Scatta foto',
+    taken: 'Foto scattata',
+    zoom: 'Zoom',
+    photos: 'Foto',
+    photo: 'Foto {n} di {total}',
+    openLastPhoto: 'Apri ultima foto',
+    back: 'Torna alla fotocamera',
+  },
+  photos: {
+    label: 'Foto',
+    cropped: 'ritagliata',
+    publicDomain: 'pubblico dominio',
+    stampAlt:
+      'In alto il timbro di AIB Camera: data, ora, coordinate, letture dei sensori e luogo.',
+    alt: {
+      tuscolo: 'Fumo da un incendio boschivo su un versante collinare.',
+      genoa:
+        'Di notte, una linea di fuoco lungo il crinale sopra le case di Genova.',
+      lasConchas: 'Fiamme lungo un crinale sotto una grande nube di fumo.',
+      smokeColumn: 'Colonna di fumo sopra un crinale boscoso al tramonto.',
+    },
   },
   hub: {
     metaTitle: 'AIB. Strumenti per il campo.',
@@ -147,10 +188,33 @@ const en: UiCopy = {
   cameraSubnav: 'AIB Camera secondary navigation',
   sitacSubnav: 'AIB SITAC secondary navigation',
   demo: {
-    note: 'Illustrative image and sample data.',
+    note: 'Sample data.',
     place: 'Sample location · Liguria',
-    photoAlt:
-      'Burning wooded slope with the AIB Camera stamp: date, time, coordinates, sensor readings and place.',
+  },
+  phone: {
+    label: 'AIB Camera, interactive demo',
+    flash: 'Flash',
+    shutter: 'Take photo',
+    taken: 'Photo taken',
+    zoom: 'Zoom',
+    photos: 'Photos',
+    photo: 'Photo {n} of {total}',
+    openLastPhoto: 'Open last photo',
+    back: 'Back to the camera',
+  },
+  photos: {
+    label: 'Photo',
+    cropped: 'cropped',
+    publicDomain: 'public domain',
+    stampAlt:
+      'The AIB Camera stamp is at the top: date, time, coordinates, sensor readings and place.',
+    alt: {
+      tuscolo: 'Smoke from a wildfire on a hillside.',
+      genoa:
+        'At night, a line of fire along the ridge above the houses of Genoa.',
+      lasConchas: 'Flames along a ridge under a large cloud of smoke.',
+      smokeColumn: 'Column of smoke above a wooded ridge at sunset.',
+    },
   },
   hub: {
     metaTitle: 'AIB. Tools for the field.',

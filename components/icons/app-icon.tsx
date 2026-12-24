@@ -1,6 +1,7 @@
 import { AltArrowLeftIcon } from '@solar-icons/react/linear/alt-arrow-left'
 import { AltArrowRightIcon } from '@solar-icons/react/linear/alt-arrow-right'
 import { CameraIcon } from '@solar-icons/react/linear/camera'
+import { FlashlightIcon } from '@solar-icons/react/linear/flashlight'
 import { FlashlightOnIcon } from '@solar-icons/react/linear/flashlight-on'
 import { GalleryIcon } from '@solar-icons/react/linear/gallery'
 import { MapPointIcon } from '@solar-icons/react/linear/map-point'
@@ -23,6 +24,7 @@ const ICONS = {
   settings: SettingsIcon,
   sliders: Tuning2Icon,
   flash: FlashlightOnIcon,
+  flashOff: FlashlightIcon,
   target: TargetIcon,
   previous: AltArrowLeftIcon,
   next: AltArrowRightIcon,

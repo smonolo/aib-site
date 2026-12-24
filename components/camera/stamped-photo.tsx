@@ -1,25 +1,31 @@
-import { WildfirePhoto } from '@/components/brand/wildfire-photo'
+import Image from 'next/image'
+import type { ReactNode } from 'react'
 import { demoStamp } from '@/lib/camera/demo-stamp'
 import type { AibLocale } from '@/lib/locale'
+import { photos, type PhotoId } from '@/lib/photos'
 import { uiCopy } from '@/lib/ui-copy'
 import { cn } from '@/lib/utils'
 
 export function StampedPhoto({
+  photo,
   locale,
   sizes,
   priority,
-  alternate,
+  zoom = 1,
   className,
   stampClassName,
+  children,
 }: {
+  photo: PhotoId
   locale: AibLocale
   sizes: string
   priority?: boolean
-  alternate?: boolean
+  zoom?: number
   className?: string
   stampClassName: string
+  children?: ReactNode
 }) {
-  const { demo } = uiCopy(locale)
+  const { demo, photos: photoCopy } = uiCopy(locale)
   const lines = [
     demoStamp.dateTime,
     demoStamp.coordinates,
@@ -29,13 +35,17 @@ export function StampedPhoto({
 
   return (
     <div className={cn('@container relative overflow-hidden', className)}>
-      <WildfirePhoto
-        alt={demo.photoAlt}
+      <Image
+        src={photos[photo].src}
+        alt={`${photoCopy.alt[photo]} ${photoCopy.stampAlt}`}
         sizes={sizes}
-        priority={priority}
-        alternate={alternate}
-        className="object-[82%_center]"
+        fill
+        loading="lazy"
+        fetchPriority={priority ? 'high' : 'auto'}
+        className="origin-[52%_88%] object-cover transition-transform duration-300 motion-reduce:transition-none"
+        style={{ transform: `scale(${zoom})` }}
       />
+      {children}
       <div
         aria-hidden
         className={cn(
