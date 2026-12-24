@@ -343,7 +343,7 @@ const it: AibCopy = {
     description:
       'Termini di utilizzo di AIB Camera: app indipendente non ufficiale, aperta a chiunque, per fotografia di campo AIB. Uso a proprio rischio, senza garanzia e senza affiliazione istituzionale.',
     heading: 'Termini di utilizzo: AIB Camera',
-    updated: 'Ultimo aggiornamento: 26 ottobre 2026',
+    updated: 'Ultimo aggiornamento: 24 dicembre 2026',
     intro1Html:
       'Questi termini regolano l’uso dell’app mobile <strong>AIB Camera</strong>. Scaricando, installando o usando l’app accetti questi termini. Se non li accetti, non usare l’app.',
     intro2Html:
@@ -377,7 +377,7 @@ const it: AibCopy = {
       'Il trattamento dei dati sull’app è descritto nell’ <a data-aib="privacy">informativa privacy</a>. In sintesi: elaborazione prevalentemente sul dispositivo, senza account né sincronizzazione cloud gestita dallo sviluppatore.',
     ipTitle: 'Proprietà intellettuale',
     ipBody:
-      'L’app, il nome «AIB Camera» come usato qui e i materiali del sito correlati appartengono allo sviluppatore, fatti salvi componenti di terzi (librerie open source, font, ecc.) con le rispettive licenze. Non è concessa alcuna licenza a marchi o segni di istituzioni pubbliche. Il codice sorgente del progetto è disponibile sotto PolyForm Noncommercial License 1.0.0 (uso, modifica e redistribuzione non commerciali). Il nome «AIB Camera», le icone, lo splash e gli altri asset di brand non sono inclusi in quella licenza: non usarli per altre app, store o prodotti senza autorizzazione scritta.',
+      'L’app, il nome «AIB Camera» come usato qui e i materiali del sito correlati appartengono allo sviluppatore, fatti salvi componenti di terzi (librerie open source, font, ecc.) con le rispettive licenze. Non è concessa alcuna licenza a marchi o segni di istituzioni pubbliche. Il codice sorgente è pubblico per trasparenza, ma tutti i diritti sono riservati: non puoi copiarlo, modificarlo, ripubblicarlo o riutilizzarlo senza autorizzazione scritta. Lo stesso vale per il nome «AIB Camera», le icone e gli altri asset di brand.',
     updatesTitle: 'Aggiornamenti',
     updatesBody:
       'L’app e questi termini possono cambiare. La data di «Ultimo aggiornamento» verrà rivista in caso di modifiche sostanziali. Continuare a usare l’app dopo un aggiornamento implica l’accettazione dei termini rivisti.',
@@ -605,7 +605,7 @@ const en: AibCopy = {
     description:
       'AIB Camera terms of use: independent unofficial app, open to anyone, for AIB field photography. Use at your own risk, as-is, with no institutional affiliation.',
     heading: 'Terms of use: AIB Camera',
-    updated: 'Last updated: 26 October 2026',
+    updated: 'Last updated: 24 December 2026',
     intro1Html:
       'These terms govern use of the <strong>AIB Camera</strong> mobile app. By downloading, installing, or using the app you accept these terms. If you do not accept them, do not use the app.',
     intro2Html:
@@ -639,7 +639,7 @@ const en: AibCopy = {
       'How the app handles data is described in the <a data-aib="privacy">privacy policy</a>. In short: mostly on-device processing, with no account or developer-managed cloud sync.',
     ipTitle: 'Intellectual property',
     ipBody:
-      'The app, the name “AIB Camera” as used here, and related site materials belong to the developer, subject to third-party components (open-source libraries, fonts, etc.) under their licenses. No license is granted to trademarks or marks of public institutions. Source code of this project is available under the PolyForm Noncommercial License 1.0.0 (noncommercial use, modification, and redistribution). The “AIB Camera” name, icons, splash art, and other brand assets are not included in that license: do not use them for other apps, stores, or products without written permission.',
+      'The app, the name “AIB Camera” as used here, and related site materials belong to the developer, subject to third-party components (open-source libraries, fonts, etc.) under their licenses. No license is granted to trademarks or marks of public institutions. The source code is public for transparency, but all rights are reserved: you may not copy, modify, republish, or reuse it without written permission. The same applies to the “AIB Camera” name, icons, and other brand assets.',
     updatesTitle: 'Updates',
     updatesBody:
       'The app and these terms may change. The “Last updated” date will be revised for material changes. Continuing to use the app after an update means you accept the revised terms.',

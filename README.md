@@ -21,7 +21,7 @@ npm ci
 npm run dev
 npm run build
 npm run format
-npm run typecheck
+npm run check      # format, lint, typecheck
 npm run brand:terrain
 npm run docs:camera-guide
 npm run docs:camera-changelog
@@ -35,4 +35,4 @@ Brand and design system: [DESIGN.md](./DESIGN.md).
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](./LICENSE) for project source. Name, icons, and brand assets are not licensed for reuse in other products.
+The code is public for transparency, not for reuse. All rights reserved: see [LICENSE](./LICENSE). To report a problem, see [CONTRIBUTING.md](./CONTRIBUTING.md) and [SECURITY.md](./SECURITY.md).

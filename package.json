@@ -2,7 +2,7 @@
   "name": "aib-site",
   "version": "0.1.0",
   "private": true,
-  "license": "PolyForm-Noncommercial-1.0.0",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Stefano Monolo <stefano@smnl.dev>",
   "scripts": {
     "dev": "next dev",
@@ -12,6 +12,7 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "typecheck": "tsc --noEmit",
+    "check": "npm run format:check && npm run lint && npm run typecheck",
     "brand:terrain": "node scripts/generate-terrain.mjs",
     "docs:camera-guide": "node scripts/generate-aib-camera-guida.mjs",
     "docs:camera-changelog": "node scripts/generate-aib-camera-changelog.mjs"

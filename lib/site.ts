@@ -25,7 +25,7 @@ export const site = {
       href: `${GITHUB_ORG}/aib-site`,
     },
     license: {
-      label: 'PolyForm Noncommercial 1.0.0',
+      label: 'All rights reserved',
       href: `${GITHUB_ORG}/aib-site/blob/main/LICENSE`,
     },
   },
