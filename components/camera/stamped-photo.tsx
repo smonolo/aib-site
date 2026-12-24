@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
-import { demoStamp } from '@/lib/camera/demo-stamp'
+import { Stamp } from '@/components/camera/stamp'
 import type { AibLocale } from '@/lib/locale'
 import { photos, type PhotoId } from '@/lib/photos'
 import { uiCopy } from '@/lib/ui-copy'
@@ -14,6 +14,7 @@ export function StampedPhoto({
   zoom = 1,
   className,
   stampClassName,
+  activeLine,
   children,
 }: {
   photo: PhotoId
@@ -23,15 +24,10 @@ export function StampedPhoto({
   zoom?: number
   className?: string
   stampClassName: string
+  activeLine?: number | null
   children?: ReactNode
 }) {
-  const { demo, photos: photoCopy } = uiCopy(locale)
-  const lines = [
-    demoStamp.dateTime,
-    demoStamp.coordinates,
-    demoStamp.readings,
-    demo.place,
-  ]
+  const photoCopy = uiCopy(locale).photos
 
   return (
     <div className={cn('@container relative overflow-hidden', className)}>
@@ -46,17 +42,14 @@ export function StampedPhoto({
         style={{ transform: `scale(${zoom})` }}
       />
       {children}
-      <div
-        aria-hidden
+      <Stamp
+        locale={locale}
+        activeLine={activeLine}
         className={cn(
-          'absolute top-[4cqw] left-[4cqw] leading-[1.4] font-semibold text-white [text-shadow:0.05em_0.05em_0.1em_rgb(0_0_0/0.7),0_0_0.6em_rgb(0_0_0/0.45)]',
+          'top-[4cqw] left-[4cqw] text-white [text-shadow:0.05em_0.05em_0.1em_rgb(0_0_0/0.7),0_0_0.6em_rgb(0_0_0/0.45)]',
           stampClassName
         )}
-      >
-        {lines.map(line => (
-          <p key={line}>{line}</p>
-        ))}
-      </div>
+      />
     </div>
   )
 }

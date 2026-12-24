@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AibMark } from '@/components/brand/aib-mark'
+import { AppIcon } from '@/components/icons/app-icon'
 import { LanguageSelect } from '@/components/layout/language-select'
 import { ThemeToggle } from '@/components/layout/theme-toggle'
 import { controlItemClass } from '@/lib/control-trigger'
@@ -15,9 +16,9 @@ import { useSiteLocale } from '@/lib/use-site-locale'
 import { cn } from '@/lib/utils'
 
 const links = [
-  { path: products.camera.path, label: 'Camera' },
-  { path: products.sitac.path, label: 'SITAC' },
-]
+  { path: products.camera.path, label: 'Camera', icon: 'camera' },
+  { path: products.sitac.path, label: 'SITAC', icon: 'map' },
+] as const
 
 export function MainNavbar() {
   const pathname = pathWithoutLocale(usePathname())
@@ -39,7 +40,11 @@ export function MainNavbar() {
         <AibMark className="h-[24px] w-auto sm:h-7" />
       </Link>
 
-      <nav aria-label={copy.productsNav} className="ml-1 sm:ml-5">
+      <span
+        aria-hidden
+        className="mr-2 ml-5 hidden h-5 w-px bg-current opacity-20 sm:block"
+      />
+      <nav aria-label={copy.productsNav}>
         <ul className="flex">
           {links.map(link => {
             const active =
@@ -55,10 +60,13 @@ export function MainNavbar() {
                       'text-aib-fg group-data-[nav=overlay]/header:text-white dark:text-aib-fg-inverse'
                   )}
                 >
-                  <span>
-                    <span className="hidden sm:inline">AIB </span>
-                    {link.label}
-                  </span>
+                  <AppIcon
+                    name={link.icon}
+                    size={18}
+                    strokeWidth={1.75}
+                    className="hidden sm:block"
+                  />
+                  {link.label}
                 </Link>
               </li>
             )

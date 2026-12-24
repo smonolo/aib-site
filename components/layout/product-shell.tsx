@@ -1,3 +1,5 @@
+import { Contours } from '@/components/brand/contours'
+import { Ruler } from '@/components/brand/ruler'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SkipLink } from '@/components/layout/skip-link'
@@ -12,12 +14,16 @@ export function ProductShell({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex min-h-dvh flex-col overflow-x-clip">
+    <div className="relative isolate flex min-h-dvh flex-col overflow-x-clip">
+      <Contours className="bottom-auto -z-1 h-[44rem] mask-[linear-gradient(to_bottom,black_20%,transparent),url(/brand/contours.svg)] mask-intersect text-aib-border-strong/70 dark:text-aib-surface-muted-dark" />
       <SkipLink />
-      <SiteHeader />
+      <SiteHeader ruler={!subnav} />
       {subnav ? (
-        <div className="sticky top-[calc(env(safe-area-inset-top)+3.25rem)] z-20 border-b border-aib-border-strong bg-aib-canvas sm:top-[calc(env(safe-area-inset-top)+4rem)] dark:border-aib-border-dark dark:bg-aib-canvas-inverse">
-          <div className={shellClass}>{subnav}</div>
+        <div className="h-13 shrink-0">
+          <div className="fixed inset-x-0 top-[calc(env(safe-area-inset-top)+3.25rem)] z-20 bg-aib-canvas sm:top-[calc(env(safe-area-inset-top)+4rem)] dark:bg-aib-canvas-inverse short:relative short:top-0 sm:short:top-0">
+            <Ruler />
+            <div className={cn(shellClass, 'relative')}>{subnav}</div>
+          </div>
         </div>
       ) : null}
       <main
@@ -25,7 +31,7 @@ export function ProductShell({
         tabIndex={-1}
         className={cn(
           shellClass,
-          'flex-1 pt-12 pb-20 outline-none sm:pt-16 sm:pb-32'
+          'flex-1 pt-12 pb-32 outline-none sm:pt-16 sm:pb-52'
         )}
       >
         {children}

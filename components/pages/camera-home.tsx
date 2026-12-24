@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
+import { CompassRose } from '@/components/brand/compass'
 import { PhotoCredit } from '@/components/brand/photo-credit'
-import { StampedPhoto } from '@/components/camera/stamped-photo'
+import { SheetFrame } from '@/components/brand/sheet-frame'
+import { AimDemo } from '@/components/camera/aim-demo'
+import { StampReader } from '@/components/camera/stamp-reader'
 import { Viewfinder } from '@/components/camera/viewfinder'
 import { FeatureList } from '@/components/layout/feature-list'
 import { JsonLd } from '@/components/layout/json-ld'
@@ -10,6 +13,7 @@ import { demoStamp } from '@/lib/camera/demo-stamp'
 import { aibHtml } from '@/lib/camera/html'
 import {
   bodyClass,
+  closingSectionClass,
   h2Class,
   pageLeadClass,
   pageTitleClass,
@@ -19,10 +23,21 @@ import {
   sectionTitleClass,
   statusClass,
 } from '@/lib/styles'
+import type { DrawingId } from '@/lib/brand/drawings'
 import { uiCopy } from '@/lib/ui-copy'
+import { cn } from '@/lib/utils'
 import { aibLocaleHref, type AibLocale } from '@/lib/locale'
 import { pageMetadata } from '@/lib/metadata'
 import { cameraStructuredData } from '@/lib/structured-data'
+
+const FEATURE_PLATES: readonly DrawingId[] = [
+  'bearing',
+  'viewfinder',
+  'position',
+  'contactSheet',
+  'traverse',
+  'compass',
+]
 
 export function cameraHomeMetadata(locale: AibLocale): Metadata {
   const copy = aibCopy(locale)
@@ -52,9 +67,9 @@ export function CameraHomePage({ locale }: { locale: AibLocale }) {
   ]
 
   return (
-    <article className="-mb-20 sm:-mb-32">
+    <article className="-mb-32 sm:-mb-52">
       <JsonLd data={cameraStructuredData(locale)} />
-      <header className="grid grid-cols-1 items-center gap-12 pb-18 sm:pb-28 md:grid-cols-[1fr_auto] md:gap-14 lg:pr-12">
+      <header className="relative isolate grid grid-cols-1 items-center gap-12 pb-18 sm:pb-28 md:grid-cols-[1fr_auto] md:gap-14 lg:pr-12">
         <div>
           <h1 className={pageTitleClass}>{copy.home.title}</h1>
           <p className={`mt-5 max-w-xl ${pageLeadClass}`}>{copy.home.lead}</p>
@@ -78,9 +93,10 @@ export function CameraHomePage({ locale }: { locale: AibLocale }) {
             <p>{copy.home.intro2}</p>
           </div>
         </div>
-        <figure className="max-w-full justify-self-center">
+        <figure className="relative max-w-full justify-self-center">
+          <CompassRose className="top-74 left-1/2 -z-1 size-[40rem] -translate-1/2 mask-b-from-70% mask-b-to-88% md:size-[46rem] md:mask-l-from-58% md:mask-l-to-73%" />
           <Viewfinder locale={locale} />
-          <figcaption className="mx-auto mt-4 max-w-[17.5rem] text-center text-[0.8125rem] text-aib-muted dark:text-aib-muted-dark">
+          <figcaption className="mx-auto mt-4 max-w-[19rem] text-center text-[0.8125rem] text-aib-muted dark:text-aib-muted-dark">
             {demo.note} <PhotoCredit photo="smokeColumn" locale={locale} />
           </figcaption>
         </figure>
@@ -90,55 +106,49 @@ export function CameraHomePage({ locale }: { locale: AibLocale }) {
         className={raisedSectionClass}
         aria-labelledby="camera-stamp-heading"
       >
+        <SheetFrame />
         <h2 id="camera-stamp-heading" className={sectionTitleClass}>
           {copy.home.stampTitle}
         </h2>
         <p className={`mt-4 max-w-2xl ${pageLeadClass}`}>
           {copy.home.stampLead}
         </p>
-        <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-14">
-          <figure className="flex flex-col">
-            <StampedPhoto
-              photo="lasConchas"
-              locale={locale}
-              sizes="(min-width: 768px) 800px, 130vw"
-              className="aspect-4/3 rounded-aib md:aspect-auto md:flex-1"
-              stampClassName="text-[3.4cqw]"
-            />
-            <figcaption className="mt-3 text-[0.8125rem] text-aib-muted dark:text-aib-muted-dark">
-              <PhotoCredit photo="lasConchas" locale={locale} />
-            </figcaption>
-          </figure>
-          <dl>
-            {stampRows.map(row => (
-              <div
-                key={row.value}
-                className="space-y-1 border-t border-aib-border-strong py-4 dark:border-aib-border-dark"
-              >
-                <dt className="font-mono text-[0.875rem] font-medium text-aib-fg sm:text-[1rem] dark:text-aib-fg-inverse">
-                  {row.value}
-                </dt>
-                <dd className={bodyClass}>{row.note}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <StampReader locale={locale} rows={stampRows} />
+      </section>
+
+      <section className={sectionClass} aria-labelledby="camera-aim-heading">
+        <SheetFrame />
+        <h2 id="camera-aim-heading" className={sectionTitleClass}>
+          {copy.home.aim.title}
+        </h2>
+        <p className={`mt-4 mb-8 max-w-2xl sm:mb-10 ${pageLeadClass}`}>
+          {copy.home.aim.lead}
+        </p>
+        <AimDemo locale={locale} />
       </section>
 
       <section
-        className={sectionClass}
+        className={raisedSectionClass}
         aria-labelledby="camera-features-heading"
       >
+        <SheetFrame />
         <h2
           id="camera-features-heading"
           className={`mb-8 sm:mb-10 ${sectionTitleClass}`}
         >
           {copy.home.featuresLabel}
         </h2>
-        <FeatureList items={copy.home.features} dense />
+        <FeatureList items={copy.home.features} plates={FEATURE_PLATES} dense />
       </section>
 
-      <div className={`grid gap-10 md:grid-cols-3 ${raisedSectionClass}`}>
+      <div
+        className={cn(
+          'grid gap-10 md:grid-cols-3',
+          sectionClass,
+          closingSectionClass
+        )}
+      >
+        <SheetFrame />
         <section className="space-y-2">
           <h2 className={h2Class}>{copy.home.guideTitle}</h2>
           <p

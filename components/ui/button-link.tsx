@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import type { ComponentProps, ReactNode } from 'react'
 import { type VariantProps } from 'class-variance-authority'
+import { AppIcon } from '@/components/icons/app-icon'
 import { buttonVariants } from '@/components/ui/button'
 import { uiCopy } from '@/lib/ui-copy'
 import { useSiteLocale } from '@/lib/use-site-locale'
@@ -61,6 +62,11 @@ export function ButtonLink({
         aria-label={ariaLabel}
       >
         {children}
+        {download ? (
+          <AppIcon name="download" size={18} strokeWidth={1.75} />
+        ) : opensExternal ? (
+          <AppIcon name="external" size={16} strokeWidth={2} />
+        ) : null}
       </a>
     )
   }

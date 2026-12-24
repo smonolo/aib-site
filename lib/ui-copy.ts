@@ -19,7 +19,7 @@ export type UiCopy = {
   footerNav: string
   footerContacts: string
   footerUnaffiliated: string
-  siteTagline: string
+  footerAbout: string
   opensInNewTab: string
   cameraSubnav: string
   sitacSubnav: string
@@ -29,6 +29,21 @@ export type UiCopy = {
   }
   phone: {
     label: string
+    tabs: string
+    camera: string
+    map: string
+    settings: string
+    mapAlt: string
+    saveMap: string
+    mapSaved: string
+    copy: string
+    copied: string
+    openInMaps: string
+    today: string
+    themeSystem: string
+    permissions: string
+    location: string
+    allowed: string
     flash: string
     shutter: string
     taken: string
@@ -102,7 +117,8 @@ const it: UiCopy = {
   footerNav: 'Navigazione',
   footerContacts: 'Contatti',
   footerUnaffiliated: 'Non affiliato a enti pubblici.',
-  siteTagline: 'Strumenti indipendenti per antincendio boschivo',
+  footerAbout:
+    'AIB sta per antincendio boschivo. Strumenti indipendenti per chi lavora sul terreno.',
   opensInNewTab: 'si apre in una nuova scheda',
   cameraSubnav: 'Navigazione secondaria AIB Camera',
   sitacSubnav: 'Navigazione secondaria AIB SITAC',
@@ -112,6 +128,21 @@ const it: UiCopy = {
   },
   phone: {
     label: 'AIB Camera, demo interattiva',
+    tabs: 'Schede dell’app',
+    camera: 'Fotocamera',
+    map: 'Mappa',
+    settings: 'Impostazioni',
+    mapAlt: 'Mappa di esempio con la tua posizione e il timbro.',
+    saveMap: 'Salva come foto',
+    mapSaved: 'Salvata in Foto',
+    copy: 'Copia',
+    copied: 'Informazioni copiate',
+    openInMaps: 'Mappe',
+    today: 'Oggi',
+    themeSystem: 'Sistema',
+    permissions: 'Permessi',
+    location: 'Posizione',
+    allowed: 'Consentito',
     flash: 'Flash',
     shutter: 'Scatta foto',
     taken: 'Foto scattata',
@@ -119,7 +150,7 @@ const it: UiCopy = {
     photos: 'Foto',
     photo: 'Foto {n} di {total}',
     openLastPhoto: 'Apri ultima foto',
-    back: 'Torna alla fotocamera',
+    back: 'Indietro',
   },
   photos: {
     label: 'Foto',
@@ -173,20 +204,20 @@ const it: UiCopy = {
     discoverSitac: 'Scopri AIB SITAC',
     guide: 'Guida',
     openApp: 'Prova l’app',
-    principlesTitle: 'Come sono fatti',
-    principlesLead: 'Due progetti indipendenti, con le stesse regole.',
+    principlesTitle: 'Fatti per il terreno',
+    principlesLead: 'Due strumenti diversi, con le stesse tre regole.',
     principles: [
       {
-        title: 'Pensati per il campo',
-        body: 'Funzionano su telefono e desktop, anche con rete scarsa. Priorità a chiarezza e velocità.',
+        title: 'Si leggono al volo',
+        body: 'Poche funzioni e comandi chiari, da usare all’aperto e di fretta.',
       },
       {
-        title: 'Sul dispositivo',
-        body: 'Dati e scatti restano dove li crei quando possibile. Niente account obbligatori per le funzioni di base.',
+        title: 'Si aprono e basta',
+        body: 'Nessun account. Le foto di Camera restano sul telefono; le mappe di SITAC stanno online, con una password se la vuoi.',
       },
       {
-        title: 'Documentati',
-        body: 'Guide, privacy e termini pubblici. Policy leggibili e aggiornate insieme alle app.',
+        title: 'Dicono cosa fanno',
+        body: 'Guide, privacy e termini sono pubblici, scritti per essere letti e aggiornati insieme alle app.',
       },
     ],
     cameraHighlights: [
@@ -221,7 +252,8 @@ const en: UiCopy = {
   footerNav: 'Navigation',
   footerContacts: 'Contact',
   footerUnaffiliated: 'Not affiliated with public agencies.',
-  siteTagline: 'Independent tools for wildfire response',
+  footerAbout:
+    'AIB is short for antincendio boschivo, Italian for wildfire fighting. Independent tools for people on the ground.',
   opensInNewTab: 'opens in a new tab',
   cameraSubnav: 'AIB Camera secondary navigation',
   sitacSubnav: 'AIB SITAC secondary navigation',
@@ -231,6 +263,21 @@ const en: UiCopy = {
   },
   phone: {
     label: 'AIB Camera, interactive demo',
+    tabs: 'App tabs',
+    camera: 'Camera',
+    map: 'Map',
+    settings: 'Settings',
+    mapAlt: 'Sample map with your position and the stamp.',
+    saveMap: 'Save as photo',
+    mapSaved: 'Saved to Photos',
+    copy: 'Copy',
+    copied: 'Copied to clipboard',
+    openInMaps: 'Maps',
+    today: 'Today',
+    themeSystem: 'System',
+    permissions: 'Permissions',
+    location: 'Location',
+    allowed: 'Allowed',
     flash: 'Flash',
     shutter: 'Take photo',
     taken: 'Photo taken',
@@ -238,7 +285,7 @@ const en: UiCopy = {
     photos: 'Photos',
     photo: 'Photo {n} of {total}',
     openLastPhoto: 'Open last photo',
-    back: 'Back to the camera',
+    back: 'Back',
   },
   photos: {
     label: 'Photo',
@@ -291,20 +338,20 @@ const en: UiCopy = {
     discoverSitac: 'Explore AIB SITAC',
     guide: 'Guide',
     openApp: 'Try the app',
-    principlesTitle: 'How they’re built',
-    principlesLead: 'Two independent projects, one set of rules.',
+    principlesTitle: 'Made for the ground',
+    principlesLead: 'Two different tools that follow the same three rules.',
     principles: [
       {
-        title: 'Built for the field',
-        body: 'Work on phone and desktop, even on poor networks. Priority on clarity and speed.',
+        title: 'Readable at a glance',
+        body: 'Few features and clear controls, for use outdoors and in a hurry.',
       },
       {
-        title: 'On device',
-        body: 'Data and shots stay where you create them when possible. No required accounts for core features.',
+        title: 'Open and go',
+        body: 'No account. Camera photos stay on your phone; SITAC maps are online, with a password if you want one.',
       },
       {
-        title: 'Documented',
-        body: 'Public guides, privacy, and terms. Policies you can read, kept in sync with the apps.',
+        title: 'Clear about what they do',
+        body: 'Guides, privacy and terms are public, written to be read and updated along with the apps.',
       },
     ],
     cameraHighlights: [

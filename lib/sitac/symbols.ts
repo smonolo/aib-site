@@ -10,16 +10,20 @@ import { WaterdropIcon } from '@solar-icons/react/linear/waterdrop'
 import { WindIcon } from '@solar-icons/react/linear/wind'
 
 export const tacticalSymbols = {
-  hotspot: { color: '#AF2525', Icon: FireIcon },
-  active_front: { color: '#E85D04', Icon: DangerTriangleIcon },
-  burned_area: { color: '#6B2D2D', Icon: LeafIcon },
-  water_point: { color: '#1D6FBF', Icon: WaterdropIcon },
-  lookout: { color: '#2A9D8F', Icon: BinocularsIcon },
-  command_post: { color: '#264653', Icon: FlagIcon },
-  vehicle: { color: '#457B9D', Icon: BusIcon },
-  squad: { color: '#2B9348', Icon: UsersGroupRoundedIcon },
-  road_closed: { color: '#9B2226', Icon: ForbiddenIcon },
-  wind: { color: '#4A5568', Icon: WindIcon },
+  hotspot: { color: '#AF2525', geometry: 'point', Icon: FireIcon },
+  active_front: {
+    color: '#E85D04',
+    geometry: 'arrow',
+    Icon: DangerTriangleIcon,
+  },
+  burned_area: { color: '#6B2D2D', geometry: 'polygon', Icon: LeafIcon },
+  water_point: { color: '#1D6FBF', geometry: 'point', Icon: WaterdropIcon },
+  lookout: { color: '#2A9D8F', geometry: 'point', Icon: BinocularsIcon },
+  command_post: { color: '#264653', geometry: 'point', Icon: FlagIcon },
+  vehicle: { color: '#457B9D', geometry: 'point', Icon: BusIcon },
+  squad: { color: '#2B9348', geometry: 'point', Icon: UsersGroupRoundedIcon },
+  road_closed: { color: '#9B2226', geometry: 'line', Icon: ForbiddenIcon },
+  wind: { color: '#4A5568', geometry: 'arrow', Icon: WindIcon },
 } as const
 
 export type TacticalSymbolId = keyof typeof tacticalSymbols

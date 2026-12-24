@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { Ruler } from '@/components/brand/ruler'
 import { MainNavbar } from '@/components/layout/main-navbar'
 import { cn } from '@/lib/utils'
 
@@ -19,7 +20,13 @@ function useScrolled() {
   return scrolled
 }
 
-export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+export function SiteHeader({
+  overlay = false,
+  ruler = true,
+}: {
+  overlay?: boolean
+  ruler?: boolean
+}) {
   const scrolled = useScrolled()
   const overHero = overlay && !scrolled
 
@@ -35,6 +42,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         )}
       >
         <MainNavbar />
+        {ruler && !overHero ? <Ruler /> : null}
       </header>
       {!overlay ? (
         <div

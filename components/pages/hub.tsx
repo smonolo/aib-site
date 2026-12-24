@@ -1,29 +1,55 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import { CompassTape } from '@/components/brand/compass'
 import { PhotoCredit } from '@/components/brand/photo-credit'
+import { SurveyPlate } from '@/components/brand/drawing'
+import { Relief } from '@/components/brand/relief'
+import { SheetFrame } from '@/components/brand/sheet-frame'
 import { StampedPhoto } from '@/components/camera/stamped-photo'
 import { Viewfinder } from '@/components/camera/viewfinder'
+import { AppIcon, type AppIconName } from '@/components/icons/app-icon'
 import { JsonLd } from '@/components/layout/json-ld'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
 import { SkipLink } from '@/components/layout/skip-link'
 import { IncidentMap } from '@/components/sitac/incident-map'
 import { ButtonLink } from '@/components/ui/button-link'
-import { photos } from '@/lib/photos'
 import { products, SITAC_APP_URL } from '@/lib/site'
 import {
   bodyClass,
+  cellClass,
+  cellGridClass,
+  closingSectionClass,
   h2Class,
   pageLeadClass,
   sectionClass,
   sectionTitleClass,
   shellClass,
+  wideMediaClass,
 } from '@/lib/styles'
+import type { DrawingId } from '@/lib/brand/drawings'
 import { uiCopy } from '@/lib/ui-copy'
 import { cn } from '@/lib/utils'
 import { aibLocaleHref, type AibLocale } from '@/lib/locale'
 import { pageMetadata } from '@/lib/metadata'
 import { websiteStructuredData } from '@/lib/structured-data'
+
+const CAMERA_ICONS: readonly AppIconName[] = [
+  'clock',
+  'target',
+  'gallery',
+  'offline',
+]
+const SITAC_ICONS: readonly AppIconName[] = [
+  'link',
+  'history',
+  'lock',
+  'export',
+]
+const PRINCIPLE_PLATES: readonly DrawingId[] = [
+  'clinometer',
+  'benchmark',
+  'scaleBar',
+]
 
 export function hubMetadata(locale: AibLocale): Metadata {
   const copy = uiCopy(locale).hub
@@ -36,14 +62,25 @@ export function hubMetadata(locale: AibLocale): Metadata {
   })
 }
 
-function Highlights({ items }: { items: string[] }) {
+function Highlights({
+  items,
+  icons,
+}: {
+  items: string[]
+  icons: readonly AppIconName[]
+}) {
   return (
     <ul className="border-b border-aib-border-strong dark:border-aib-border-dark">
-      {items.map(item => (
+      {items.map((item, index) => (
         <li
           key={item}
-          className="border-t border-aib-border-strong py-3 text-[0.9375rem] font-medium dark:border-aib-border-dark"
+          className="flex items-center gap-3 border-t border-aib-border-strong py-3 text-[0.9375rem] font-medium dark:border-aib-border-dark"
         >
+          <AppIcon
+            name={icons[index]}
+            size={20}
+            className="text-aib-muted dark:text-aib-muted-dark"
+          />
           {item}
         </li>
       ))}
@@ -65,25 +102,13 @@ function HubContent({ locale }: { locale: AibLocale }) {
     >
       <JsonLd data={websiteStructuredData()} />
       <section
-        className="relative isolate overflow-clip bg-black text-white"
+        className="relative isolate overflow-clip bg-aib-canvas-inverse text-white"
         aria-labelledby="hub-hero-heading"
       >
-        <div className="absolute inset-0 overflow-hidden" aria-hidden>
-          <Image
-            src={photos.simiValley.src}
-            alt=""
-            fill
-            preload
-            sizes="(min-width: 768px) max(100vw, 154vh), 180vh"
-            className="object-cover object-[65%_50%] md:object-[50%_70%]"
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-black/65 via-black/60 via-45% to-black/10 md:bg-linear-to-r md:from-black/75 md:via-black/65 md:via-50% md:to-black/10" />
-          <div className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent via-25% to-black/30" />
-        </div>
         <div
           className={cn(
             shellClass,
-            'relative grid grid-cols-1 items-center gap-12 pt-[calc(env(safe-area-inset-top)+7rem)] md:min-h-[min(100svh,60rem)] md:grid-cols-[1fr_auto] md:gap-10 md:pt-[calc(env(safe-area-inset-top)+5.5rem)] md:pb-12 lg:pr-20'
+            'relative grid grid-cols-1 items-center gap-24 pt-[calc(env(safe-area-inset-top)+7rem)] md:min-h-[min(100svh,60rem)] md:grid-cols-[1fr_auto] md:gap-10 md:pt-[calc(env(safe-area-inset-top)+5.5rem)] md:pb-12 lg:pr-20'
           )}
         >
           <div>
@@ -111,26 +136,31 @@ function HubContent({ locale }: { locale: AibLocale }) {
               </ButtonLink>
             </div>
           </div>
-          <div className="max-w-full justify-self-center">
+          <div className="relative max-w-full justify-self-center">
+            <Relief />
             <Viewfinder locale={locale} />
           </div>
         </div>
-        <div
-          className={cn(
-            shellClass,
-            'relative py-4 text-[0.8125rem] text-white/85 [&_a]:focus-visible:ring-white [&_a]:focus-visible:ring-offset-black'
-          )}
-        >
-          <p>
-            <PhotoCredit photo="simiValley" locale={locale} />
-          </p>
+        <CompassTape className="bg-aib-canvas-inverse text-white" />
+        <div className="relative bg-aib-canvas-inverse">
+          <div
+            className={cn(
+              shellClass,
+              'py-4 text-[0.8125rem] text-white/85 [&_a]:focus-visible:ring-white [&_a]:focus-visible:ring-offset-black'
+            )}
+          >
+            <p>
+              {demo.note} <PhotoCredit photo="smokeColumn" locale={locale} />
+            </p>
+          </div>
         </div>
       </section>
 
       <section
-        className="bg-aib-surface dark:bg-aib-surface-dark"
+        className="relative isolate bg-aib-surface dark:bg-aib-surface-dark"
         aria-labelledby="hub-camera-heading"
       >
+        <SheetFrame />
         <div
           className={cn(
             shellClass,
@@ -142,7 +172,7 @@ function HubContent({ locale }: { locale: AibLocale }) {
               {copy.cameraTitle}
             </h2>
             <p className={cn('mt-5 mb-8', pageLeadClass)}>{copy.cameraBody}</p>
-            <Highlights items={copy.cameraHighlights} />
+            <Highlights items={copy.cameraHighlights} icons={CAMERA_ICONS} />
             <div className={actionsClass}>
               <ButtonLink href={aibLocaleHref(products.camera.path, locale)}>
                 {copy.discoverCamera}
@@ -155,7 +185,7 @@ function HubContent({ locale }: { locale: AibLocale }) {
               </ButtonLink>
             </div>
           </div>
-          <figure className="flex flex-col">
+          <figure className="flex flex-col xl:-mr-22">
             <StampedPhoto
               photo="lasConchas"
               locale={locale}
@@ -163,14 +193,15 @@ function HubContent({ locale }: { locale: AibLocale }) {
               className="aspect-4/3 rounded-aib md:aspect-auto md:flex-1"
               stampClassName="text-[3.1cqw]"
             />
-            <figcaption className="mt-3 text-[0.8125rem] text-aib-muted dark:text-aib-muted-dark">
+            <figcaption className="mt-3 text-[0.8125rem] text-aib-muted xl:pr-22 dark:text-aib-muted-dark">
               {demo.note} <PhotoCredit photo="lasConchas" locale={locale} />
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section aria-labelledby="hub-sitac-heading">
+      <section className="relative isolate" aria-labelledby="hub-sitac-heading">
+        <SheetFrame />
         <div className={cn(shellClass, sectionClass)}>
           <div className="mb-8 grid gap-8 sm:mb-10 md:grid-cols-2 md:gap-14">
             <div>
@@ -188,30 +219,33 @@ function HubContent({ locale }: { locale: AibLocale }) {
               </div>
             </div>
             <div className="self-end">
-              <Highlights items={copy.sitacHighlights} />
+              <Highlights items={copy.sitacHighlights} icons={SITAC_ICONS} />
             </div>
           </div>
-          <IncidentMap locale={locale} />
+          <div className={wideMediaClass}>
+            <IncidentMap locale={locale} />
+          </div>
         </div>
       </section>
 
       <section
-        className="bg-aib-surface dark:bg-aib-surface-dark"
+        className="relative isolate bg-aib-surface dark:bg-aib-surface-dark"
         aria-labelledby="hub-principles-heading"
       >
-        <div className={cn(shellClass, sectionClass)}>
+        <SheetFrame />
+        <div className={cn(shellClass, sectionClass, closingSectionClass)}>
           <h2 id="hub-principles-heading" className={sectionTitleClass}>
             {copy.principlesTitle}
           </h2>
           <p className={cn('mt-4', pageLeadClass)}>{copy.principlesLead}</p>
-          <ul className="mt-8 grid gap-x-10 sm:mt-10 md:grid-cols-3">
-            {copy.principles.map(item => (
-              <li
-                key={item.title}
-                className="space-y-2 border-t border-aib-border-strong py-5 dark:border-aib-border-dark"
-              >
-                <h3 className={h2Class}>{item.title}</h3>
-                <p className={bodyClass}>{item.body}</p>
+          <ul className={cn(cellGridClass, 'mt-8 sm:mt-10 md:grid-cols-3')}>
+            {copy.principles.map((item, index) => (
+              <li key={item.title} className={cn(cellClass, 'group')}>
+                <SurveyPlate drawing={PRINCIPLE_PLATES[index]} />
+                <div className="space-y-2 p-5 sm:p-6">
+                  <h3 className={h2Class}>{item.title}</h3>
+                  <p className={bodyClass}>{item.body}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -223,7 +257,7 @@ function HubContent({ locale }: { locale: AibLocale }) {
 
 export function HubPage({ locale }: { locale: AibLocale }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-aib-canvas dark:bg-aib-canvas-inverse">
+    <div className="flex min-h-dvh flex-col overflow-x-clip bg-aib-canvas dark:bg-aib-canvas-inverse">
       <SkipLink />
       <SiteHeader overlay />
       <HubContent locale={locale} />

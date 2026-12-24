@@ -12,18 +12,18 @@ export type ShareCard = 'hub' | 'camera' | 'sitac'
 
 const SHARE_CARD_ALT: Record<AibLocale, Record<ShareCard, string>> = {
   it: {
-    hub: 'Fiamme lungo un crinale sotto una nube di fumo, con il logo AIB.',
+    hub: 'Una bussola su curve di livello, con il logo AIB.',
     camera:
-      'Colonna di fumo dietro gli alberi, con il logo AIB e la scritta AIB Camera.',
+      'Un rilevamento verso un punto lontano su curve di livello, con il logo e la scritta AIB Camera.',
     sitac:
-      'Curve di livello su fondo scuro, con il logo AIB e la scritta AIB SITAC.',
+      'Perimetri successivi di un incendio su curve di livello, con il logo e la scritta AIB SITAC.',
   },
   en: {
-    hub: 'Flames along a ridge under a smoke cloud, with the AIB logo.',
+    hub: 'A compass over contour lines, with the AIB logo.',
     camera:
-      'Smoke column behind trees, with the AIB logo and the words AIB Camera.',
+      'A bearing to a distant point over contour lines, with the logo and the words AIB Camera.',
     sitac:
-      'Contour lines on a dark background, with the AIB logo and the words AIB SITAC.',
+      'Successive fire perimeters over contour lines, with the logo and the words AIB SITAC.',
   },
 }
 

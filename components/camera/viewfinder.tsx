@@ -1,273 +1,134 @@
 'use client'
 
-import Image from 'next/image'
-import { useState } from 'react'
-import { StampedPhoto } from '@/components/camera/stamped-photo'
-import { StatusBar } from '@/components/camera/status-bar'
-import { AppIcon, type AppIconName } from '@/components/icons/app-icon'
+import { useEffect, useState } from 'react'
+import { CameraScreen } from '@/components/camera/phone/camera-screen'
+import { PhoneIcon } from '@/components/camera/phone/controls'
+import { MapScreen } from '@/components/camera/phone/map-screen'
+import { PhoneFrame } from '@/components/camera/phone/phone-frame'
+import { PhotoScreen } from '@/components/camera/phone/photo-screen'
+import { PhotosScreen } from '@/components/camera/phone/photos-screen'
+import { SettingsScreen } from '@/components/camera/phone/settings-screen'
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { focusRingClass } from '@/lib/focus'
+  FIRST_SHOTS,
+  MAX_SHOTS,
+  type Shot,
+} from '@/components/camera/phone/shots'
+import { TabBar, type PhoneTab } from '@/components/camera/phone/tab-bar'
 import type { AibLocale } from '@/lib/locale'
-import { photos, type PhotoId } from '@/lib/photos'
 import { uiCopy } from '@/lib/ui-copy'
-import { cn } from '@/lib/utils'
 
-type Shot = { id: number; photo: PhotoId; zoom: number }
-
-const TABS: AppIconName[] = ['camera', 'mapPoint', 'gallery', 'settings']
-const ZOOM_LEVELS = [1, 2, 3]
 const SHUTTER_BUSY_MS = 400
-const MAX_SHOTS = 5
-
-const chromeClass =
-  'flex size-8 items-center justify-center rounded-full bg-aib-surface-muted text-[0.6875rem] font-semibold tabular-nums dark:bg-aib-surface-muted-dark'
-
-const pressableClass = cn(
-  focusRingClass,
-  'relative cursor-pointer touch-manipulation transition-opacity after:absolute hover:opacity-70 motion-reduce:transition-none'
-)
-
-const chromeButtonClass = cn(chromeClass, pressableClass, 'after:-inset-1.5')
-
-const thumbButtonClass = cn(pressableClass, 'size-10 rounded-[0.5rem]')
-
-const sideButtonClass = 'absolute w-0.75 rounded-full bg-neutral-700'
-
-function Thumb({ shot }: { shot: Shot }) {
-  return (
-    <span className="absolute inset-0 overflow-hidden rounded-[0.5rem] ring-1 ring-black/20 dark:ring-white/40">
-      <Image
-        src={photos[shot.photo].src}
-        alt=""
-        fill
-        sizes="120px"
-        className="origin-[52%_88%] object-cover"
-        style={{ transform: `scale(${shot.zoom})` }}
-      />
-    </span>
-  )
-}
+const TOAST_MS = 2200
 
 export function Viewfinder({ locale }: { locale: AibLocale }) {
   const copy = uiCopy(locale).phone
+  const [tab, setTab] = useState<PhoneTab>('camera')
   const [flashOn, setFlashOn] = useState(false)
   const [zoom, setZoom] = useState(1)
   const [busy, setBusy] = useState(false)
-  const [shots, setShots] = useState<Shot[]>([
-    { id: 0, photo: 'lasConchas', zoom: 1 },
-  ])
-  const [selected, setSelected] = useState(0)
-  const [view, setView] = useState<'camera' | 'photo' | 'returned'>('camera')
-  const reviewing = view === 'photo'
-  const shotCount = shots[0].id
+  const [taken, setTaken] = useState(0)
+  const [shots, setShots] = useState(FIRST_SHOTS)
+  const [openShot, setOpenShot] = useState<number | null>(null)
+  const [returnedFrom, setReturnedFrom] = useState<number | null>(null)
+  const [toast, setToast] = useState<{ id: number; text: string } | null>(null)
+
+  useEffect(() => {
+    if (!toast) return
+    const timer = window.setTimeout(() => setToast(null), TOAST_MS)
+    return () => window.clearTimeout(timer)
+  }, [toast])
+
+  const addShot = (photo: Shot['photo'], shotZoom: number) =>
+    setShots(current =>
+      [{ id: current[0].id + 1, photo, zoom: shotZoom }, ...current].slice(
+        0,
+        MAX_SHOTS
+      )
+    )
+  const showToast = (text: string) =>
+    setToast(current => ({ id: (current?.id ?? 0) + 1, text }))
 
   const takePhoto = () => {
     if (busy) return
     setBusy(true)
-    setShots(current =>
-      [
-        { id: current[0].id + 1, photo: 'smokeColumn' as const, zoom },
-        ...current,
-      ].slice(0, MAX_SHOTS)
-    )
+    setTaken(count => count + 1)
+    addShot('smokeColumn', zoom)
     window.setTimeout(() => setBusy(false), SHUTTER_BUSY_MS)
   }
 
+  const selectTab = (next: PhoneTab) => {
+    setReturnedFrom(null)
+    setTab(next)
+  }
+
   return (
-    <div
-      role="group"
-      aria-label={copy.label}
-      className="relative w-[17.5rem] max-w-full rounded-[2.875rem] bg-black p-2 shadow-[0_1.5rem_4rem_rgb(0_0_0/0.4)] ring-1 ring-neutral-600"
-    >
-      <span
-        aria-hidden
-        className={cn(sideButtonClass, 'top-28 -left-0.75 h-12')}
-      />
-      <span
-        aria-hidden
-        className={cn(sideButtonClass, 'top-44 -left-0.75 h-12')}
-      />
-      <span
-        aria-hidden
-        className={cn(sideButtonClass, 'top-36 -right-0.75 h-18')}
-      />
-      <div className="overflow-hidden rounded-[2.375rem] bg-aib-canvas text-aib-fg dark:bg-aib-canvas-inverse dark:text-aib-fg-inverse">
-        <div aria-hidden>
-          <StatusBar />
-        </div>
-        <div className="flex h-11.5 items-center gap-1.5 px-3 pb-1.5">
-          {reviewing ? (
-            <>
-              <button
-                key="back"
-                type="button"
-                autoFocus
-                aria-label={copy.back}
-                className={chromeButtonClass}
-                onClick={() => setView('returned')}
-              >
-                <AppIcon name="previous" size={16} />
-              </button>
-              <p className="flex-1 pr-9.5 text-center text-[0.8125rem] font-semibold">
-                {copy.photos}
-              </p>
-            </>
-          ) : (
-            <>
-              <button
-                key="flash"
-                type="button"
-                aria-label={copy.flash}
-                aria-pressed={flashOn}
-                className={cn(
-                  chromeButtonClass,
-                  'mr-auto',
-                  flashOn &&
-                    'bg-yellow-400 text-aib-fg dark:bg-yellow-400 dark:text-aib-fg'
-                )}
-                onClick={() => setFlashOn(on => !on)}
-              >
-                <AppIcon name={flashOn ? 'flash' : 'flashOff'} size={16} />
-              </button>
-              <span aria-hidden className={chromeClass}>
-                <AppIcon name="target" size={16} />
-              </span>
-              <span aria-hidden className={chromeClass}>
-                <AppIcon name="sliders" size={16} />
-              </span>
-            </>
-          )}
-        </div>
-        <StampedPhoto
-          key={reviewing ? `photo-${shots[selected].id}` : 'camera'}
-          photo={reviewing ? shots[selected].photo : 'smokeColumn'}
-          zoom={reviewing ? shots[selected].zoom : zoom}
+    <PhoneFrame label={copy.label}>
+      {openShot !== null ? (
+        <PhotoScreen
           locale={locale}
-          sizes="800px"
-          priority
-          className="aspect-3/4"
-          stampClassName="text-[4.3cqw]"
-        >
-          {!reviewing && shotCount > 0 ? (
-            <span
-              key={shotCount}
-              aria-hidden
-              className="pointer-events-none absolute inset-0 animate-shutter bg-white opacity-0 motion-reduce:hidden"
+          shots={shots}
+          selected={openShot}
+          onSelect={setOpenShot}
+          onBack={() => {
+            setReturnedFrom(openShot)
+            setOpenShot(null)
+          }}
+        />
+      ) : (
+        <>
+          {tab === 'camera' ? (
+            <CameraScreen
+              locale={locale}
+              zoom={zoom}
+              onZoom={setZoom}
+              flashOn={flashOn}
+              onFlash={() => setFlashOn(on => !on)}
+              busy={busy}
+              taken={taken}
+              lastShot={shots[0]}
+              focusLastShot={returnedFrom !== null}
+              onShoot={takePhoto}
+              onOpenLast={() => setOpenShot(0)}
             />
           ) : null}
-        </StampedPhoto>
-        <div className="relative">
-          {reviewing ? (
-            <div className="absolute inset-x-0 top-5 z-1 flex justify-center gap-1.5">
-              {shots.map((shot, index) => (
-                <button
-                  key={shot.id}
-                  type="button"
-                  aria-label={copy.photo
-                    .replace('{n}', String(index + 1))
-                    .replace('{total}', String(shots.length))}
-                  aria-pressed={index === selected}
-                  className={cn(
-                    thumbButtonClass,
-                    'after:-inset-x-0.75 after:-inset-y-1 aria-[pressed=false]:opacity-50'
-                  )}
-                  onClick={() => setSelected(index)}
-                >
-                  <Thumb shot={shot} />
-                </button>
-              ))}
-            </div>
+          {tab === 'map' ? (
+            <MapScreen
+              locale={locale}
+              onSave={() => {
+                addShot('map', 1)
+                showToast(copy.mapSaved)
+              }}
+              onCopied={() => showToast(copy.copied)}
+            />
           ) : null}
-          <div className={cn(reviewing && 'invisible')}>
-            <div className="grid grid-cols-3 items-center px-5 py-3">
-              <button
-                key={view}
-                type="button"
-                autoFocus={view === 'returned'}
-                aria-label={copy.openLastPhoto}
-                className={cn(thumbButtonClass, 'after:-inset-0.5')}
-                onClick={() => {
-                  setSelected(0)
-                  setView('photo')
-                }}
-              >
-                <Thumb shot={shots[0]} />
-              </button>
-              <button
-                type="button"
-                aria-label={copy.shutter}
-                aria-disabled={busy}
-                className={cn(
-                  pressableClass,
-                  'group flex size-14 items-center justify-center justify-self-center rounded-full border-3 border-current hover:opacity-100 aria-disabled:opacity-70'
-                )}
-                onClick={takePhoto}
-              >
-                <span className="size-11 rounded-full bg-current transition-transform group-active:scale-90 motion-reduce:transition-none" />
-              </button>
-              <DropdownMenu modal={false}>
-                <DropdownMenuTrigger
-                  aria-label={`${zoom}×, ${copy.zoom}`}
-                  className={cn(chromeButtonClass, 'justify-self-end')}
-                >
-                  {zoom}×
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  side="top"
-                  sideOffset={18}
-                  aria-label={copy.zoom}
-                  className="min-w-24"
-                >
-                  <DropdownMenuRadioGroup value={zoom} onValueChange={setZoom}>
-                    {ZOOM_LEVELS.map(level => (
-                      <DropdownMenuRadioItem
-                        key={level}
-                        value={level}
-                        closeOnClick
-                        className="tabular-nums"
-                      >
-                        {level}×
-                      </DropdownMenuRadioItem>
-                    ))}
-                  </DropdownMenuRadioGroup>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-            <div aria-hidden className="flex justify-around px-3">
-              {TABS.map((tab, index) => (
-                <span
-                  key={tab}
-                  className={cn(
-                    'flex h-8 w-13 items-center justify-center rounded-full',
-                    index === 0
-                      ? 'bg-aib-surface-muted dark:bg-aib-surface-muted-dark'
-                      : 'text-aib-muted dark:text-aib-muted-dark'
-                  )}
-                >
-                  <AppIcon
-                    name={tab}
-                    size={18}
-                    strokeWidth={index === 0 ? 2.25 : 1.75}
-                  />
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-        <span
-          aria-hidden
-          className="mx-auto mt-2.5 mb-2 block h-1 w-24 rounded-full bg-current"
-        />
+          {tab === 'photos' ? (
+            <PhotosScreen
+              locale={locale}
+              shots={shots}
+              focusedShot={returnedFrom}
+              onOpen={setOpenShot}
+            />
+          ) : null}
+          {tab === 'settings' ? <SettingsScreen locale={locale} /> : null}
+          <TabBar locale={locale} tab={tab} onSelect={selectTab} />
+        </>
+      )}
+      <div role="status">
+        {toast ? (
+          <p
+            key={`toast-${toast.id}`}
+            className="absolute inset-x-4 top-17.5 z-3 flex animate-in items-center gap-3 rounded-[calc(16*var(--pt))] border border-aib-border bg-aib-surface px-4 py-3.5 text-[calc(15*var(--pt))] font-semibold shadow-lg fade-in slide-in-from-top-2 motion-reduce:animate-none dark:border-aib-border-dark dark:bg-aib-surface-dark"
+          >
+            <PhoneIcon name="success" className="size-5.5" />
+            {toast.text}
+          </p>
+        ) : null}
+        {taken > 0 ? (
+          <span key={`taken-${taken}`} className="sr-only">
+            {copy.taken}
+          </span>
+        ) : null}
       </div>
-      <p role="status" className="sr-only">
-        {shotCount > 0 ? <span key={shotCount}>{copy.taken}</span> : null}
-      </p>
-    </div>
+    </PhoneFrame>
   )
 }

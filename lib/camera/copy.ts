@@ -38,6 +38,14 @@ export type AibCopy = {
       readings: string
       place: string
     }
+    aim: {
+      title: string
+      lead: string
+      heading: string
+      distance: string
+      estimate: string
+      hint: string
+    }
     featuresLabel: string
     features: Feature[]
     guideTitle: string
@@ -170,7 +178,15 @@ const it: AibCopy = {
         'Precisione del GPS, altitudine, direzione della bussola e vento, quando disponibili.',
       place: 'Il nome del luogo, se è stato possibile ricavarlo.',
     },
-    featuresLabel: 'Cosa fa',
+    aim: {
+      title: 'Il punto dove non sei',
+      lead: 'Punta il telefono verso il fumo e indica quanto è lontano. L’app stima le coordinate di quel punto, non le tue.',
+      heading: 'Direzione',
+      distance: 'Distanza',
+      estimate: 'Punto mirato (stimato)',
+      hint: 'Trascina il mirino sulla mappa o usa i cursori.',
+    },
+    featuresLabel: 'Dallo scatto al registro',
     features: [
       {
         title: 'Punto mirato',
@@ -440,7 +456,15 @@ const en: AibCopy = {
         'GPS accuracy, altitude, compass heading and wind, when available.',
       place: 'The place name, if it could be resolved.',
     },
-    featuresLabel: 'What it does',
+    aim: {
+      title: 'The point you can’t reach',
+      lead: 'Aim the phone at the smoke and enter how far it is. The app estimates the coordinates of that point, not yours.',
+      heading: 'Heading',
+      distance: 'Distance',
+      estimate: 'Aimed target (estimated)',
+      hint: 'Drag the target on the map or use the sliders.',
+    },
+    featuresLabel: 'From the shot to the log',
     features: [
       {
         title: 'Aimed target',

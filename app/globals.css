@@ -3,11 +3,47 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@custom-variant short (@media (max-height: 30rem));
+
+@property --pt {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 1px;
+}
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
   --animate-shutter: shutter 255ms linear forwards;
+
+  --animate-bearing: bearing linear both;
+  --animate-rose: rose linear both;
+  --animate-progress: progress linear both;
+
+  @keyframes progress {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(100% - 3px));
+    }
+  }
+
+  @keyframes bearing {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-30rem);
+    }
+  }
+
+  @keyframes rose {
+    to {
+      transform: rotate(-90deg);
+    }
+  }
 
   @keyframes shutter {
     0%,
@@ -137,6 +173,11 @@
   html {
     scroll-padding-top: calc(env(safe-area-inset-top) + 8rem);
   }
+  @media (max-height: 30rem) {
+    html {
+      scroll-padding-top: calc(env(safe-area-inset-top) + 5rem);
+    }
+  }
   html:has([data-consent-banner]) {
     scroll-padding-bottom: min(16rem, 60dvh);
   }
@@ -161,6 +202,16 @@
     cursor: not-allowed;
   }
 
+  @media (forced-colors: active) {
+    [aria-current],
+    [aria-pressed='true'] {
+      outline: 1px solid !important;
+    }
+    :focus-visible {
+      outline: 3px solid Highlight !important;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -171,6 +222,20 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+@utility animate-bearing {
+  animation-timeline: scroll(root);
+  animation-range: 0 100vh;
+}
+
+@utility animate-rose {
+  animation-timeline: scroll(root);
+  animation-range: 0 100vh;
+}
+
+@utility animate-progress {
+  animation-timeline: scroll(root);
 }
 
 @layer components {
@@ -218,7 +283,7 @@
   }
 
   .aib-prose .doc-index a {
-    @apply inline-flex min-h-11 items-center rounded-sm sm:min-h-8;
+    @apply inline-flex min-h-11 items-center rounded-sm sm:pointer-fine:min-h-8;
   }
 
   .aib-prose strong {

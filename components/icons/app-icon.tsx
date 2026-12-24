@@ -11,6 +11,23 @@ import { MonitorSmartphoneIcon } from '@solar-icons/react/linear/monitor-smartph
 import { MoonIcon } from '@solar-icons/react/linear/moon'
 import { Sun2Icon } from '@solar-icons/react/linear/sun-2'
 import { TargetIcon } from '@solar-icons/react/linear/target'
+import { ClockCircleIcon } from '@solar-icons/react/linear/clock-circle'
+import { LinkIcon } from '@solar-icons/react/linear/link'
+import { LockIcon } from '@solar-icons/react/linear/lock'
+import { HistoryIcon } from '@solar-icons/react/linear/history'
+import { ExportIcon } from '@solar-icons/react/linear/export'
+import { CloudCrossIcon } from '@solar-icons/react/linear/cloud-cross'
+import { PlayIcon } from '@solar-icons/react/linear/play'
+import { PauseIcon } from '@solar-icons/react/linear/pause'
+import { AltArrowDownIcon } from '@solar-icons/react/linear/alt-arrow-down'
+import { ArrowRightUpIcon } from '@solar-icons/react/linear/arrow-right-up'
+import { DownloadMinimalisticIcon } from '@solar-icons/react/linear/download-minimalistic'
+import { GlobalIcon } from '@solar-icons/react/linear/global'
+import { MapIcon } from '@solar-icons/react/linear/map'
+import { CloseIcon } from '@solar-icons/react/linear/close'
+import { InfoCircleIcon } from '@solar-icons/react/linear/info-circle'
+import { CheckCircleIcon } from '@solar-icons/react/linear/check-circle'
+import { CopyIcon } from '@solar-icons/react/linear/copy'
 import type { ComponentType, SVGProps } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -28,6 +45,23 @@ const ICONS = {
   target: TargetIcon,
   previous: AltArrowLeftIcon,
   next: AltArrowRightIcon,
+  clock: ClockCircleIcon,
+  link: LinkIcon,
+  lock: LockIcon,
+  history: HistoryIcon,
+  export: ExportIcon,
+  offline: CloudCrossIcon,
+  play: PlayIcon,
+  pause: PauseIcon,
+  expand: AltArrowDownIcon,
+  external: ArrowRightUpIcon,
+  download: DownloadMinimalisticIcon,
+  globe: GlobalIcon,
+  map: MapIcon,
+  close: CloseIcon,
+  info: InfoCircleIcon,
+  success: CheckCircleIcon,
+  copy: CopyIcon,
 } as const
 
 export type AppIconName = keyof typeof ICONS

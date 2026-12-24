@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { AibMark } from '@/components/brand/aib-mark'
+import { Contours } from '@/components/brand/contours'
+import { Ridge } from '@/components/brand/ridge'
 import { CookieSettingsButton } from '@/components/layout/cookie-settings-button'
 import { aibCopy } from '@/lib/camera/copy'
 import { focusRingClass } from '@/lib/focus'
@@ -15,7 +17,7 @@ import { cn } from '@/lib/utils'
 
 const footerLinkClass = cn(
   focusRingClass,
-  'inline-flex min-h-11 min-w-11 touch-manipulation items-center rounded-aib-sm text-[0.9375rem] text-aib-muted transition-colors hover:text-aib-fg motion-reduce:transition-none sm:min-h-9 dark:text-aib-muted-dark dark:hover:text-aib-fg-inverse'
+  'inline-flex min-h-11 min-w-11 touch-manipulation items-center rounded-aib-sm text-[0.9375rem] text-aib-muted transition-colors hover:text-aib-fg motion-reduce:transition-none sm:pointer-fine:min-h-9 dark:text-aib-muted-dark dark:hover:text-aib-fg-inverse'
 )
 
 const legalLinkClass = cn(footerLinkClass, 'text-[0.8125rem]')
@@ -49,7 +51,9 @@ export function SiteFooter() {
   ]
 
   return (
-    <footer className="dark mt-auto border-t border-aib-border-dark bg-aib-canvas-inverse pb-[env(safe-area-inset-bottom)] text-aib-fg-inverse">
+    <footer className="dark relative isolate mt-auto bg-aib-canvas-inverse pb-[env(safe-area-inset-bottom)] text-aib-fg-inverse">
+      <Ridge />
+      <Contours className="-z-1 mask-[linear-gradient(to_bottom,transparent,black_35%),url(/brand/contours.svg)] mask-intersect text-aib-surface-muted-dark" />
       <div
         className={cn(
           shellClass,
@@ -58,8 +62,8 @@ export function SiteFooter() {
       >
         <div className="col-span-2 md:col-span-1">
           <AibMark className="h-12 w-auto" />
-          <p className="mt-4 max-w-60 text-[0.9375rem] leading-relaxed text-aib-muted dark:text-aib-muted-dark">
-            {copy.siteTagline}
+          <p className="mt-4 max-w-72 text-[0.9375rem] leading-relaxed text-aib-muted dark:text-aib-muted-dark">
+            {copy.footerAbout}
           </p>
         </div>
         <nav aria-label={copy.footerNav} className="contents">
@@ -94,7 +98,7 @@ export function SiteFooter() {
           <h2
             className={cn(
               footerHeadingClass,
-              'flex min-h-11 items-center sm:min-h-9'
+              'flex min-h-11 items-center sm:pointer-fine:min-h-9'
             )}
           >
             {copy.footerContacts}

@@ -2,28 +2,24 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer'
+import { DRAWING_VIEW_BOX, drawings } from '../lib/brand/drawings.ts'
+import { MARK_PATH, MARK_VIEW_BOX } from '../lib/brand/mark.ts'
+import { drawingMarkup } from './drawing-markup.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'public/og')
-
-const markSource = await readFile(
-  join(root, 'components/brand/aib-mark.tsx'),
-  'utf8'
-)
-const markPath = markSource.match(/MARK_PATH =\s*'([^']+)'/)[1]
 
 async function dataUrl(path, type) {
   const file = await readFile(join(root, 'public', path))
   return `url("data:${type};base64,${file.toString('base64')}")`
 }
 
-const shade =
-  'linear-gradient(90deg, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.66) 55%, rgb(0 0 0 / 0.1))'
+const contours = await dataUrl('brand/contours.svg', 'image/svg+xml')
 
 const cards = [
   {
     name: 'hub',
-    background: `${shade}, ${await dataUrl('photos/simi-valley-2003.jpg', 'image/jpeg')} 50% 70% / cover`,
+    drawing: 'compass',
     text: {
       it: [
         'Fotografa il punto.<br>Condividi la mappa.',
@@ -37,7 +33,7 @@ const cards = [
   },
   {
     name: 'camera',
-    background: `${shade}, ${await dataUrl('photos/smoke-column-2013.jpg', 'image/jpeg')} 50% 62% / cover`,
+    drawing: 'bearing',
     text: {
       it: ['AIB Camera', 'Ogni foto sa dove e quando è stata scattata'],
       en: ['AIB Camera', 'Every photo knows where and when it was taken'],
@@ -45,8 +41,7 @@ const cards = [
   },
   {
     name: 'sitac',
-    background: '#1c201b',
-    contours: await dataUrl('brand/contours.svg', 'image/svg+xml'),
+    drawing: 'perimeters',
     text: {
       it: ['AIB SITAC', 'Mappa tattica condivisa per incendi boschivi'],
       en: ['AIB SITAC', 'A shared tactical map for wildfires'],
@@ -54,20 +49,22 @@ const cards = [
   },
 ]
 
-function cardHtml({ background, contours }, [title, lead]) {
+function cardHtml({ drawing }, [title, lead]) {
   return `<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;700&display=block">
 <style>
-  body { margin: 0; width: 1200px; height: 630px; position: relative; color: #fff; font-family: Geist; background: ${background}; }
-  .contours { position: absolute; inset: 0; background: #8d7d66; opacity: 0.6; mask: ${contours ?? 'none'} center / cover; }
+  body { margin: 0; width: 1200px; height: 630px; position: relative; color: #fff; font-family: Geist; background: #111; }
+  .contours { position: absolute; inset: 0; background: #2e2e2e; mask: ${contours} center / cover; }
   main { position: absolute; inset: 0; box-sizing: border-box; padding: 72px; display: flex; flex-direction: column; justify-content: space-between; }
-  svg { height: 80px; align-self: start; }
+  .mark { height: 80px; align-self: start; }
+  .drawing { position: absolute; right: 24px; top: 28px; width: 620px; }
   h1 { margin: 0; font-size: 88px; line-height: 1.02; letter-spacing: -0.045em; }
   p { margin: 24px 0 0; font-size: 34px; font-weight: 500; }
 </style>
-${contours ? '<div class="contours"></div>' : ''}
+<div class="contours"></div>
+<svg class="drawing" viewBox="${DRAWING_VIEW_BOX}">${drawingMarkup(drawings[drawing], { ink: '#fafafa', paper: '#1a1a1a' })}</svg>
 <main>
-  <svg viewBox="162 332 701 360" fill="currentColor"><path fill-rule="evenodd" d="${markPath}"/></svg>
+  <svg class="mark" viewBox="${MARK_VIEW_BOX}" fill="currentColor"><path fill-rule="evenodd" d="${MARK_PATH}"/></svg>
   <div><h1>${title}</h1><p>${lead}</p></div>
 </main>`
 }

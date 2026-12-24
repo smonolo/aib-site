@@ -1,18 +1,18 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
+import Image from 'next/image'
 import { PhotoCredit } from '@/components/brand/photo-credit'
+import { SheetFrame } from '@/components/brand/sheet-frame'
 import { FeatureList } from '@/components/layout/feature-list'
 import { JsonLd } from '@/components/layout/json-ld'
 import { IncidentMap } from '@/components/sitac/incident-map'
-import { TacticalBadge } from '@/components/sitac/tactical-badge'
+import { SymbolGrid } from '@/components/sitac/symbol-grid'
 import { ButtonLink } from '@/components/ui/button-link'
 import { aibSitacCopy } from '@/lib/sitac/copy'
-import { photos } from '@/lib/photos'
-import { tacticalSymbolIds } from '@/lib/sitac/symbols'
 import { SITAC_APP_URL } from '@/lib/site'
 import {
   bodyClass,
+  closingSectionClass,
   h2Class,
   pageLeadClass,
   pageTitleClass,
@@ -20,11 +20,22 @@ import {
   sectionClass,
   sectionTitleClass,
   statusClass,
+  wideMediaClass,
 } from '@/lib/styles'
+import type { DrawingId } from '@/lib/brand/drawings'
+import { photos } from '@/lib/photos'
 import { uiCopy } from '@/lib/ui-copy'
+import { cn } from '@/lib/utils'
 import { aibLocaleHref, type AibLocale } from '@/lib/locale'
 import { pageMetadata } from '@/lib/metadata'
 import { sitacStructuredData } from '@/lib/structured-data'
+
+const FEATURE_PLATES: readonly DrawingId[] = [
+  'triangulation',
+  'callouts',
+  'perimeters',
+  'mapSheet',
+]
 
 export function sitacHomeMetadata(locale: AibLocale): Metadata {
   const copy = aibSitacCopy(locale)
@@ -41,9 +52,9 @@ export function SitacHomePage({ locale }: { locale: AibLocale }) {
   const copy = aibSitacCopy(locale)
 
   return (
-    <article className="-mb-20 sm:-mb-32">
+    <article className="-mb-32 sm:-mb-52">
       <JsonLd data={sitacStructuredData(locale)} />
-      <div className="space-y-10 pb-18 sm:space-y-12 sm:pb-28">
+      <div className="relative isolate space-y-10 pb-18 sm:space-y-12 sm:pb-28">
         <header className="grid gap-8 md:grid-cols-2 md:gap-16">
           <div>
             <h1 className={pageTitleClass}>{copy.home.title}</h1>
@@ -58,36 +69,30 @@ export function SitacHomePage({ locale }: { locale: AibLocale }) {
             <p>{copy.home.intro2}</p>
           </div>
         </header>
-        <IncidentMap locale={locale} />
+        <div className={wideMediaClass}>
+          <IncidentMap locale={locale} />
+        </div>
       </div>
 
       <section
         className={raisedSectionClass}
         aria-labelledby="sitac-symbols-heading"
       >
+        <SheetFrame />
         <h2 id="sitac-symbols-heading" className={sectionTitleClass}>
           {copy.home.symbolsTitle}
         </h2>
         <p className={`mt-4 max-w-2xl ${pageLeadClass}`}>
           {copy.home.symbolsLead}
         </p>
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-10 sm:grid-cols-3 md:grid-cols-5">
-          {tacticalSymbolIds.map(symbol => (
-            <li
-              key={symbol}
-              className="flex items-center gap-3 text-[0.9375rem] leading-tight font-semibold"
-            >
-              <TacticalBadge symbol={symbol} className="size-11" />
-              {copy.symbols[symbol]}
-            </li>
-          ))}
-        </ul>
+        <SymbolGrid locale={locale} />
       </section>
 
       <section
         className={sectionClass}
         aria-labelledby="sitac-features-heading"
       >
+        <SheetFrame />
         <h2
           id="sitac-features-heading"
           className={`mb-8 sm:mb-10 ${sectionTitleClass}`}
@@ -95,12 +100,12 @@ export function SitacHomePage({ locale }: { locale: AibLocale }) {
           {copy.home.featuresLabel}
         </h2>
         <figure className="mb-10 sm:mb-14">
-          <div className="relative aspect-4/3 overflow-hidden rounded-aib sm:aspect-21/9">
+          <div className="relative left-1/2 aspect-4/3 max-h-[40rem] w-screen -translate-x-1/2 overflow-hidden sm:aspect-21/9">
             <Image
               src={photos.smokeCloud.src}
               alt={uiCopy(locale).photos.alt.smokeCloud}
               fill
-              sizes="(min-width: 1024px) 976px, 100vw"
+              sizes="100vw"
               className="object-cover object-[center_10%]"
             />
           </div>
@@ -108,10 +113,17 @@ export function SitacHomePage({ locale }: { locale: AibLocale }) {
             <PhotoCredit photo="smokeCloud" locale={locale} />
           </figcaption>
         </figure>
-        <FeatureList items={copy.home.features} />
+        <FeatureList items={copy.home.features} plates={FEATURE_PLATES} />
       </section>
 
-      <div className={`grid gap-10 sm:grid-cols-2 ${raisedSectionClass}`}>
+      <div
+        className={cn(
+          'grid gap-10 sm:grid-cols-2',
+          raisedSectionClass,
+          closingSectionClass
+        )}
+      >
+        <SheetFrame />
         <section className="space-y-2">
           <h2 className={h2Class}>{copy.home.guideTitle}</h2>
           <p className={bodyClass}>

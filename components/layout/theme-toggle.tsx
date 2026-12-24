@@ -9,6 +9,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { TriggerChevron } from '@/components/ui/trigger-chevron'
 import { controlItemClass } from '@/lib/control-trigger'
 import {
   applyThemePreference,
@@ -49,6 +50,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         title={`${copy.themeLabel}: ${current.label}`}
       >
         <AppIcon name={current.icon} size={18} strokeWidth={1.75} />
+        <TriggerChevron />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" aria-label={copy.themesAvailable}>
         <DropdownMenuRadioGroup

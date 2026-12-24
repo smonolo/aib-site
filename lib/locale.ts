@@ -14,3 +14,8 @@ export function aibLocaleHref(path: string, locale: AibLocale): string {
   if (locale === 'it') return path
   return path === '/' ? '/en' : `/en${path}`
 }
+
+export const LOCALE_LABELS: Record<AibLocale, string> = {
+  it: 'Italiano',
+  en: 'English',
+}

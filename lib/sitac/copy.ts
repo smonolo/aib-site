@@ -24,6 +24,40 @@ const it = {
     road_closed: 'Strada chiusa',
     wind: 'Vento',
   },
+  symbolInfo: {
+    close: 'Chiudi',
+    previous: 'Simbolo precedente',
+    next: 'Simbolo successivo',
+    mapAlt: '{symbol} sulla mappa dell’intervento di esempio.',
+    purposeTitle: 'A cosa serve',
+    howTitle: 'Come si usa',
+    drawnAs: {
+      point: 'Si disegna come punto',
+      line: 'Si disegna come linea',
+      arrow: 'Si disegna come freccia',
+      polygon: 'Si disegna come area',
+    },
+    purpose: {
+      hotspot: 'Segna un punto caldo o un focolaio.',
+      active_front: 'Indica la direzione del fronte attivo.',
+      burned_area: 'Segna il perimetro dell’area già bruciata.',
+      water_point: 'Segna un punto acqua o di rifornimento.',
+      lookout: 'Segna un osservatorio o punto di vista.',
+      command_post: 'Segna il posto di comando.',
+      vehicle: 'Segna la posizione di un mezzo.',
+      squad: 'Segna la posizione di una squadra.',
+      road_closed: 'Segna un tratto di strada chiusa.',
+      wind: 'Indica la direzione del vento.',
+    },
+    how: {
+      point: 'Tocca la mappa per posizionarlo, anche sopra un’area.',
+      line: 'Tocca per aggiungere i punti della linea. Doppio tocco o «Termina» per chiudere.',
+      arrow:
+        'Tocca l’inizio e la punta della freccia, con più punti se serve. Doppio tocco o «Termina» per chiudere.',
+      polygon:
+        'Tocca i vertici dell’area. Doppio tocco o «Termina» per chiudere.',
+    },
+  },
   demo: {
     mapAlt:
       'Mappa di esempio di un incendio boschivo con simboli tattici su curve di livello, strada e invaso.',
@@ -31,21 +65,24 @@ const it = {
     visibleMarks: 'Simboli visibili',
     previous: 'Segno precedente',
     next: 'Segno successivo',
+    replay: 'Rivedi l’intervento',
+    pause: 'Metti in pausa',
   },
   home: {
     title: 'AIB SITAC',
     metaTitle: 'AIB SITAC: mappa tattica condivisa per incendi boschivi',
     description:
       'Disegna simboli, aree e frecce su una mappa condivisa e ripercorri l’intervento. Dal browser, senza account. Versione di prova, non per emergenze reali.',
-    lead: 'Mappa di situazione tattica (SITAC) per incendi boschivi.',
+    lead: 'La situazione tattica (SITAC) di un incendio boschivo, disegnata insieme su una mappa.',
     status: 'Versione di prova: non usarla per gestire emergenze reali.',
     intro1:
       'Disegna simboli, aree e frecce su una mappa condivisa. Ogni segno ha un orario, così puoi ripercorrere come si è evoluto l’intervento.',
     intro2:
       'Chiunque può provarla dal browser, su telefono e computer. Non ci sono account: solo le funzioni della mappa e una password opzionale.',
-    symbolsTitle: 'I simboli',
-    symbolsLead: 'Dieci simboli tattici, più frecce, forme e testo libero.',
-    featuresLabel: 'Cosa fa',
+    symbolsTitle: 'Una legenda per tutti',
+    symbolsLead:
+      'Dieci simboli tattici, più frecce, forme e testo libero. Toccane uno per vedere cosa significa e come appare sulla mappa.',
+    featuresLabel: 'Dal primo segno all’export',
     features: [
       {
         title: 'Mappe condivise',
@@ -262,6 +299,40 @@ const en = {
     road_closed: 'Road closed',
     wind: 'Wind',
   },
+  symbolInfo: {
+    close: 'Close',
+    previous: 'Previous symbol',
+    next: 'Next symbol',
+    mapAlt: '{symbol} on the sample incident map.',
+    purposeTitle: 'What it is for',
+    howTitle: 'How to use it',
+    drawnAs: {
+      point: 'Drawn as a point',
+      line: 'Drawn as a line',
+      arrow: 'Drawn as an arrow',
+      polygon: 'Drawn as an area',
+    },
+    purpose: {
+      hotspot: 'Marks a hot spot or a new ignition.',
+      active_front: 'Shows which way the active front is moving.',
+      burned_area: 'Marks the perimeter of the area already burned.',
+      water_point: 'Marks a water or refill point.',
+      lookout: 'Marks a lookout or vantage point.',
+      command_post: 'Marks the command post.',
+      vehicle: 'Marks the position of a vehicle.',
+      squad: 'Marks the position of a crew.',
+      road_closed: 'Marks a closed stretch of road.',
+      wind: 'Shows the wind direction.',
+    },
+    how: {
+      point: 'Tap the map to place it, even on top of an area.',
+      line: 'Tap to add points to the line. Double-tap or press “Termina” to finish.',
+      arrow:
+        'Tap the start and the tip of the arrow, with more points if needed. Double-tap or press “Termina” to finish.',
+      polygon:
+        'Tap the corners of the area. Double-tap or press “Termina” to finish.',
+    },
+  },
   demo: {
     mapAlt:
       'Sample wildfire map with tactical symbols over contour lines, a road and a reservoir.',
@@ -269,21 +340,24 @@ const en = {
     visibleMarks: 'Visible symbols',
     previous: 'Previous mark',
     next: 'Next mark',
+    replay: 'Replay the incident',
+    pause: 'Pause',
   },
   home: {
     title: 'AIB SITAC',
     metaTitle: 'AIB SITAC: shared tactical map for wildfires',
     description:
       'Draw symbols, areas and arrows on a shared map and replay the incident. In the browser, no account needed. Test version, not for real emergencies.',
-    lead: 'Tactical situation map (SITAC) for wildfires.',
+    lead: 'The tactical situation (SITAC) of a wildfire, drawn together on one map.',
     status: 'Test version: do not use it to manage real emergencies.',
     intro1:
       'Draw symbols, areas and arrows on a shared map. Every mark has a time, so you can replay how the incident evolved.',
     intro2:
       'Anyone can try it in the browser, on phones and computers. There are no accounts: just the map features and an optional password.',
-    symbolsTitle: 'The symbols',
-    symbolsLead: 'Ten tactical symbols, plus arrows, shapes and free text.',
-    featuresLabel: 'What it does',
+    symbolsTitle: 'One legend for everyone',
+    symbolsLead:
+      'Ten tactical symbols, plus arrows, shapes and free text. Tap one to see what it means and how it looks on the map.',
+    featuresLabel: 'From first mark to export',
     features: [
       {
         title: 'Shared maps',

@@ -50,5 +50,11 @@ export function CameraSubnav() {
     },
   ]
 
-  return <ProductSubnav ariaLabel={chrome.cameraSubnav} items={items} />
+  return (
+    <ProductSubnav
+      ariaLabel={chrome.cameraSubnav}
+      items={items}
+      action={{ href: copy.home.appStoreUrl, label: copy.home.appStoreCta }}
+    />
+  )
 }

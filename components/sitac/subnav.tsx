@@ -7,6 +7,7 @@ import {
 } from '@/components/layout/product-subnav'
 import { aibLocaleHref, pathWithoutLocale } from '@/lib/locale'
 import { aibSitacCopy } from '@/lib/sitac/copy'
+import { SITAC_APP_URL } from '@/lib/site'
 import { uiCopy } from '@/lib/ui-copy'
 import { useSiteLocale } from '@/lib/use-site-locale'
 
@@ -42,5 +43,11 @@ export function SitacSubnav() {
     },
   ]
 
-  return <ProductSubnav ariaLabel={chrome.sitacSubnav} items={items} />
+  return (
+    <ProductSubnav
+      ariaLabel={chrome.sitacSubnav}
+      items={items}
+      action={{ href: SITAC_APP_URL, label: copy.home.appCta }}
+    />
+  )
 }

@@ -1,8 +1,22 @@
 # AIB design system
 
-The idea is a **field instrument**: calm, legible surfaces, with character coming from the material the products already produce (stamps, coordinates, tactical symbols, terrain). If a decoration could appear on any other product's site, leave it out.
+The idea is **one piece of ground, and the instruments that measure it**. AIB Camera records a point on the ground and AIB SITAC draws the whole situation, so every graphic is either the terrain or a tool for reading it: compass, clinometer, bearing, scale bar, survey point. If a decoration could appear on any other product’s site, leave it out.
 
 This file describes the marketing site. AIB Camera and AIB SITAC share the neutral palette, radii and Geist; the rest reaches them only when it is deliberately ported.
+
+## Brand kit
+
+| Piece       | Source                         | Rule                                                                                        |
+| ----------- | ------------------------------ | ------------------------------------------------------------------------------------------- |
+| Mark        | `lib/brand/mark.ts`            | One colour, never outlined                                                                  |
+| Terrain     | `scripts/generate-terrain.mjs` | One sheet of ground for everything. Show different parts of it; never draw a second terrain |
+| Profile     | `lib/brand/profile.ts`         | A section cut through that same terrain. It closes every page, above the footer             |
+| Instruments | `lib/brand/drawings.ts`        | Plain path data, shared by the site, the share cards and the exported files                 |
+
+- `npm run brand:terrain` rebuilds the terrain and the profile, `npm run brand:kit` exports every piece as SVG (light and dark) to `brand/`, and `npm run brand:share-cards` rebuilds `public/og/`. Run the last two after changing a drawing. Never edit the output by hand.
+- Terrain lines are thin, with every fourth line thicker, as on a printed map. They are always neutral, except on the sample incident map.
+- Instruments use only the tones in `drawings.ts`: ink, faint, paper, solid and red, with a 1.5px line and one dash pattern. A new drawing must be a real instrument or survey sign that explains the feature next to it: no people, documents, devices or clouds.
+- Each drawing has exactly one red accent, on the thing being measured or read.
 
 ## Logo
 
@@ -22,7 +36,7 @@ Headings are sentence case. Class strings live in `lib/styles.ts`. The stamp dra
 ## Colour
 
 - **Neutrals** (`aib-canvas`, `aib-surface`, `aib-fg`, `aib-muted`, …) carry the interface. Primary buttons are the dark/light fill.
-- **Brand red** `#AF2525` is the third colour, after the neutrals and the content itself. Use it in small doses: the active tab underline, destructive actions. Never for backgrounds, large areas or calls to action.
+- **Brand red** `#AF2525` is the third colour, after the neutrals and the content itself. It marks the point being measured or read: a target, a needle, the position on the ruler, the crosses on the sheet frame. It is also used for destructive actions. Never for text, buttons, backgrounds, large areas or calls to action.
 - **Tactical colours** (`lib/sitac/symbols.ts`) match the SITAC symbol catalogue. Each one means its symbol; do not use them as decoration.
 - **Terrain colours** (`aib-land`, `aib-wood`, `aib-contour`) belong to maps only.
 
@@ -30,24 +44,40 @@ Headings are sentence case. Class strings live in `lib/styles.ts`. The stamp dra
 
 - Radii: 12px for controls, 16px for media and panels.
 - Shell: `shellClass`, `max-w-5xl`. Pages scroll normally; no nested scroll panels.
-- Header and product tabs are solid. The header is transparent only over the hub photo, before scrolling.
+- Header: the mark already says AIB, so its links are just “Camera” and “SITAC”. Every control that opens a menu has a chevron. Languages are written out, never shown as flags. Links that leave the site carry an outgoing arrow.
+- Header and product tabs are solid. The header is transparent only over the hub hero, before scrolling.
 - The footer is dark in both themes and closes every page.
 - Camera and SITAC get equal weight wherever they appear together, Camera first.
 - Sections have 72px of vertical padding on phones and 112px from `sm`. On the hub and product homes they alternate between `aib-canvas` and `aib-surface`; use `sectionClass` and `raisedSectionClass`. Documents stay on one tone.
-- Lists of facts use hairline rows, not cards. Panels are for things you look at or operate.
+- Lists of facts use hairline rows, not cards. Features, symbols and principles use connected hairline cells (`cellGridClass`, `cellClass`) that meet the sheet frame. Panels are for things you look at or operate.
+- From `xl`, maps and photos may break out of the column (`wideMediaClass`), and one photo per page may run edge to edge. Text and captions stay in the column.
 
 ## Signature pieces
 
-| Component       | Shows                                                                          |
-| --------------- | ------------------------------------------------------------------------------ |
-| `StampedPhoto`  | A photo with the app's real stamp format                                       |
-| `Viewfinder`    | AIB Camera's portrait screen, with working flash, zoom, shutter and last photo |
-| `IncidentMap`   | A sample incident, replayed with the timeline                                  |
-| `TacticalBadge` | A SITAC symbol                                                                 |
-| `Contours`      | Terrain lines, generated by `npm run brand:terrain`                            |
+| Component       | Shows                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| `StampedPhoto`  | A photo with the app's real stamp format                                                      |
+| `Relief`        | The same terrain seen at an angle, for the dark hub hero. Its summit is anchored to the phone |
+| `Viewfinder`    | AIB Camera on an iPhone, with four working tabs: camera, map, photos, settings                |
+| `AimDemo`       | The aimed-target estimate, set by dragging the pin or with two sliders                        |
+| `IncidentMap`   | A sample incident, replayed with the timeline; its marks can be selected                      |
+| `SymbolDialog`  | What a SITAC symbol means, how it is drawn, and a close-up on the sample map                  |
+| `TacticalBadge` | A SITAC symbol                                                                                |
+| `Contours`      | Terrain lines, generated by `npm run brand:terrain`                                           |
+| `SheetFrame`    | Dashed sheet edges with red crosses, well outside the text column                             |
+| `Ruler`         | The graduated edge under the header; the red mark is the reading position                     |
+| `CompassTape`   | A heading scale centred on the sample stamp’s 312°                                            |
+| `CompassRose`   | A compass dial behind the phone                                                               |
+| `SurveyPlate`   | An instrument over its own part of the terrain                                                |
+| `Ridge`         | The terrain profile above the footer, with a survey point on the summit                       |
+| `StampReader`   | The stamp explained; pointing at a row highlights its line on the photo                       |
+
+These are decoration: hide them from assistive technology and keep them behind the content. Only faint terrain may pass behind text.
 
 ## Imagery
 
+- Share cards show the terrain and one instrument, not photos.
+- Photos only appear as something the camera shot, stamped or inside the phone, or once per page as context. The hub hero uses the terrain relief, never a photo.
 - Show the product or what it produces. Use real photos of real fires, never AI-generated ones, with no identifiable people.
 - Photos live in `public/photos` and `lib/photos.ts`, with author, source and licence. Only use photos whose licence allows it, and show `PhotoCredit` near each one.
 - Sample data on stamps and maps carries the visible note from `uiCopy().demo.note`.
@@ -55,9 +85,16 @@ Headings are sentence case. Class strings live in `lib/styles.ts`. The stamp dra
 
 ## Motion
 
-Motion only follows a user's action. Every transition has a `motion-reduce` fallback.
+Motion only follows a user's action, scrolling and pointing included. Every transition has a `motion-reduce` fallback. The compass turns with a CSS scroll timeline and stays still where that is unsupported.
 
+- The incident replay is a page control, outside the map panel, because the app has no play button. It starts only on request and can be paused.
 - Demo controls behave like the app: same timing, colours and labels. Keep the screen's inactive parts out of the accessibility tree.
+- The phone is drawn in iPhone points: `PhoneFrame` sets `--pt` and rescales `--spacing`, so inside it `size-10` is 40pt. The screen is 402 × 874pt with a thin black bezel; do not add grey rings around it. The tab bar is the floating iOS capsule, icons only, like the app's native tabs.
+- Language and theme in the phone's settings change the site itself.
+- Anything a pointer can do on a map also works from a labelled button or slider outside the map.
+- Below 480px of height (the `short` variant: landscape phones, strong zoom) the sub-bar scrolls away and dialogs use a shallower map.
+- Touch targets are 44px. Compact link rows are only for a mouse (`pointer-fine`).
+- High-contrast mode drops shadows and backgrounds, so focus and selected states also get an outline there (`app/globals.css`).
 
 ## Accessibility
 

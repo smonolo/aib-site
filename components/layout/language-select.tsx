@@ -2,23 +2,24 @@
 
 import { CheckIcon } from '@solar-icons/react/linear/check'
 import { usePathname } from 'next/navigation'
-import { LocaleFlag } from '@/components/icons/locale-flag'
+import { AppIcon } from '@/components/icons/app-icon'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { TriggerChevron } from '@/components/ui/trigger-chevron'
 import { controlItemClass } from '@/lib/control-trigger'
-import { aibLocaleHref, pathWithoutLocale, type AibLocale } from '@/lib/locale'
+import {
+  aibLocaleHref,
+  LOCALE_LABELS,
+  pathWithoutLocale,
+  type AibLocale,
+} from '@/lib/locale'
 import { uiCopy } from '@/lib/ui-copy'
 import { useSiteLocale } from '@/lib/use-site-locale'
 import { cn } from '@/lib/utils'
-
-const LOCALE_LABELS: Record<AibLocale, string> = {
-  it: 'Italiano',
-  en: 'English',
-}
 
 const LOCALES: AibLocale[] = ['it', 'en']
 
@@ -31,10 +32,18 @@ export function LanguageSelect({ className }: { className?: string }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(controlItemClass, className)}
-        aria-label={`${locale.toUpperCase()}, ${copy.languageLabel}: ${LOCALE_LABELS[locale]}. ${copy.languageSelect}`}
+        aria-label={`${locale.toUpperCase()}, ${LOCALE_LABELS[locale]}. ${copy.languageSelect}`}
         title={`${copy.languageLabel}: ${LOCALE_LABELS[locale]}`}
       >
-        {locale.toUpperCase()}
+        <AppIcon
+          name="globe"
+          size={18}
+          strokeWidth={1.75}
+          className="hidden sm:block"
+        />
+        <span className="sm:hidden">{locale.toUpperCase()}</span>
+        <span className="hidden sm:inline">{LOCALE_LABELS[locale]}</span>
+        <TriggerChevron />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" aria-label={copy.languagesAvailable}>
         {LOCALES.map(code => (
@@ -53,7 +62,6 @@ export function LanguageSelect({ className }: { className?: string }) {
                 <CheckIcon size={16} color="currentColor" strokeWidth={2} />
               ) : null}
             </span>
-            <LocaleFlag locale={code} />
             {LOCALE_LABELS[code]}
           </DropdownMenuLinkItem>
         ))}

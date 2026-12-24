@@ -1,9 +1,19 @@
 export const shellClass =
   'mx-auto w-full max-w-5xl px-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))]'
 
-export const sectionClass = 'py-18 sm:py-28'
+export const sectionClass = 'relative isolate py-18 sm:py-28'
 
-export const raisedSectionClass = `${sectionClass} relative isolate before:absolute before:inset-y-0 before:left-1/2 before:-z-1 before:w-screen before:-translate-x-1/2 before:bg-aib-surface dark:before:bg-aib-surface-dark`
+export const raisedSectionClass = `${sectionClass} before:absolute before:inset-y-0 before:left-1/2 before:-z-1 before:w-screen before:-translate-x-1/2 before:bg-aib-surface dark:before:bg-aib-surface-dark`
+
+export const cellGridClass =
+  'grid border-t border-l border-aib-border-strong xl:-mx-22 dark:border-aib-border-dark'
+
+export const cellClass =
+  'border-r border-b border-aib-border-strong dark:border-aib-border-dark'
+
+export const wideMediaClass = 'xl:-mx-22'
+
+export const closingSectionClass = 'pb-32 sm:pb-52'
 
 export const sectionTitleClass =
   'text-[clamp(1.875rem,4.5vw,2.75rem)] leading-[1.08] font-bold tracking-[-0.035em] text-balance text-aib-fg dark:text-aib-fg-inverse'
