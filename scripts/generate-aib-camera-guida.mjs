@@ -13,7 +13,7 @@
  * force a trailing slash on the home route.
  * Bodies are imported at build time so SSR/Vercel never fetch or read them.
  *
- * Usage (from aib-site): npm run docs:aib-camera-guida
+ * Usage (from aib-site): npm run docs:camera-guide
  */
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -26,9 +26,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'public/docs')
 const assetDir = join(root, 'content/camera/bodies')
 
-const DOC_VERSION_IT = '8 novembre 2026'
-const DOC_VERSION_EN = '8 November 2026'
-const APP_VERSION = '1.2.2'
+const DOC_VERSION_IT = '24 dicembre 2026'
+const DOC_VERSION_EN = '24 December 2026'
+const APP_VERSION = '1.4.0'
 
 const docs = [
   {
@@ -36,6 +36,7 @@ const docs = [
     outPdf: join(outDir, 'aib-camera-guida-operativa.pdf'),
     outBody: join(assetDir, 'guida-operativa.body.html'),
     lang: 'it',
+    date: DOC_VERSION_IT,
     title: 'AIB Camera: Guida operativa',
     footerLabel: `AIB Camera: Guida operativa · app ${APP_VERSION} · ${DOC_VERSION_IT}`,
     pageLabel: 'Pagina',
@@ -45,6 +46,7 @@ const docs = [
     outPdf: join(outDir, 'aib-camera-field-guide.pdf'),
     outBody: join(assetDir, 'field-guide.body.html'),
     lang: 'en',
+    date: DOC_VERSION_EN,
     title: 'AIB Camera: Field guide',
     footerLabel: `AIB Camera: Field guide · app ${APP_VERSION} · ${DOC_VERSION_EN}`,
     pageLabel: 'Page',
@@ -176,7 +178,10 @@ const browser = await puppeteer.launch({
 try {
   for (const doc of docs) {
     const raw = await readFile(doc.mdPath, 'utf8')
-    const markdown = raw.replace(/^<!--[\s\S]*?-->\s*/, '')
+    const markdown = raw
+      .replace(/^<!--[\s\S]*?-->\s*/, '')
+      .replaceAll('{{version}}', APP_VERSION)
+      .replaceAll('{{date}}', doc.date)
     const body = await marked.parse(markdown)
     await writeFile(doc.outBody, body, 'utf8')
 

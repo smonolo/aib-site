@@ -47,7 +47,7 @@ async function CameraChangelogPageContent({ searchParams }: Props) {
       </header>
 
       <article
-        className="aib-prose overflow-hidden rounded-aib bg-aib-canvas px-4 py-6 sm:px-8 sm:py-8 dark:bg-aib-canvas-inverse"
+        className="aib-prose max-w-3xl"
         dangerouslySetInnerHTML={{ __html: changelogHtml }}
       />
     </div>

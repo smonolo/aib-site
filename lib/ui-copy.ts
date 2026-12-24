@@ -17,28 +17,31 @@ export type UiCopy = {
   footerNav: string
   footerContacts: string
   footerUnaffiliated: string
-  footerHome: string
   siteTagline: string
-  siteDescription: string
   opensInNewTab: string
   cameraSubnav: string
   sitacSubnav: string
+  demo: {
+    note: string
+    place: string
+    photoAlt: string
+  }
   hub: {
     metaTitle: string
     metaDescription: string
     title: string
     description: string
-    productsTitle: string
-    productsLead: string
+    cameraTitle: string
+    sitacTitle: string
     cameraBody: string
     sitacBody: string
-    visitSite: string
+    discoverCamera: string
+    discoverSitac: string
     guide: string
     openApp: string
     principlesTitle: string
     principlesLead: string
     principles: {
-      icon: 'devices' | 'shield' | 'document'
       title: string
       body: string
     }[]
@@ -64,61 +67,60 @@ const it: UiCopy = {
   footerNav: 'Navigazione',
   footerContacts: 'Contatti',
   footerUnaffiliated: 'Non affiliato a enti pubblici.',
-  footerHome: 'Home',
   siteTagline: 'Strumenti indipendenti per antincendio boschivo',
-  siteDescription:
-    'Fotocamera di campo e mappa tattica per antincendio boschivo: AIB Camera e AIB SITAC.',
   opensInNewTab: 'si apre in una nuova scheda',
   cameraSubnav: 'Navigazione secondaria AIB Camera',
   sitacSubnav: 'Navigazione secondaria AIB SITAC',
+  demo: {
+    note: 'Immagine illustrativa e dati di esempio.',
+    place: 'Località di esempio · Liguria',
+    photoAlt:
+      'Pendio boscoso in fiamme con il timbro di AIB Camera: data, ora, coordinate, letture dei sensori e luogo.',
+  },
   hub: {
     metaTitle: 'AIB. Strumenti per il campo.',
     metaDescription:
       'AIB Camera e AIB SITAC: fotocamera di campo e mappa tattica per antincendio boschivo.',
-    title: 'AIB. Strumenti per il campo.',
+    title: 'Fotografa il punto.\nCondividi la mappa.',
     description:
-      'Fotocamera di campo e mappa tattica per antincendio boschivo: AIB Camera e AIB SITAC.',
-    productsTitle: 'I prodotti',
-    productsLead:
-      'Due strumenti della stessa famiglia: uno sul telefono, uno sul web.',
+      'Due strumenti indipendenti per l’antincendio boschivo: una fotocamera che timbra posizione e ora, una mappa tattica da aggiornare insieme.',
+    cameraTitle: 'Ogni foto sa dove e quando',
+    sitacTitle: 'L’intervento, segno dopo segno',
     cameraBody:
-      'Fotocamera di campo con timbro su ogni scatto. Utile per documentare un incendio, condividere la foto o leggere le coordinate a chi risponde (es. 112).',
+      'Una fotocamera che imprime data, ora e posizione su ogni scatto. Per documentare un incendio, condividere la foto o leggere le coordinate a chi risponde (ad es. 112). È in fase di test: non farci affidamento in un’emergenza reale.',
     sitacBody:
-      'Mappa di situazione tattica condivisa: segni con timestamp, stanze con link e timeline per ripercorrere l’intervento.',
-    visitSite: 'Vai al sito',
+      'Una mappa tattica da disegnare insieme. Ogni segno ha un orario, e la timeline fa ripercorrere l’intervento dall’inizio. È una versione di prova, non per emergenze reali.',
+    discoverCamera: 'Scopri AIB Camera',
+    discoverSitac: 'Scopri AIB SITAC',
     guide: 'Guida',
-    openApp: 'Apri l’app',
+    openApp: 'Prova l’app',
     principlesTitle: 'Come sono fatti',
-    principlesLead:
-      'Stessa famiglia di prodotto: token, interazioni e tono condivisi tra app mobile e web.',
+    principlesLead: 'Due progetti indipendenti, con le stesse regole.',
     principles: [
       {
-        icon: 'devices',
         title: 'Pensati per il campo',
-        body: 'Funzionano su telefono e desktop, anche con rete scarsa. Priorità a chiarezza, velocità e uso in emergenza.',
+        body: 'Funzionano su telefono e desktop, anche con rete scarsa. Priorità a chiarezza e velocità.',
       },
       {
-        icon: 'shield',
         title: 'Sul dispositivo',
         body: 'Dati e scatti restano dove li crei quando possibile. Niente account obbligatori per le funzioni di base.',
       },
       {
-        icon: 'document',
         title: 'Documentati',
         body: 'Guide, privacy e termini pubblici. Policy leggibili e aggiornate insieme alle app.',
       },
     ],
     cameraHighlights: [
-      'Timbro data/ora/GPS sul JPEG',
-      'Punto mirato stimato da distanza + bussola',
+      'Data, ora e posizione impresse sulla foto',
+      'Coordinate stimate di un punto lontano',
       'Galleria e registro scatti sul dispositivo',
-      'Offline-first, senza account',
+      'Funziona offline, senza account',
     ],
     sitacHighlights: [
-      'Stanze condivise con link',
-      'Segni con timestamp e timeline',
-      'Password opzionale sulle stanze',
-      'Export GeoJSON / PNG',
+      'Mappe condivise con un link',
+      'Segni con orario e timeline',
+      'Password opzionale',
+      'Export in GeoJSON e PNG',
     ],
   },
 }
@@ -140,61 +142,60 @@ const en: UiCopy = {
   footerNav: 'Navigation',
   footerContacts: 'Contact',
   footerUnaffiliated: 'Not affiliated with public agencies.',
-  footerHome: 'Home',
   siteTagline: 'Independent tools for wildfire response',
-  siteDescription:
-    'Field camera and tactical map for wildfire response: AIB Camera and AIB SITAC.',
   opensInNewTab: 'opens in a new tab',
   cameraSubnav: 'AIB Camera secondary navigation',
   sitacSubnav: 'AIB SITAC secondary navigation',
+  demo: {
+    note: 'Illustrative image and sample data.',
+    place: 'Sample location · Liguria',
+    photoAlt:
+      'Burning wooded slope with the AIB Camera stamp: date, time, coordinates, sensor readings and place.',
+  },
   hub: {
     metaTitle: 'AIB. Tools for the field.',
     metaDescription:
       'AIB Camera and AIB SITAC: field camera and tactical map for wildfire response.',
-    title: 'AIB. Tools for the field.',
+    title: 'Capture the point.\nShare the map.',
     description:
-      'Field camera and tactical map for wildfire response: AIB Camera and AIB SITAC.',
-    productsTitle: 'Products',
-    productsLead:
-      'Two tools in the same product family: one on the phone, one on the web.',
+      'Two independent tools for wildfire response: a camera that stamps place and time, and a tactical map you update together.',
+    cameraTitle: 'Every photo knows where and when',
+    sitacTitle: 'The incident, mark by mark',
     cameraBody:
-      'Field camera with a stamp on every shot. Useful to document a fire, share the photo, or read coordinates to responders (e.g. 112).',
+      'A camera that prints date, time and position on every shot. Use it to document a fire, share the photo or read the coordinates to responders (e.g. 112). It is in testing: do not rely on it in a real emergency.',
     sitacBody:
-      'Shared tactical situation map: marks with timestamps, linkable rooms, and a timeline to replay the incident.',
-    visitSite: 'Visit site',
+      'A tactical map you draw together. Every mark has a time, and the timeline replays the incident from the start. It is a test version, not for real emergencies.',
+    discoverCamera: 'Explore AIB Camera',
+    discoverSitac: 'Explore AIB SITAC',
     guide: 'Guide',
-    openApp: 'Open app',
+    openApp: 'Try the app',
     principlesTitle: 'How they’re built',
-    principlesLead:
-      'Same product family: shared tokens, interactions, and tone across mobile and web.',
+    principlesLead: 'Two independent projects, one set of rules.',
     principles: [
       {
-        icon: 'devices',
         title: 'Built for the field',
-        body: 'Work on phone and desktop, even on poor networks. Priority on clarity, speed, and emergency use.',
+        body: 'Work on phone and desktop, even on poor networks. Priority on clarity and speed.',
       },
       {
-        icon: 'shield',
         title: 'On device',
         body: 'Data and shots stay where you create them when possible. No required accounts for core features.',
       },
       {
-        icon: 'document',
         title: 'Documented',
         body: 'Public guides, privacy, and terms. Policies you can read, kept in sync with the apps.',
       },
     ],
     cameraHighlights: [
-      'Date/time/GPS stamp on the JPEG',
-      'Aimed point estimated from distance + compass',
+      'Date, time and position on the photo',
+      'Estimated coordinates of a distant point',
       'On-device gallery and capture log',
-      'Offline-first, no account',
+      'Works offline, no account',
     ],
     sitacHighlights: [
-      'Shared rooms via link',
-      'Marks with timestamps and timeline',
-      'Optional room password',
-      'GeoJSON / PNG export',
+      'Maps shared with a link',
+      'Marks with times and a timeline',
+      'Optional password',
+      'GeoJSON and PNG export',
     ],
   },
 }

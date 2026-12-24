@@ -7,51 +7,74 @@ const it = {
     guide: 'Guida',
     privacy: 'Privacy',
     terms: 'Termini',
-    openApp: 'Apri l’app',
+    openApp: 'Prova l’app',
   },
   footer: {
     brand: 'AIB SITAC',
   },
+  symbols: {
+    hotspot: 'Hotspot',
+    active_front: 'Fronte attivo',
+    burned_area: 'Area bruciata',
+    water_point: 'Punto acqua',
+    lookout: 'Osservatorio',
+    command_post: 'Posto di comando',
+    vehicle: 'Mezzo',
+    squad: 'Squadra',
+    road_closed: 'Strada chiusa',
+    wind: 'Vento',
+  },
+  demo: {
+    mapAlt:
+      'Mappa di esempio di un incendio boschivo con simboli tattici su curve di livello, strada e invaso.',
+    timeline: 'Timeline dell’intervento di esempio',
+    visibleMarks: 'Simboli visibili',
+    previous: 'Segno precedente',
+    next: 'Segno successivo',
+  },
   home: {
     title: 'AIB SITAC',
     description:
-      'Mappa di situazione tattica per incendi boschivi: segni con timestamp, stanze condivise, timeline.',
+      'Mappa di situazione tattica per incendi boschivi: segni con timestamp, stanze condivise, timeline. Versione di prova, non per emergenze reali.',
     lead: 'Mappa di situazione tattica per incendi boschivi.',
+    status: 'Versione di prova: non usarla per gestire emergenze reali.',
     intro1:
-      'Disegna simboli, aree e frecce su una mappa condivisa. Ogni segno ha un timestamp così puoi ripercorrere come si è evoluto lo scenario.',
+      'Disegna simboli, aree e frecce su una mappa condivisa. Ogni segno ha un orario, così puoi ripercorrere come si è evoluto l’intervento.',
     intro2:
-      'Pensato per operatori sul campo; aperto a chiunque. Stanze con link, timeline e export GeoJSON / PNG.',
+      'Chiunque può provarla dal browser, su telefono e computer. Non ci sono account: solo le funzioni della mappa e una password opzionale.',
+    symbolsTitle: 'I simboli',
+    symbolsLead: 'Dieci simboli tattici, più frecce, forme e testo libero.',
     featuresLabel: 'Cosa fa',
     features: [
       {
-        title: 'Interventi condivisi',
-        body: 'Crea una mappa, password opzionale (modificabile dalla sidebar); in home Cerca (ricerca + elenco) o Crea; link da condividere.',
+        title: 'Mappe condivise',
+        body: 'Crea un intervento e invia il link. Chi lo apre può vedere e disegnare; per limitare l’accesso, imposta una password.',
       },
       {
-        title: 'Segni con timestamp',
-        body: 'Frecce, forme, testo e simboli tattici: storico append-only, con il nome del profilo su ogni aggiunta, spostamento o rimozione.',
+        title: 'Chi, cosa e quando',
+        body: 'Ogni segno aggiunto, spostato o rimosso resta nello storico, con l’orario e il nome di chi l’ha fatto.',
       },
       {
-        title: 'Scrubber della timeline',
-        body: 'Ogni aggiunta, spostamento o rimozione è uno step (con chi l’ha fatto); ?step= nell’URL e in «Copia link»; export GeoJSON o PNG.',
+        title: 'Timeline',
+        body: 'Torna a qualsiasi momento dell’intervento e condividi il link a quel punto esatto.',
       },
       {
-        title: 'Aggiornamenti in tempo reale',
-        body: 'Stanze aperte via SSE; stanze con password aggiornate con polling. Usabile su telefono e desktop; tema chiaro/scuro.',
+        title: 'Tempo reale ed export',
+        body: 'Le modifiche degli altri compaiono sulla mappa da sole. Puoi esportare in GeoJSON o PNG.',
       },
     ],
-    appCta: 'Apri l’app',
+    appCta: 'Prova l’app',
     guideTitle: 'Guida',
     guideBody:
-      'Come creare un intervento, usare cursore e simboli, navigare la timeline e condividere lo step.',
+      'Come creare un intervento, disegnare i simboli, usare la timeline e condividere la mappa.',
     guideLink: 'Leggi la guida',
     privacyTitle: 'Privacy',
     privacyBody:
-      'Metadati, elenco pubblico in home (titolo / data / protetto; centro mappa redatti se protetta) e storico eventi nel database del prodotto. Niente account in v1: accesso = link + password opzionale (hash scrypt; header X-Passphrase). Tema e profilo in localStorage. Tile da HOT OSM. Guida/Privacy/Termini sul sito marketing.',
+      'Le mappe sono salvate online. Titolo e data di ogni intervento compaiono in un elenco pubblico; con una password, i segni restano visibili solo a chi la conosce.',
     privacyLink: 'Informativa privacy',
     termsTitle: 'Termini',
     termsBody:
-      'Licenza, responsabilità e limiti d’uso. Non sostituisce i canali di emergenza.',
+      'Licenza, responsabilità e limiti d’uso. È una versione di prova e non sostituisce i canali di emergenza.',
     termsLink: 'Termini di utilizzo',
     contactsTitle: 'Contatti',
   },
@@ -60,7 +83,8 @@ const it = {
     description:
       'Come usare AIB SITAC: interventi, profilo, simboli, timeline, password ed export.',
     heading: 'Guida',
-    lead: 'Guida operativa breve per sala, capisquadra e chiunque usi la mappa. L’interfaccia è in italiano; tema chiaro o scuro (predefinito: sistema).',
+    lead: 'Guida breve per provare la mappa. L’interfaccia è in italiano; tema chiaro o scuro (predefinito: sistema).',
+    status: 'Versione di prova: non usarla per gestire emergenze reali.',
     sections: [
       {
         title: '1. Crea o apri un intervento',
@@ -107,12 +131,12 @@ const it = {
       {
         title: '7. Limiti e buon uso',
         paragraphs: [
-          'I segni possono essere stimati o incompleti: usali con giudizio operativo. Non presentare la mappa come prodotto ufficiale.',
+          'È una versione di prova: usala con scenari di esempio, non per gestire emergenze reali. I segni possono essere stimati o incompleti. Non presentare la mappa come prodotto ufficiale.',
           'Per dettagli su dati e condizioni d’uso vedi Privacy e Termini.',
         ],
       },
     ],
-    openApp: 'Apri l’app',
+    openApp: 'Prova l’app',
     seeAlsoBefore: 'Vedi anche',
     seeAlsoAnd: 'e',
   },
@@ -198,11 +222,12 @@ const it = {
     description:
       'Termini di utilizzo di AIB SITAC: strumento non ufficiale, licenza, uso responsabile.',
     heading: 'Termini di utilizzo',
-    updated: 'Ultimo aggiornamento: 29 ottobre 2026',
+    updated: 'Ultimo aggiornamento: 24 dicembre 2026',
     intro:
       'AIB SITAC è uno strumento di volontariato non ufficiale per la mappa tattica di incendi boschivi. Non sostituisce i numeri di emergenza, i canali ufficiali né i sistemi istituzionali.',
     items: [
-      'Lo usi con giudizio operativo: i segni possono essere stimati, incompleti o non aggiornati.',
+      'È una versione di prova: non usarla per gestire emergenze reali. In caso di emergenza chiama il 112.',
+      'I segni possono essere stimati, incompleti o non aggiornati.',
       'Non presentarlo (né le mappe) come prodotto ufficiale di autorità pubbliche.',
       'Il codice è sotto PolyForm Noncommercial 1.0.0; nome e asset di brand non sono concessi per riuso in altri prodotti.',
       'Il servizio può cambiare, interrompersi o essere ritirato senza preavviso.',
@@ -219,51 +244,74 @@ const en = {
     guide: 'Guide',
     privacy: 'Privacy',
     terms: 'Terms',
-    openApp: 'Open the app',
+    openApp: 'Try the app',
   },
   footer: {
     brand: 'AIB SITAC',
   },
+  symbols: {
+    hotspot: 'Hotspot',
+    active_front: 'Active front',
+    burned_area: 'Burned area',
+    water_point: 'Water point',
+    lookout: 'Lookout',
+    command_post: 'Command post',
+    vehicle: 'Vehicle',
+    squad: 'Squad',
+    road_closed: 'Road closed',
+    wind: 'Wind',
+  },
+  demo: {
+    mapAlt:
+      'Sample wildfire map with tactical symbols over contour lines, a road and a reservoir.',
+    timeline: 'Sample incident timeline',
+    visibleMarks: 'Visible symbols',
+    previous: 'Previous mark',
+    next: 'Next mark',
+  },
   home: {
     title: 'AIB SITAC',
     description:
-      'Tactical situation map for wildfires: timestamped marks, shared rooms, timeline.',
+      'Tactical situation map for wildfires: timestamped marks, shared rooms, timeline. Test version, not for real emergencies.',
     lead: 'Tactical situation map for wildfires.',
+    status: 'Test version: do not use it to manage real emergencies.',
     intro1:
-      'Draw symbols, areas, and arrows on a shared map. Every mark is timestamped so you can replay how the scenario evolved.',
+      'Draw symbols, areas and arrows on a shared map. Every mark has a time, so you can replay how the incident evolved.',
     intro2:
-      'Built for field operators; open to anyone. Rooms with shareable links, timeline, and GeoJSON / PNG export.',
+      'Anyone can try it in the browser, on phones and computers. There are no accounts: just the map features and an optional password.',
+    symbolsTitle: 'The symbols',
+    symbolsLead: 'Ten tactical symbols, plus arrows, shapes and free text.',
     featuresLabel: 'What it does',
     features: [
       {
-        title: 'Shared incidents',
-        body: 'Create a map with an optional password (changeable from the sidebar); on home use Search (find + list) or Create; share the link.',
+        title: 'Shared maps',
+        body: 'Create an incident and send the link. Anyone who opens it can view and draw; set a password to limit access.',
       },
       {
-        title: 'Timestamped marks',
-        body: 'Arrows, shapes, text, and tactical symbols: append-only history, with your profile name on every add, move, or remove.',
+        title: 'Who, what and when',
+        body: 'Every mark added, moved or removed stays in the history, with the time and the name of whoever did it.',
       },
       {
-        title: 'Timeline scrubber',
-        body: 'Every add, move, or remove is a step (with who did it); ?step= in the URL and in “Copy link”; GeoJSON or PNG export.',
+        title: 'Timeline',
+        body: 'Go back to any moment of the incident and share a link to that exact point.',
       },
       {
-        title: 'Live updates',
-        body: 'Open rooms via SSE; password-protected rooms update with polling. Works on phone and desktop; light/dark theme.',
+        title: 'Live updates and export',
+        body: 'Other people’s changes appear on the map on their own. Export as GeoJSON or PNG.',
       },
     ],
-    appCta: 'Open the app',
+    appCta: 'Try the app',
     guideTitle: 'Guide',
     guideBody:
-      'How to create an incident, use the cursor and symbols, navigate the timeline, and share a step.',
+      'How to create an incident, draw symbols, use the timeline and share the map.',
     guideLink: 'Read the guide',
     privacyTitle: 'Privacy',
     privacyBody:
-      'Metadata, public home list (title / date / protected; map center redacted when protected) and event history in the product database. No accounts in v1: access = link + optional password (scrypt hash; X-Passphrase header). Theme and profile in localStorage. Tiles from HOT OSM. Guide/Privacy/Terms on the marketing site.',
+      'Maps are stored online. The title and date of every incident appear in a public list; with a password, only people who know it can see the marks.',
     privacyLink: 'Privacy policy',
     termsTitle: 'Terms',
     termsBody:
-      'License, liability, and use limits. Does not replace emergency channels.',
+      'License, liability, and use limits. It is a test version and does not replace emergency channels.',
     termsLink: 'Terms of use',
     contactsTitle: 'Contact',
   },
@@ -272,7 +320,8 @@ const en = {
     description:
       'How to use AIB SITAC: incidents, profile, symbols, timeline, password, and export.',
     heading: 'Guide',
-    lead: 'Short operational guide for dispatch, crew leaders, and anyone using the map. The app UI is in Italian; light or dark theme (default: system).',
+    lead: 'Short guide to trying the map. The app UI is in Italian; light or dark theme (default: system).',
+    status: 'Test version: do not use it to manage real emergencies.',
     sections: [
       {
         title: '1. Create or open an incident',
@@ -319,12 +368,12 @@ const en = {
       {
         title: '7. Limits and good practice',
         paragraphs: [
-          'Marks may be estimated or incomplete: use them with operational judgment. Do not present the map as an official product.',
+          'This is a test version: use it with sample scenarios, not to manage real emergencies. Marks may be estimated or incomplete. Do not present the map as an official product.',
           'For details on data and conditions of use, see Privacy and Terms.',
         ],
       },
     ],
-    openApp: 'Open the app',
+    openApp: 'Try the app',
     seeAlsoBefore: 'See also',
     seeAlsoAnd: 'and',
   },
@@ -410,11 +459,12 @@ const en = {
     description:
       'AIB SITAC terms of use: unofficial tool, license, responsible use.',
     heading: 'Terms of use',
-    updated: 'Last updated: 29 October 2026',
+    updated: 'Last updated: 24 December 2026',
     intro:
       'AIB SITAC is an unofficial volunteer tool for wildfire tactical mapping. It does not replace emergency numbers, official channels, or institutional systems.',
     items: [
-      'Use it with operational judgment: marks may be estimated, incomplete, or out of date.',
+      'This is a test version: do not use it to manage real emergencies. In an emergency, call 112.',
+      'Marks may be estimated, incomplete, or out of date.',
       'Do not present it (or the maps) as an official product of public authorities.',
       'The code is under PolyForm Noncommercial 1.0.0; the name and brand assets are not licensed for reuse in other products.',
       'The service may change, stop, or be withdrawn without notice.',

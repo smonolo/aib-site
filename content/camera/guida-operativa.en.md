@@ -1,16 +1,16 @@
-<!-- Regenera PDF + body HTML (IT + EN): npm run docs:aib-camera-guida (da apps/site) → public/docs/ + assets/aib-camera/ -->
+<!-- PDF + HTML (IT + EN): npm run docs:camera-guide. {{version}} e {{date}} arrivano da scripts/generate-aib-camera-guida.mjs -->
 
 # AIB Camera: Field guide
 
 <table class="doc-meta">
   <tbody>
-    <tr><td><strong>Document version</strong></td><td>5 November 2026</td></tr>
-    <tr><td><strong>Reference app version</strong></td><td>1.2.2</td></tr>
+    <tr><td><strong>Document version</strong></td><td>{{date}}</td></tr>
+    <tr><td><strong>Reference app version</strong></td><td>{{version}}</td></tr>
     <tr><td><strong>Language</strong></td><td>English</td></tr>
-    <tr><td><strong>Site</strong></td><td><a href="https://smnl.dev/aib-camera">smnl.dev/aib-camera</a></td></tr>
-    <tr><td><strong>Privacy</strong></td><td><a href="https://smnl.dev/aib-camera/privacy">smnl.dev/aib-camera/privacy</a></td></tr>
-    <tr><td><strong>Terms</strong></td><td><a href="https://smnl.dev/aib-camera/terms">smnl.dev/aib-camera/terms</a></td></tr>
-    <tr><td><strong>PDF</strong></td><td><a href="https://smnl.dev/docs/aib-camera-field-guide.pdf">smnl.dev/docs/aib-camera-field-guide.pdf</a></td></tr>
+    <tr><td><strong>Site</strong></td><td><a href="https://aib.smnl.dev/camera">aib.smnl.dev/camera</a></td></tr>
+    <tr><td><strong>Privacy</strong></td><td><a href="https://aib.smnl.dev/camera/privacy">aib.smnl.dev/camera/privacy</a></td></tr>
+    <tr><td><strong>Terms</strong></td><td><a href="https://aib.smnl.dev/camera/terms">aib.smnl.dev/camera/terms</a></td></tr>
+    <tr><td><strong>PDF</strong></td><td><a href="https://aib.smnl.dev/docs/aib-camera-field-guide.pdf">aib.smnl.dev/docs/aib-camera-field-guide.pdf</a></td></tr>
   </tbody>
 </table>
 
@@ -40,7 +40,7 @@
 
 This guide explains, in English, how AIB Camera works in the field: permissions, capture, stamping photos, gallery, capture log, and use without a network.
 
-It is for **anyone** who uses the app: citizens, volunteers, or others, to document a wildfire (AIB) or similar situation. It describes the real behavior of version **1.2.2**.
+It is for **anyone** who uses the app: citizens, volunteers, or others, to document a wildfire (AIB) or similar situation. It describes the real behavior of version **{{version}}**.
 
 ---
 
@@ -62,7 +62,7 @@ It is designed to stay usable **even without network, GPS, or Photos library acc
 
 **Notice: not institutional**
 
-The app is **not** built, endorsed, or affiliated with Civil Protection, the Fire Service, Regione Lombardia, or other public institutions. It does not use institutional logos, seals, or acronyms. It is an independent tool available to the public; any use in official contexts remains the responsibility of the person using it.
+The app is **not** built, endorsed, or affiliated with Civil Protection, the Fire Service, Regione Lombardia, or other public institutions. It does not use institutional logos, seals, or acronyms. It is an independent tool made for anyone; any use in official contexts remains the responsibility of the person using it.
 
 </aside>
 
@@ -105,7 +105,7 @@ The app is **not** built, endorsed, or affiliated with Civil Protection, the Fir
 - App theme: **System** (default, synced with the OS theme), **Light**, or **Dark**, selectable in **Settings** and stored on the device.
 - Stamp timezone: always **Europe/Rome**, independent of the phone timezone.
 
-Up-to-date availability and distribution: [smnl.dev/aib-camera](https://smnl.dev/aib-camera). For organized rollouts (many devices, dedicated builds), contact the developer (see § 17).
+The app is **in testing** and not publicly available yet. Do not rely on it in a real emergency. Up-to-date availability and distribution: [aib.smnl.dev/camera](https://aib.smnl.dev/camera). For organized rollouts (many devices, dedicated builds), contact the developer (see § 17).
 
 ---
 
@@ -127,12 +127,12 @@ Permissions can be reviewed from **Settings** and the phone’s system Settings.
 
 ## 6. Main screens
 
-A floating glass tab bar (same on iOS and Android) with **icons only**:
+A bottom tab bar with **icons only**: the native system bar on iOS, docked to the bottom of the screen on Android.
 
-1. **Camera**. capture and stamp preview
-2. **Map**. effective point (Me or Aimed), the same **Aim** sheet as Camera, stamp-parity info, copy, open in system Maps, and save the map as a stamped in-app photo
-3. **Photos**. in-app gallery
-4. **Settings**. language (Italiano / English), permissions, version and install ID (tap to copy), capture log, links to this guide and the privacy policy. Stamp settings open from the icon at the top right of the camera.
+1. **Camera**: capture and stamp preview
+2. **Map**: effective point (Me or Aimed), the same **Aim** sheet as Camera, stamp-parity info, copy, open in system Maps, and save the map as a stamped in-app photo
+3. **Photos**: in-app gallery
+4. **Settings**: language (Italiano / English), permissions, version and install ID (tap to copy), capture log, links to this guide and the privacy policy. Stamp settings open from the icon at the top right of the camera.
 
 Names stay available to VoiceOver / TalkBack via accessibility labels.
 
@@ -142,7 +142,7 @@ Names stay available to VoiceOver / TalkBack via accessibility labels.
 
 ### 7.1 Viewfinder and letterbox bands
 
-In **portrait**, the live preview has **black bands** above and below. Top: **flash** on the left; on the right **Me/Target** (when active), **Aim**, and **stamp configuration**. Bottom: shutter in the center, last-shot preview on the left; on the right **zoom** (icon with menu). In **landscape**, bands move to the sides: flash / Me-Target / Aim / stamp settings on the left; on the right preview, shutter, and **zoom**. Beyond 2× the zoom menu shows the live factor (3×, 4×, …).
+In **portrait**, the live preview has **black bands** above and below. Top: **flash** on the left; on the right **Me/Target** (when active), **Aim**, and **stamp configuration**. Bottom: shutter in the center, last-shot preview on the left; on the right **zoom** (button showing the current factor, with a menu). In **landscape**, bands move to the sides: flash / Me-Target / Aim / stamp settings on the left; on the right preview, shutter, and **zoom**. Beyond 2× the zoom menu shows the live factor (3×, 4×, …).
 
 ### 7.2 Live stamp preview
 
@@ -155,16 +155,16 @@ Font, text size, and background opacity follow **Stamp settings** (top-right ico
 
 ### 7.3 Controls
 
-| Control               | Behavior                                                                                                                                                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Shutter**           | White circle (bottom band in portrait; right rail in landscape): captures the photo.                                                                                                                                      |
-| **Last-shot preview** | Square near the shutter: opens the detail of the last ready photo. A loading indicator appears while processing is still running.                                                                                         |
-| **Flash**             | Flashlight icon (top left in portrait; left rail in landscape): **on / off** only (no auto mode).                                                                                                                         |
-| **Aim**               | Crosshair icon at top right (beside stamp settings; left rail in landscape), or **press and hold** the viewfinder (~0.5 s): full-width content-height sheet; dismiss with ✕ or tap outside; distance and **Lock target**. |
-| **Me / Target**       | With a sticky point active, selector at top right (beside stamp settings; left rail in landscape): switches between GPS and the aimed target without losing it.                                                           |
-| **Stamp settings**    | Sliders icon (top right in portrait; left rail in landscape): full-width bottom sheet (full height); dismiss with ✕ or tap outside.                                                                                       |
-| **Zoom**              | Magnifier icon to the right of the shutter (below in landscape): opens a 0.5× / 1× / 2× menu when available; also **pinch**. **Double-tap** the viewfinder resets zoom to 1×.                                             |
-| **Swipe**             | Swipe **left** from the viewfinder to open the gallery.                                                                                                                                                                   |
+| Control               | Behavior                                                                                                                                                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Shutter**           | White circle (bottom band in portrait; right rail in landscape): captures the photo.                                                                                                                                                                                      |
+| **Last-shot preview** | Square near the shutter: opens the detail of the last ready photo. A loading indicator appears while processing is still running.                                                                                                                                         |
+| **Flash**             | Flashlight icon (top left in portrait; left rail in landscape): **on / off** only (no auto mode).                                                                                                                                                                         |
+| **Aim**               | Crosshair icon at top right (beside stamp settings; left rail in landscape), or **press and hold** the viewfinder (~0.5 s): full-width content-height sheet; dismiss with ✕ or tap outside; distance and **Lock target**.                                                 |
+| **Me / Target**       | With a sticky point active, selector at top right (beside stamp settings; left rail in landscape): switches between GPS and the aimed target without losing it.                                                                                                           |
+| **Stamp settings**    | Sliders icon (top right in portrait; left rail in landscape): full-width bottom sheet (full height); dismiss with ✕ or tap outside.                                                                                                                                       |
+| **Zoom**              | Button showing the current factor (e.g. 1×) to the right of the shutter (below in landscape): opens a menu with the levels your phone offers, usually 0.5× / 1× / 2× on iOS and 1× / 2× / 4× on Android; also **pinch**. **Double-tap** the viewfinder resets zoom to 1×. |
+| **Swipe**             | Swipe **left** from the viewfinder to open the gallery.                                                                                                                                                                                                                   |
 
 Only the **rear** camera is used.
 
@@ -196,7 +196,7 @@ For the stamp the app prefers the **position already available** on the viewfind
 
 ## 8. Stamp settings
 
-Path: sliders icon on the **camera**. full-width, full-height bottom sheet (**Stamp settings**); dismiss with ✕ or tap outside.
+Path: sliders icon on the **camera**: full-width, full-height bottom sheet (**Stamp settings**); dismiss with ✕ or tap outside.
 
 ### 8.1 Visible fields (toggles)
 
@@ -258,7 +258,7 @@ Without GPS the tab stays usable: a hint appears and there is no marker. The map
 
 - Photos are grouped by day (Europe/Rome timezone), with headers like _Today_ / _Yesterday_. Newest day first; within each day, newest → oldest (latest capture first).
 - Grid of square thumbnails: **3 columns** in portrait, **5** in landscape.
-- **Photos** library permission is requested early after Camera, like Location; it remains optional.
+- On first launch, permissions are requested in sequence: Camera, Location, **Photos** (system album). The last two are optional.
 - Tap a thumbnail to open the **viewer**: browse shots (swipe or the filmstrip below), then **Share** / **Delete**.
 - Selection mode: **Select** button or long-press a thumbnail; then multi share or delete.
 
@@ -340,7 +340,7 @@ Anyone using the app should keep these points in mind:
 3. **Date and time on the stamp** always use Europe/Rome; check that the phone clock is set correctly.
 4. **“AIB Camera” album** is a convenience copy: the reliable copy on the device is the **in-app gallery**.
 5. **Privacy:** photos, settings, and log stay on the device; there is no developer-managed cloud sync. Sharing with third parties is the user’s choice.
-6. **Updates:** this guide refers to app version **1.2.2**; for later releases check for differences on [smnl.dev/aib-camera](https://smnl.dev/aib-camera).
+6. **Updates:** this guide refers to app version **{{version}}**; for later releases check for differences on [aib.smnl.dev/camera](https://aib.smnl.dev/camera).
 
 ---
 
@@ -362,13 +362,13 @@ Anyone using the app should keep these points in mind:
 <table class="doc-meta">
   <tbody>
     <tr><td><strong>App questions</strong></td><td><a href="mailto:stefano@smnl.dev">stefano@smnl.dev</a></td></tr>
-    <tr><td><strong>Privacy policy</strong></td><td><a href="https://smnl.dev/aib-camera/privacy">smnl.dev/aib-camera/privacy</a></td></tr>
-    <tr><td><strong>Terms of use</strong></td><td><a href="https://smnl.dev/aib-camera/terms">smnl.dev/aib-camera/terms</a></td></tr>
-    <tr><td><strong>This guide (web)</strong></td><td><a href="https://smnl.dev/aib-camera/guide">smnl.dev/aib-camera/guide</a></td></tr>
-    <tr><td><strong>This guide (PDF)</strong></td><td><a href="https://smnl.dev/docs/aib-camera-field-guide.pdf">smnl.dev/docs/aib-camera-field-guide.pdf</a></td></tr>
+    <tr><td><strong>Privacy policy</strong></td><td><a href="https://aib.smnl.dev/camera/privacy">aib.smnl.dev/camera/privacy</a></td></tr>
+    <tr><td><strong>Terms of use</strong></td><td><a href="https://aib.smnl.dev/camera/terms">aib.smnl.dev/camera/terms</a></td></tr>
+    <tr><td><strong>This guide (web)</strong></td><td><a href="https://aib.smnl.dev/camera/guide">aib.smnl.dev/camera/guide</a></td></tr>
+    <tr><td><strong>This guide (PDF)</strong></td><td><a href="https://aib.smnl.dev/docs/aib-camera-field-guide.pdf">aib.smnl.dev/docs/aib-camera-field-guide.pdf</a></td></tr>
   </tbody>
 </table>
 
 ---
 
-_Unofficial document · Reference app version 1.2.2 · Printable · © Stefano Monolo: smnl.dev_
+_Unofficial document · Reference app version {{version}} · Printable · © Stefano Monolo: smnl.dev_

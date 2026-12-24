@@ -6,7 +6,6 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-geist-sans);
 
   --color-aib-canvas: #f5f5f5;
   --color-aib-canvas-inverse: #111111;
@@ -34,6 +33,13 @@
   --color-aib-warn: #fff7ed;
   --color-aib-warn-dark: #1f1814;
   --color-aib-brand: #af2525;
+
+  --color-aib-land: #edefe6;
+  --color-aib-land-dark: #1c201b;
+  --color-aib-wood: #d3dec8;
+  --color-aib-wood-dark: #263024;
+  --color-aib-contour: #94795a;
+  --color-aib-contour-dark: #8d7d66;
 
   --radius-aib-sm: 0.75rem;
   --radius-aib: 1rem;
@@ -109,9 +115,15 @@
   * {
     @apply border-border outline-ring/50;
   }
+  :focus-visible {
+    outline-color: currentColor;
+  }
   html,
   body {
     min-height: 100%;
+  }
+  html {
+    scroll-padding-top: calc(env(safe-area-inset-top) + 8rem);
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
@@ -148,7 +160,7 @@
 
 @layer components {
   .aib-link {
-    @apply rounded-sm text-aib-fg underline underline-offset-2 transition-opacity outline-none hover:opacity-70 focus-visible:ring-2 focus-visible:ring-aib-track-active/50 focus-visible:ring-offset-2 focus-visible:ring-offset-aib-canvas dark:text-aib-fg-inverse dark:focus-visible:ring-offset-aib-canvas-inverse;
+    @apply rounded-sm text-aib-fg underline underline-offset-2 transition-opacity outline-none hover:opacity-70 focus-visible:ring-2 focus-visible:ring-aib-fg focus-visible:ring-offset-2 focus-visible:ring-offset-aib-canvas dark:text-aib-fg-inverse dark:focus-visible:ring-aib-fg-inverse dark:focus-visible:ring-offset-aib-canvas-inverse;
   }
 
   .aib-prose > h1:first-of-type {
@@ -156,11 +168,11 @@
   }
 
   .aib-prose h1 {
-    @apply mb-4 text-[28px] leading-tight font-bold tracking-[-0.4px] text-aib-fg dark:text-aib-fg-inverse;
+    @apply mb-4 text-[1.875rem] leading-tight font-bold tracking-[-0.03em] text-aib-fg dark:text-aib-fg-inverse;
   }
 
   .aib-prose h2 {
-    @apply mt-8 mb-2.5 border-b border-aib-border pb-1.5 text-[17px] font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse;
+    @apply mt-12 mb-3 text-[1.375rem] leading-tight font-bold tracking-[-0.02em] text-aib-fg dark:text-aib-fg-inverse;
   }
 
   .aib-prose > h1:first-of-type + h2 {
@@ -168,14 +180,14 @@
   }
 
   .aib-prose h3 {
-    @apply mt-5 mb-1.5 text-[15px] font-semibold text-aib-fg dark:text-aib-fg-inverse;
+    @apply mt-6 mb-1.5 text-[1.0625rem] font-semibold text-aib-fg dark:text-aib-fg-inverse;
   }
 
   .aib-prose p,
   .aib-prose ul,
   .aib-prose ol,
   .aib-prose table {
-    @apply mb-3.5 text-[15px] leading-relaxed text-aib-muted dark:text-aib-muted-dark;
+    @apply mb-3.5 text-[0.9375rem] leading-relaxed text-aib-muted dark:text-aib-muted-dark;
   }
 
   .aib-prose li {
@@ -207,7 +219,7 @@
   }
 
   .aib-prose table {
-    @apply block w-full overflow-x-auto text-[13px];
+    @apply block w-full overflow-x-auto text-[0.8125rem];
     border-collapse: collapse;
     -webkit-overflow-scrolling: touch;
   }
@@ -226,7 +238,7 @@
   }
 
   .aib-prose .doc-meta {
-    @apply mb-4 block w-full overflow-hidden rounded-aib bg-aib-surface text-[13px] dark:bg-aib-surface-dark;
+    @apply mb-4 block w-full overflow-hidden rounded-aib bg-aib-surface text-[0.8125rem] dark:bg-aib-surface-dark;
   }
 
   .aib-prose .doc-meta td {
@@ -284,6 +296,6 @@
   }
 
   .aib-prose .doc-meta td:first-child {
-    @apply w-full text-[12px] opacity-80;
+    @apply w-full text-[0.75rem] opacity-80;
   }
 }

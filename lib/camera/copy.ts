@@ -21,15 +21,25 @@ export type AibCopy = {
     title: string
     description: string
     lead: string
+    status: string
+    testerCta: string
+    testerSubject: string
+    testerBody: string
     intro1: string
-    intro2Html: string
+    intro2: string
+    stampTitle: string
+    stampLead: string
+    stampNotes: {
+      dateTime: string
+      coordinates: string
+      readings: string
+      place: string
+    }
     featuresLabel: string
     features: Feature[]
     guideTitle: string
     guideBodyHtml: string
     guideLink: string
-    guideOr: string
-    guidePdf: string
     privacyTitle: string
     privacyBodyHtml: string
     contactsTitle: string
@@ -131,68 +141,63 @@ const it: AibCopy = {
   home: {
     title: 'AIB Camera',
     description:
-      'Fotocamera di campo indipendente per chiunque: foto geolocalizzate di incendi boschivi (AIB) con timbro data/ora/GPS/luogo, ID EXIF e registro scatti sul dispositivo. Aperta al pubblico, offline, senza account.',
-    lead: 'Fotografia di campo per chiunque: anteprima e timbro di data, ora, GPS e luogo su ogni foto, con ID locale per i controlli successivi.',
+      'Fotocamera di campo per incendi boschivi: ogni foto porta impressi data, ora, posizione e luogo. Funziona offline, senza account. In fase di test.',
+    lead: 'La fotocamera che scrive su ogni foto dove e quando è stata scattata.',
+    status:
+      'In fase di test: non è ancora disponibile pubblicamente. Non farci affidamento in un’emergenza reale.',
+    testerCta: 'Partecipa al test',
+    testerSubject: 'Test di AIB Camera',
+    testerBody:
+      'Ciao, vorrei provare AIB Camera.\n\nTelefono (modello e Android o iPhone):\nEmail dell’account Google o Apple del telefono:\n',
     intro1:
-      'AIB Camera è una piccola app mobile per scattare foto geolocalizzate timbrate in contesto di antincendio boschivo (AIB) o situazioni simili: quando serve documentare un incendio, condividere lo scatto (WhatsApp, Telegram, Mail, …) oppure leggere coordinate e altri dettagli a chi risponde all’emergenza (ad es. 112), anche senza rete affidabile.',
-    intro2Html:
-      'Aperta a chiunque: cittadini, volontari o operatori. Offline-first, senza account; creata da un volontario e disponibile al pubblico.',
+      'Serve a documentare un incendio boschivo: scatti, condividi la foto con chi deve vederla, oppure leggi le coordinate a chi risponde all’emergenza (ad es. 112).',
+    intro2:
+      'È pensata per chiunque: cittadini, volontari e operatori. Non richiede un account ed è creata da un volontario.',
+    stampTitle: 'Cosa dice il timbro',
+    stampLead:
+      'Quattro righe, impresse nella foto. Restano leggibili ovunque la invii.',
+    stampNotes: {
+      dateTime: 'Data e ora dello scatto, sempre nel fuso Europe/Rome.',
+      coordinates:
+        'Posizione GPS in formato N/E, decimale o gradi, minuti e secondi.',
+      readings:
+        'Precisione del GPS, altitudine, direzione della bussola e vento, quando disponibili.',
+      place: 'Il nome del luogo, se è stato possibile ricavarlo.',
+    },
     featuresLabel: 'Cosa fa',
     features: [
       {
-        title: 'Mirino 4:3 e timbro live',
-        body: 'Mirino con bande nere in verticale e orizzontale: in verticale flash, punta e timbro in alto, zoom e scatto in basso; in orizzontale i controlli passano ai lati. Sul mirino compare lo stesso timbro che verrà bruciato sulla foto.',
-      },
-      {
         title: 'Punto mirato',
-        body: 'Stesso foglio Punta da Fotocamera (mirino o pressione lunga) o Mappa (icona in alto). Indica la distanza (preset 1 / 2 / 5 / 10 km o metri liberi con suffisso m) e blocca le coordinate stimate da GPS + bussola. Alterna Qui ↔ Mirato; sulla mappa puoi trascinare il pin rosso per aggiornare punto e metri. Sul timbro compare «Punto mirato (stimato)».',
-      },
-      {
-        title: 'Timbro sul JPEG',
-        body: 'Data, ora (Europe/Rome), coordinate (formato N/E, decimali o GMS), altitudine, direzione, vento (se online), luogo e testo personalizzato opzionale stampati sulla foto.',
+        body: 'Punta un focolaio lontano e indica la distanza: l’app ne stima le coordinate con GPS e bussola. Il timbro segnala che è una stima.',
       },
       {
         title: 'Scatto rapido',
-        body: 'Puoi scattare in sequenza senza aspettare l’elaborazione del timbro. Per la posizione si usa il fix live (o il punto mirato bloccato) quando disponibile.',
+        body: 'Scatta più foto di seguito, senza aspettare il timbro. Puoi scattare anche quando manca il segnale GPS.',
       },
       {
-        title: 'EXIF per le macchine',
-        body: 'Dopo il timbro l’app scrive Software, ImageUniqueID (UUID), tag GPS e un UserComment JSON quando la build nativa lo supporta.',
+        title: 'Mappa',
+        body: 'Controlla la tua posizione o il punto mirato, copia le coordinate, aprile in Mappe o salva la mappa come foto timbrata.',
       },
       {
-        title: 'Scheda Mappa',
-        body: 'Mappa alta del punto effettivo con timbro live come in Fotocamera; pallino blu su Qui, pin rosso trascinabile sul Mirato; Leaflet/OpenStreetMap su iOS e Android; stesso foglio Punta; copia, apertura nelle Mappe di sistema, salva mappa come foto timbrata in galleria.',
-      },
-      {
-        title: 'Galleria in-app',
-        body: 'Le foto restano nell’app come fonte di verità. Dal visualizzatore scorri (swipe o filmstrip), condividi o elimina. Album Foto «AIB Camera» opzionale; eliminando dall’app si rimuove anche quella copia quando possibile.',
+        title: 'Galleria',
+        body: 'Le foto restano nell’app, pronte da condividere. Se vuoi, vengono copiate anche nella galleria del telefono.',
       },
       {
         title: 'Registro scatti',
-        body: 'Ogni scatto ha un ID locale, data e coordinate. Da Impostazioni vedi versione e ID installazione (tocca per copiare) ed esporti il registro in CSV con install_id: anche dopo aver eliminato foto dalla galleria.',
+        body: 'Ogni scatto lascia una riga con ID, data e coordinate, anche se poi elimini la foto. Puoi esportare tutto in CSV.',
       },
       {
         title: 'Funziona offline',
-        body: 'Scatto, timbro, galleria, registro scatti e condivisione senza rete. GPS, etichette di luogo e vento (Open-Meteo) sono opzionali e in cache. Su dispositivi limitati (niente EXIF, album Foto, font o vibrazione) l’app continua comunque a salvare.',
-      },
-      {
-        title: 'Tutto sul dispositivo',
-        body: 'Nessun account, nessun SDK di analytics, nessuna sincronizzazione cloud. Foto, impostazioni e registro restano sul dispositivo.',
-      },
-      {
-        title: 'Pronto per l’emergenza',
-        body: 'La fotocamera è obbligatoria; la posizione no. Lo scatto resta utilizzabile anche senza fix GPS.',
+        body: 'Scatto, timbro, galleria e registro non richiedono rete. Luogo, vento e sfondo della mappa si aggiungono quando c’è connessione.',
       },
     ],
     guideTitle: 'Guida operativa',
     guideBodyHtml:
-      'Guida per l’uso sul campo: permessi, fotocamera, timbro, galleria, registro scatti, limiti e checklist. Leggibile sul web e stampabile in PDF.',
+      'Come usare l’app sul campo, dai permessi alla checklist. Si legge sul web o in PDF.',
     guideLink: 'Apri la guida',
-    guideOr: 'oppure scarica',
-    guidePdf: 'guida-operativa.pdf',
     privacyTitle: 'Privacy e termini',
     privacyBodyHtml:
-      'Foto, impostazioni, registro scatti e posizione restano sul dispositivo. Leggi l’ <a data-aib="privacy">informativa privacy</a> e i <a data-aib="terms">termini di utilizzo</a>.',
+      'Foto, impostazioni e registro scatti restano sul dispositivo. Con la rete attiva, le coordinate servono a cercare luogo e vento. Leggi l’<a data-aib="privacy">informativa privacy</a> e i <a data-aib="terms">termini di utilizzo</a>.',
     contactsTitle: 'Contatti',
     contactsBodyHtml:
       'Domande sull’app: <a href="mailto:stefano@smnl.dev">stefano@smnl.dev</a>.',
@@ -212,10 +217,10 @@ const it: AibCopy = {
   changelog: {
     title: 'Novità: AIB Camera',
     description:
-      'Registro delle versioni di AIB Camera: cosa è cambiato in ogni rilascio, dalla 1.0.0 alla versione corrente.',
+      'Registro delle versioni di AIB Camera: cosa è cambiato in ogni versione, dalla 1.0.0 alla versione corrente.',
     heading: 'Novità',
     leadHtml:
-      'Cosa è cambiato in ogni versione rilasciata. Versione corrente <strong>1.4.0</strong>.',
+      'Cosa è cambiato in ogni versione. Quella corrente è la <strong>1.4.0</strong>, in fase di test.',
   },
   privacy: {
     title: 'Informativa privacy: AIB Camera',
@@ -345,7 +350,7 @@ const it: AibCopy = {
       'AIB Camera è un progetto <strong>indipendente e non ufficiale</strong> realizzato da un volontario. <strong>Non</strong> è affiliata, approvata né realizzata da Protezione Civile, Vigili del Fuoco, Regione Lombardia o qualsiasi altra istituzione pubblica. Non usare loghi, sigilli o nomi istituzionali nell’app in modo che possano suggerire un’approvazione ufficiale.',
     whoTitle: 'Chi può usarla',
     whoBodyHtml:
-      '<strong>Chiunque.</strong> L’app <strong>non</strong> è riservata a una specifica organizzazione, squadra o ruolo professionale (Protezione Civile, Vigili del Fuoco o altri). È disponibile al pubblico. Usi tipici: documentare un incendio boschivo o una situazione simile, condividere la foto timbrata (WhatsApp, Telegram, Mail, …), oppure leggere coordinate e altri dettagli a chi risponde all’emergenza (ad es. 112). Anche volontari e organizzazioni possono usarla se lo desiderano: ciò non la rende esclusiva per loro.',
+      '<strong>Chiunque.</strong> L’app <strong>non</strong> è riservata a una specifica organizzazione, squadra o ruolo professionale (Protezione Civile, Vigili del Fuoco o altri). È pensata per chiunque. Usi tipici: documentare un incendio boschivo o una situazione simile, condividere la foto timbrata (WhatsApp, Telegram, Mail, …), oppure leggere coordinate e altri dettagli a chi risponde all’emergenza (ad es. 112). Anche volontari e organizzazioni possono usarla se lo desiderano: ciò non la rende esclusiva per loro.',
     purposeTitle: 'A cosa serve l’app',
     purposeBodyHtml:
       'AIB Camera aiuta a scattare foto di campo con data/ora, posizione (se disponibile) e testo personalizzato stampati sul JPEG, più un registro scatti locale. È uno <strong>strumento di supporto</strong> per la documentazione personale e la condivisione: <strong>non</strong> sostituisce procedure ufficiali, moduli, sistemi di comando o archivi istituzionali.',
@@ -401,68 +406,64 @@ const en: AibCopy = {
   home: {
     title: 'AIB Camera',
     description:
-      'Independent field camera for anyone: geotagged wildfire (AIB) photos with date/time/GPS/place stamp, capture ID and on-device capture log. Public, offline, no account.',
-    lead: 'Field photography for anyone: live preview and a date, time, GPS and place stamp on every photo, with a local ID for later checks.',
+      'Field camera for wildfires: every photo carries its date, time, position and place. Works offline, no account. Currently in testing.',
+    lead: 'The camera that writes where and when on every photo.',
+    status:
+      'In testing: not publicly available yet. Do not rely on it in a real emergency.',
+    testerCta: 'Join the test',
+    testerSubject: 'AIB Camera testing',
+    testerBody:
+      'Hi, I would like to try AIB Camera.\n\nPhone (model, and Android or iPhone):\nEmail of the phone’s Google or Apple account:\n',
     intro1:
-      'AIB Camera is a small mobile app for stamped, geotagged photos in wildfire (AIB) and similar situations: when you need to document a fire, share the shot (WhatsApp, Telegram, Mail, …), or read coordinates and other details to emergency responders (e.g. 112), even without a reliable network.',
-    intro2Html:
-      'Open to anyone: citizens, volunteers, or operators. Offline-first, no account; made by a volunteer and available to the public.',
+      'Use it to document a wildfire: take the photo, share it with whoever needs to see it, or read the coordinates to emergency responders (e.g. 112).',
+    intro2:
+      'It is made for anyone: citizens, volunteers and operators. It needs no account and is built by a volunteer.',
+    stampTitle: 'What the stamp says',
+    stampLead:
+      'Four lines, burned into the photo. They stay readable wherever you send it.',
+    stampNotes: {
+      dateTime:
+        'When the photo was taken, always in the Europe/Rome time zone.',
+      coordinates:
+        'GPS position as N/E, decimal, or degrees, minutes and seconds.',
+      readings:
+        'GPS accuracy, altitude, compass heading and wind, when available.',
+      place: 'The place name, if it could be resolved.',
+    },
     featuresLabel: 'What it does',
     features: [
       {
-        title: '4:3 viewfinder and live stamp',
-        body: 'Viewfinder with black letterbox bands in portrait and landscape: portrait keeps flash, aim, and stamp settings on top with zoom and shutter below; landscape moves controls to the side rails. The viewfinder shows the same stamp that will be burned into the photo.',
-      },
-      {
         title: 'Aimed target',
-        body: 'Same Aim sheet from Camera (chrome or press-and-hold) or Map (header icon). Enter a distance (presets 1 / 2 / 5 / 10 km or custom meters with an m suffix) and lock estimated coordinates from GPS + compass. Toggle Me ↔ Target; on the map you can drag the red pin to update the point and meters. Stamp shows “Aimed target (estimated)”.',
-      },
-      {
-        title: 'Stamp on JPEG',
-        body: 'Date, time (Europe/Rome), coordinates (N/E, decimal, or DMS format), altitude, heading, wind (when online), place, and optional custom text printed on the photo.',
+        body: 'Point at a distant hotspot and enter the distance: the app estimates its coordinates from GPS and compass. The stamp marks it as an estimate.',
       },
       {
         title: 'Fast shutter',
-        body: 'Shoot in sequence without waiting for stamp processing. Position uses the live fix (or locked aimed target) when available.',
+        body: 'Take several photos in a row without waiting for the stamp. You can shoot even without a GPS signal.',
       },
       {
-        title: 'EXIF for machines',
-        body: 'After stamping photos, the app writes Software, ImageUniqueID (UUID), GPS tags, and a JSON UserComment when the native build supports it.',
+        title: 'Map',
+        body: 'Check your position or the aimed target, copy the coordinates, open them in Maps, or save the map as a stamped photo.',
       },
       {
-        title: 'Map tab',
-        body: 'Tall map of the effective point with the same live stamp as Camera; blue puck for Me, draggable red pin for Aimed; Leaflet/OpenStreetMap on iOS and Android; same Aim sheet; copy, open in system Maps, save map as a stamped in-app photo.',
-      },
-      {
-        title: 'In-app gallery',
-        body: 'Photos stay in the app as the source of truth. The viewer lets you swipe or use the filmstrip, then share or delete. Optional Photos album “AIB Camera”; deleting in-app also removes that copy when possible.',
+        title: 'Gallery',
+        body: 'Photos stay in the app, ready to share. If you like, they are also copied to your phone’s gallery.',
       },
       {
         title: 'Capture log',
-        body: 'Each shot gets a local ID, date, and coordinates. In Settings you see version and install ID (tap to copy) and export the log as CSV with install_id: even after deleting photos from the gallery.',
+        body: 'Every shot leaves a line with ID, date and coordinates, even if you later delete the photo. Export it all as CSV.',
       },
       {
         title: 'Works offline',
-        body: 'Capture, stamp, gallery, capture log, and share without a network. GPS, place labels, and wind (Open-Meteo) are optional and cached. On constrained devices (no EXIF, Photos album, fonts, or haptics) the app still saves.',
-      },
-      {
-        title: 'All on-device',
-        body: 'No account, no analytics SDK, no cloud sync. Photos, settings, and the log stay on the device.',
-      },
-      {
-        title: 'Emergency-ready',
-        body: 'Camera is required; location is not. You can still shoot without a GPS fix.',
+        body: 'Capture, stamp, gallery and log need no network. Place, wind and the map background are added when you are connected.',
       },
     ],
     guideTitle: 'Field guide',
     guideBodyHtml:
-      'Field guide covering permissions, camera, stamp, gallery, capture log, limits, and checklist. Readable on the web and printable as PDF.',
+      'How to use the app in the field, from permissions to the checklist. Read it on the web or as a PDF.',
     guideLink: 'Open the guide',
-    guideOr: 'or download',
-    guidePdf: 'field-guide.pdf',
     privacyTitle: 'Privacy and terms',
     privacyBodyHtml:
-      'Photos, settings, capture log, and location stay on the device. Read the <a data-aib="privacy">privacy policy</a> and the <a data-aib="terms">terms of use</a>.',
+      'Photos, settings and the capture log stay on the device. When online, coordinates are used to look up place and wind. Read the <a data-aib="privacy">privacy policy</a> and the <a data-aib="terms">terms of use</a>.',
     contactsTitle: 'Contact',
     contactsBodyHtml:
       'Questions about the app: <a href="mailto:stefano@smnl.dev">stefano@smnl.dev</a>.',
@@ -485,7 +486,7 @@ const en: AibCopy = {
       'AIB Camera release notes: what changed in each version, from 1.0.0 to the current release.',
     heading: 'Changelog',
     leadHtml:
-      'What changed in each released version. Current version <strong>1.4.0</strong>.',
+      'What changed in each version. The current one is <strong>1.4.0</strong>, in testing.',
   },
   privacy: {
     title: 'Privacy policy: AIB Camera',
@@ -611,7 +612,7 @@ const en: AibCopy = {
       'AIB Camera is an <strong>independent, unofficial</strong> project made by a volunteer. It is <strong>not</strong> affiliated with, endorsed by, or built by Civil Protection, the Fire Service, Regione Lombardia, or any other public institution. Do not use institutional logos, seals, or names in the app in a way that could suggest official endorsement.',
     whoTitle: 'Who may use it',
     whoBodyHtml:
-      '<strong>Anyone.</strong> The app is <strong>not</strong> limited to a specific organization, crew, or professional role (Civil Protection, Fire Service, or others). It is available to the public. Typical uses: document a wildfire or similar situation, share the stamped photo (WhatsApp, Telegram, Mail, …), or read coordinates and other details to emergency responders (e.g. 112). Volunteers and organizations may also use it if they wish: that does not make it exclusive to them.',
+      '<strong>Anyone.</strong> The app is <strong>not</strong> limited to a specific organization, crew, or professional role (Civil Protection, Fire Service, or others). It is made for anyone. Typical uses: document a wildfire or similar situation, share the stamped photo (WhatsApp, Telegram, Mail, …), or read coordinates and other details to emergency responders (e.g. 112). Volunteers and organizations may also use it if they wish: that does not make it exclusive to them.',
     purposeTitle: 'What the app is for',
     purposeBodyHtml:
       'AIB Camera helps you take field photos with date/time, location (when available), and custom text printed on the JPEG, plus a local capture log. It is a <strong>support tool</strong> for personal documentation and sharing: it does <strong>not</strong> replace official procedures, forms, command systems, or institutional archives.',

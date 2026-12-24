@@ -1,11 +1,24 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import Link from 'next/link'
+import { FeatureList } from '@/components/layout/feature-list'
+import { IncidentMap } from '@/components/sitac/incident-map'
+import { TacticalBadge } from '@/components/sitac/tactical-badge'
 import { ButtonLink } from '@/components/ui/button-link'
 import { aibLocaleHref, localeFromSearchParams } from '@/lib/locale'
 import { aibSitacCopy } from '@/lib/sitac/copy'
+import { tacticalSymbolIds } from '@/lib/sitac/symbols'
 import { absoluteUrl, SITAC_APP_URL } from '@/lib/site'
-import { bodyClass, h2Class, pageLeadClass, pageTitleClass } from '@/lib/styles'
+import {
+  bodyClass,
+  h2Class,
+  pageLeadClass,
+  pageTitleClass,
+  raisedSectionClass,
+  sectionClass,
+  sectionTitleClass,
+  statusClass,
+} from '@/lib/styles'
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
@@ -40,93 +53,113 @@ async function SitacHomePageContent({ searchParams }: Props) {
   const copy = aibSitacCopy(locale)
 
   return (
-    <article className="space-y-12">
-      <header className="max-w-3xl space-y-4">
-        <h1 className={pageTitleClass}>{copy.home.title}</h1>
-        <p className={pageLeadClass}>{copy.home.lead}</p>
-        <div className="flex pt-1 [&_a]:w-full sm:[&_a]:w-auto">
-          <ButtonLink href={SITAC_APP_URL} size="sm">
-            {copy.home.appCta}
-          </ButtonLink>
-        </div>
-      </header>
+    <article className="-mb-20 sm:-mb-32">
+      <div className="space-y-10 pb-18 sm:space-y-12 sm:pb-28">
+        <header className="grid gap-8 md:grid-cols-2 md:gap-16">
+          <div>
+            <h1 className={pageTitleClass}>{copy.home.title}</h1>
+            <p className={`mt-5 ${pageLeadClass}`}>{copy.home.lead}</p>
+            <p className={`mt-4 ${statusClass}`}>{copy.home.status}</p>
+            <div className="mt-8 flex flex-col sm:flex-row">
+              <ButtonLink href={SITAC_APP_URL}>{copy.home.appCta}</ButtonLink>
+            </div>
+          </div>
+          <div className={`space-y-4 md:pt-3 ${bodyClass}`}>
+            <p>{copy.home.intro1}</p>
+            <p>{copy.home.intro2}</p>
+          </div>
+        </header>
+        <IncidentMap locale={locale} />
+      </div>
 
-      <section className={`max-w-3xl space-y-4 ${bodyClass}`}>
-        <p>{copy.home.intro1}</p>
-        <p>{copy.home.intro2}</p>
-      </section>
-
-      <section>
-        <p className="mb-3 text-[13px] font-medium text-aib-muted dark:text-aib-muted-dark">
-          {copy.home.featuresLabel}
+      <section
+        className={raisedSectionClass}
+        aria-labelledby="sitac-symbols-heading"
+      >
+        <h2 id="sitac-symbols-heading" className={sectionTitleClass}>
+          {copy.home.symbolsTitle}
+        </h2>
+        <p className={`mt-4 max-w-2xl ${pageLeadClass}`}>
+          {copy.home.symbolsLead}
         </p>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {copy.home.features.map(feature => (
+        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-10 sm:grid-cols-3 md:grid-cols-5">
+          {tacticalSymbolIds.map(symbol => (
             <li
-              key={feature.title}
-              className="rounded-aib bg-aib-canvas px-4 py-4 dark:bg-aib-canvas-inverse"
+              key={symbol}
+              className="flex items-center gap-3 text-[0.9375rem] leading-tight font-semibold"
             >
-              <p className="text-[15px] font-semibold text-aib-fg dark:text-aib-fg-inverse">
-                {feature.title}
-              </p>
-              <p className="mt-1.5 text-[13px] leading-snug text-aib-muted dark:text-aib-muted-dark">
-                {feature.body}
-              </p>
+              <TacticalBadge symbol={symbol} className="size-11" />
+              {copy.symbols[symbol]}
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="max-w-3xl space-y-2">
-        <h2 className={h2Class}>{copy.home.guideTitle}</h2>
-        <p className={bodyClass}>
-          {copy.home.guideBody}{' '}
-          <Link
-            href={aibLocaleHref('/sitac/guide', locale)}
-            className="aib-link"
-          >
-            {copy.home.guideLink}
-          </Link>
-          .
-        </p>
+      <section
+        className={sectionClass}
+        aria-labelledby="sitac-features-heading"
+      >
+        <h2
+          id="sitac-features-heading"
+          className={`mb-8 sm:mb-10 ${sectionTitleClass}`}
+        >
+          {copy.home.featuresLabel}
+        </h2>
+        <FeatureList items={copy.home.features} />
       </section>
 
-      <section className="max-w-3xl space-y-2">
-        <h2 className={h2Class}>{copy.home.privacyTitle}</h2>
-        <p className={bodyClass}>
-          {copy.home.privacyBody}{' '}
-          <Link
-            href={aibLocaleHref('/sitac/privacy', locale)}
-            className="aib-link"
-          >
-            {copy.home.privacyLink}
-          </Link>
-          .
-        </p>
-      </section>
+      <div className={`grid gap-10 sm:grid-cols-2 ${raisedSectionClass}`}>
+        <section className="space-y-2">
+          <h2 className={h2Class}>{copy.home.guideTitle}</h2>
+          <p className={bodyClass}>
+            {copy.home.guideBody}{' '}
+            <Link
+              href={aibLocaleHref('/sitac/guide', locale)}
+              className="aib-link"
+            >
+              {copy.home.guideLink}
+            </Link>
+            .
+          </p>
+        </section>
 
-      <section className="max-w-3xl space-y-2">
-        <h2 className={h2Class}>{copy.home.termsTitle}</h2>
-        <p className={bodyClass}>
-          {copy.home.termsBody}{' '}
-          <Link
-            href={aibLocaleHref('/sitac/terms', locale)}
-            className="aib-link"
-          >
-            {copy.home.termsLink}
-          </Link>
-          .
-        </p>
-      </section>
+        <section className="space-y-2">
+          <h2 className={h2Class}>{copy.home.privacyTitle}</h2>
+          <p className={bodyClass}>
+            {copy.home.privacyBody}{' '}
+            <Link
+              href={aibLocaleHref('/sitac/privacy', locale)}
+              className="aib-link"
+            >
+              {copy.home.privacyLink}
+            </Link>
+            .
+          </p>
+        </section>
 
-      <section className="max-w-3xl space-y-2">
-        <h2 className={h2Class}>{copy.home.contactsTitle}</h2>
-        <p className={bodyClass}>
-          <a href="mailto:stefano@smnl.dev" className="aib-link">
-            stefano@smnl.dev
-          </a>
-        </p>
-      </section>
+        <section className="space-y-2">
+          <h2 className={h2Class}>{copy.home.termsTitle}</h2>
+          <p className={bodyClass}>
+            {copy.home.termsBody}{' '}
+            <Link
+              href={aibLocaleHref('/sitac/terms', locale)}
+              className="aib-link"
+            >
+              {copy.home.termsLink}
+            </Link>
+            .
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className={h2Class}>{copy.home.contactsTitle}</h2>
+          <p className={bodyClass}>
+            <a href="mailto:stefano@smnl.dev" className="aib-link">
+              stefano@smnl.dev
+            </a>
+          </p>
+        </section>
+      </div>
     </article>
   )
 }

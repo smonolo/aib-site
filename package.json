@@ -12,6 +12,7 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "typecheck": "tsc --noEmit",
+    "brand:terrain": "node scripts/generate-terrain.mjs",
     "docs:camera-guide": "node scripts/generate-aib-camera-guida.mjs",
     "docs:camera-changelog": "node scripts/generate-aib-camera-changelog.mjs"
   },

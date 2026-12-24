@@ -16,8 +16,8 @@ Marketing site for the AIB product family at **aib.smnl.dev**. Product apps live
 
 - **Public audience.** Never imply membership, affiliation, or restricted access.
 - **Unofficial.** No Protezione Civile / VVF / Regione logos or endorsement language.
-- **Camera family design system.** Match AIB Camera + AIB SITAC web tokens (`aib-*` colors, radii `12`/`16`, primary = dark/light fill not brand-red CTAs; brand `#AF2525` is identity/destructive only).
-- **Wider layout** than the old narrow column: shell `max-w-5xl`; feature grids on product homes.
+- **Design system.** Follow [DESIGN.md](./DESIGN.md) for type, colour, imagery and signature components. Match AIB Camera + AIB SITAC web tokens (`aib-*` colors, radii `12`/`16`, primary = dark/light fill not brand-red CTAs; brand `#AF2525` is identity/destructive only).
+- **Wider layout** than the old narrow column: shell `max-w-5xl`; hairline feature lists on product homes.
 - **i18n.** Site-wide IT default + EN via `?lang=en` (and `localStorage` `aib-site-lang`). Copy: `lib/ui-copy.ts` (chrome/hub), `lib/camera/copy.ts`, `lib/sitac/copy.ts`.
 - **Always format** edited code with Prettier before finishing (`npm run format` / `format:check`).
 - **Accessibility / mobile.** Follow `.cursor/rules/accessibility.mdc` and `.cursor/rules/mobile.mdc` (landmarks, focus, contrast, safe areas, touch targets).
@@ -38,6 +38,7 @@ npm run dev
 npm run build
 npm run typecheck
 npm run format
+npm run brand:terrain
 npm run docs:camera-guide
 npm run docs:camera-changelog
 ```

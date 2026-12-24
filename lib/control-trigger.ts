@@ -3,8 +3,9 @@ import { focusRingClass, touchTargetClass } from '@/lib/focus'
 export const controlItemClass = [
   touchTargetClass,
   focusRingClass,
-  'inline-flex cursor-pointer items-center gap-1 rounded-aib-sm px-2 text-[13px] font-bold tracking-[-0.1px] transition-colors sm:gap-1.5 sm:px-3 sm:text-[14px]',
+  'inline-flex cursor-pointer items-center gap-1 rounded-aib-sm px-[8px] text-[min(0.8125rem,4.2vw)] font-semibold transition-colors justify-center sm:px-3 sm:text-[0.9375rem]',
   'text-aib-muted hover:text-aib-fg dark:text-aib-muted-dark dark:hover:text-aib-fg-inverse',
-  'group-data-[nav=overlay]/header:text-white/70 group-data-[nav=overlay]/header:hover:text-white',
+  'group-data-[nav=overlay]/header:text-white/85 dark:group-data-[nav=overlay]/header:text-white/85 group-data-[nav=overlay]/header:hover:text-white',
+  'group-data-[nav=overlay]/header:focus-visible:ring-white group-data-[nav=overlay]/header:focus-visible:ring-offset-black',
   'motion-reduce:transition-none',
 ].join(' ')

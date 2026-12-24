@@ -22,11 +22,16 @@ npm run dev
 npm run build
 npm run format
 npm run typecheck
+npm run brand:terrain
 npm run docs:camera-guide
 npm run docs:camera-changelog
 ```
 
 Camera guide/changelog markdown lives in `content/camera/`. Regenerated HTML bodies go to `content/camera/bodies/`; PDFs to `public/docs/`.
+
+## Design
+
+Brand and design system: [DESIGN.md](./DESIGN.md).
 
 ## License
 

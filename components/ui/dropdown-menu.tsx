@@ -58,7 +58,7 @@ function DropdownMenuLabel({
     <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
       className={cn(
-        'px-2.5 py-1.5 text-[12px] font-medium text-aib-muted dark:text-aib-muted-dark',
+        'px-2.5 py-1.5 text-[0.75rem] font-medium text-aib-muted dark:text-aib-muted-dark',
         className
       )}
       {...props}
@@ -75,7 +75,7 @@ function DropdownMenuItem({ className, ...props }: MenuPrimitive.Item.Props) {
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"
       className={cn(
-        'flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-aib-sm px-2.5 py-2.5 text-[13px] font-medium outline-none select-none',
+        'flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-aib-sm px-2.5 py-2.5 text-[0.8125rem] font-medium outline-none select-none',
         'focus:bg-aib-surface-muted dark:focus:bg-aib-surface-muted-dark',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
         className
@@ -103,7 +103,7 @@ function DropdownMenuRadioItem({
     <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
       className={cn(
-        'relative flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-aib-sm py-2.5 pr-8 pl-2.5 text-[13px] font-medium outline-none select-none',
+        'relative flex min-h-11 cursor-pointer touch-manipulation items-center gap-2 rounded-aib-sm py-2.5 pr-8 pl-2.5 text-[0.8125rem] font-medium outline-none select-none',
         'focus:bg-aib-surface-muted dark:focus:bg-aib-surface-muted-dark',
         'data-disabled:pointer-events-none data-disabled:opacity-40',
         className

@@ -1,33 +1,31 @@
-import { BookIcon } from '@solar-icons/react/linear/book'
+import { AltArrowLeftIcon } from '@solar-icons/react/linear/alt-arrow-left'
+import { AltArrowRightIcon } from '@solar-icons/react/linear/alt-arrow-right'
 import { CameraIcon } from '@solar-icons/react/linear/camera'
-import { DocumentTextIcon } from '@solar-icons/react/linear/document-text'
-import { HomeIcon } from '@solar-icons/react/linear/home'
-import { LetterIcon } from '@solar-icons/react/linear/letter'
-import { LinkRoundIcon } from '@solar-icons/react/linear/link-round'
-import { MapIcon } from '@solar-icons/react/linear/map'
+import { FlashlightOnIcon } from '@solar-icons/react/linear/flashlight-on'
+import { GalleryIcon } from '@solar-icons/react/linear/gallery'
+import { MapPointIcon } from '@solar-icons/react/linear/map-point'
+import { SettingsIcon } from '@solar-icons/react/linear/settings'
+import { Tuning2Icon } from '@solar-icons/react/linear/tuning-2'
 import { MonitorSmartphoneIcon } from '@solar-icons/react/linear/monitor-smartphone'
 import { MoonIcon } from '@solar-icons/react/linear/moon'
-import { NotesIcon } from '@solar-icons/react/linear/notes'
-import { ShieldCheckIcon } from '@solar-icons/react/linear/shield-check'
-import { SquareArrowRightUpIcon } from '@solar-icons/react/linear/square-arrow-right-up'
 import { Sun2Icon } from '@solar-icons/react/linear/sun-2'
+import { TargetIcon } from '@solar-icons/react/linear/target'
 import type { ComponentType, SVGProps } from 'react'
 import { cn } from '@/lib/utils'
 
 const ICONS = {
-  home: HomeIcon,
-  book: BookIcon,
-  notes: NotesIcon,
-  document: DocumentTextIcon,
-  shield: ShieldCheckIcon,
-  external: SquareArrowRightUpIcon,
-  link: LinkRoundIcon,
-  letter: LetterIcon,
   devices: MonitorSmartphoneIcon,
   sun: Sun2Icon,
   moon: MoonIcon,
   camera: CameraIcon,
-  map: MapIcon,
+  mapPoint: MapPointIcon,
+  gallery: GalleryIcon,
+  settings: SettingsIcon,
+  sliders: Tuning2Icon,
+  flash: FlashlightOnIcon,
+  target: TargetIcon,
+  previous: AltArrowLeftIcon,
+  next: AltArrowRightIcon,
 } as const
 
 export type AppIconName = keyof typeof ICONS

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import { TableRegion } from '@/components/layout/table-region'
 import { aibCopy } from '@/lib/camera/copy'
 import { aibHtml } from '@/lib/camera/html'
 import { localeFromSearchParams } from '@/lib/camera/locale'
@@ -70,18 +71,29 @@ async function CameraPrivacyPageContent({ searchParams }: Props) {
       </section>
 
       <section className="space-y-4">
-        <h2 className={h2Class}>{copy.privacy.dataTitle}</h2>
-        <div className="overflow-x-auto rounded-aib bg-aib-canvas dark:bg-aib-canvas-inverse">
-          <table className="w-full min-w-[36rem] border-collapse text-left text-[13px]">
+        <h2 id="privacy-data-heading" className={h2Class}>
+          {copy.privacy.dataTitle}
+        </h2>
+        <TableRegion labelledBy="privacy-data-heading">
+          <table className="w-full min-w-[36rem] border-collapse text-left text-[0.8125rem]">
             <thead>
               <tr>
-                <th className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse">
+                <th
+                  scope="col"
+                  className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse"
+                >
                   {copy.privacy.colData}
                 </th>
-                <th className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse">
+                <th
+                  scope="col"
+                  className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse"
+                >
                   {copy.privacy.colWhere}
                 </th>
-                <th className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse">
+                <th
+                  scope="col"
+                  className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse"
+                >
                   {copy.privacy.colWhy}
                 </th>
               </tr>
@@ -89,9 +101,12 @@ async function CameraPrivacyPageContent({ searchParams }: Props) {
             <tbody>
               {copy.privacy.dataRows.map(row => (
                 <tr key={row.data}>
-                  <td className="border-t border-aib-border px-3.5 py-3 align-top font-medium text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse">
+                  <th
+                    scope="row"
+                    className="border-t border-aib-border px-3.5 py-3 align-top font-medium text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse"
+                  >
                     {row.data}
-                  </td>
+                  </th>
                   <td className="border-t border-aib-border px-3.5 py-3 align-top text-aib-muted dark:border-aib-border-dark dark:text-aib-muted-dark">
                     {row.where}
                   </td>
@@ -102,7 +117,7 @@ async function CameraPrivacyPageContent({ searchParams }: Props) {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableRegion>
 
         <h3 className={h3Class}>{copy.privacy.logTitle}</h3>
         <p

@@ -1,132 +1,128 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { Suspense } from 'react'
-import { LanguageSelect } from '@/components/layout/language-select'
-import { ThemeToggle } from '@/components/layout/theme-toggle'
+import { AibMark } from '@/components/brand/aib-mark'
+import { aibCopy } from '@/lib/camera/copy'
 import { focusRingClass } from '@/lib/focus'
 import { aibLocaleHref } from '@/lib/locale'
+import { aibSitacCopy } from '@/lib/sitac/copy'
 import { products, site } from '@/lib/site'
+import { shellClass } from '@/lib/styles'
 import { uiCopy } from '@/lib/ui-copy'
 import { useSiteLocale } from '@/lib/use-site-locale'
 import { cn } from '@/lib/utils'
 
+const footerLinkClass = cn(
+  focusRingClass,
+  'inline-flex min-h-11 min-w-11 touch-manipulation items-center rounded-aib-sm text-[0.9375rem] text-aib-muted transition-colors hover:text-aib-fg motion-reduce:transition-none sm:min-h-9 dark:text-aib-muted-dark dark:hover:text-aib-fg-inverse'
+)
+
+const footerHeadingClass = 'text-[0.9375rem] font-semibold'
+
 function SiteFooterInner() {
-  const pathname = usePathname()
   const locale = useSiteLocale()
   const copy = uiCopy(locale)
+  const camera = aibCopy(locale).nav
+  const sitac = aibSitacCopy(locale).nav
 
-  const mainLinks = [
-    { href: aibLocaleHref('/', locale), label: copy.footerHome, match: '/' },
+  const groups = [
     {
-      href: aibLocaleHref(products.camera.path, locale),
-      label: products.camera.name,
-      match: '/camera',
+      product: products.camera,
+      links: [
+        { path: '/camera/guide', label: camera.guide },
+        { path: '/camera/changelog', label: camera.changelog },
+        { path: '/camera/privacy', label: camera.privacy },
+        { path: '/camera/terms', label: camera.terms },
+      ],
     },
     {
-      href: aibLocaleHref(products.sitac.path, locale),
-      label: products.sitac.name,
-      match: '/sitac',
+      product: products.sitac,
+      links: [
+        { path: '/sitac/guide', label: sitac.guide },
+        { path: '/sitac/privacy', label: sitac.privacy },
+        { path: '/sitac/terms', label: sitac.terms },
+      ],
     },
   ]
 
   return (
-    <footer className="mt-auto border-t border-aib-border-strong bg-aib-surface-muted pb-[env(safe-area-inset-bottom)] text-aib-fg dark:border-aib-border-dark dark:bg-aib-surface-dark dark:text-aib-fg-inverse">
-      <div className="mx-auto grid w-full max-w-5xl gap-8 px-[max(1rem,env(safe-area-inset-left))] py-14 pr-[max(1rem,env(safe-area-inset-right))] sm:px-[max(1.5rem,env(safe-area-inset-left))] sm:py-16 sm:pr-[max(1.5rem,env(safe-area-inset-right))] md:grid-cols-3">
-        <div>
-          <p className="text-xl font-bold tracking-[-0.3px]">{site.name}</p>
-          <p className="mt-1 text-sm text-aib-muted dark:text-aib-muted-dark">
+    <footer className="dark mt-auto border-t border-aib-border-dark bg-aib-canvas-inverse pb-[env(safe-area-inset-bottom)] text-aib-fg-inverse">
+      <div
+        className={cn(
+          shellClass,
+          'grid grid-cols-2 gap-x-6 gap-y-8 py-12 sm:py-16 md:grid-cols-[2fr_1fr_1fr_1fr]'
+        )}
+      >
+        <div className="col-span-2 md:col-span-1">
+          <AibMark className="h-12 w-auto" />
+          <p className="mt-4 max-w-60 text-[0.9375rem] leading-relaxed text-aib-muted dark:text-aib-muted-dark">
             {copy.siteTagline}
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-aib-muted dark:text-aib-muted-dark">
-            {copy.siteDescription}
-          </p>
         </div>
-
-        <nav aria-labelledby="footer-nav-heading">
-          <h2 id="footer-nav-heading" className="text-lg font-semibold">
-            {copy.footerNav}
-          </h2>
-          <ul className="mt-3">
-            {mainLinks.map(item => {
-              const active =
-                item.match === '/'
-                  ? pathname === '/'
-                  : pathname === item.match ||
-                    pathname.startsWith(`${item.match}/`)
-              return (
-                <li key={item.match}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'inline-flex min-h-9 touch-manipulation items-center rounded-aib-sm px-1 py-0.5 font-medium transition-opacity hover:opacity-70',
-                      focusRingClass
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
+        <nav aria-label={copy.footerNav} className="contents">
+          {groups.map(({ product, links }) => (
+            <div key={product.slug}>
+              <Link
+                href={aibLocaleHref(product.path, locale)}
+                className={cn(
+                  footerLinkClass,
+                  footerHeadingClass,
+                  'text-aib-fg dark:text-aib-fg-inverse'
+                )}
+              >
+                {product.name}
+              </Link>
+              <ul>
+                {links.map(link => (
+                  <li key={link.path}>
+                    <Link
+                      href={aibLocaleHref(link.path, locale)}
+                      className={footerLinkClass}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
-
         <div>
-          <h2 id="footer-contacts-heading" className="text-lg font-semibold">
+          <h2
+            className={cn(
+              footerHeadingClass,
+              'flex min-h-11 items-center sm:min-h-9'
+            )}
+          >
             {copy.footerContacts}
           </h2>
-          <address
-            className="mt-3 text-sm text-aib-muted not-italic dark:text-aib-muted-dark"
-            aria-labelledby="footer-contacts-heading"
-          >
-            <p>
-              <a
-                href={site.email.href}
-                className={cn(
-                  'inline-flex min-h-9 touch-manipulation items-center rounded-aib-sm px-1 py-0.5 font-medium text-aib-fg transition-opacity hover:opacity-70 dark:text-aib-fg-inverse',
-                  focusRingClass
-                )}
-              >
-                {site.email.display}
-              </a>
-            </p>
-            <p>
-              <a
-                href={site.credits.author.href}
-                className={cn(
-                  'inline-flex min-h-9 touch-manipulation items-center rounded-aib-sm px-1 py-0.5 font-medium text-aib-fg transition-opacity hover:opacity-70 dark:text-aib-fg-inverse',
-                  focusRingClass
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`smnl.dev (${copy.opensInNewTab})`}
-              >
-                smnl.dev
-              </a>
-            </p>
+          <address className="flex flex-col items-start not-italic">
+            <a href={site.email.href} className={footerLinkClass}>
+              {site.email.display}
+            </a>
+            <a
+              href={site.credits.author.href}
+              className={footerLinkClass}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`smnl.dev (${copy.opensInNewTab})`}
+            >
+              smnl.dev
+            </a>
           </address>
         </div>
       </div>
-
-      <div className="border-t border-aib-border-strong dark:border-aib-border-dark">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-[max(1rem,env(safe-area-inset-left))] py-4 pr-[max(1rem,env(safe-area-inset-right))] text-sm text-aib-muted sm:px-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] md:flex-row md:items-center md:justify-between dark:text-aib-muted-dark">
-          <div className="space-y-1">
-            <p>
-              © {site.copyrightYear} {site.credits.author.name}
-            </p>
-            <p>{copy.footerUnaffiliated}</p>
-          </div>
-          <div
-            className="flex flex-wrap items-center gap-0.5 sm:gap-1"
-            role="group"
-            aria-label={copy.languageAndTheme}
-          >
-            <LanguageSelect />
-            <ThemeToggle />
-          </div>
-        </div>
+      <div
+        className={cn(
+          shellClass,
+          'flex flex-col gap-1 pb-8 text-[0.8125rem] text-aib-muted sm:flex-row sm:justify-between dark:text-aib-muted-dark'
+        )}
+      >
+        <p>
+          © {site.copyrightYear} {site.credits.author.name}
+        </p>
+        <p>{copy.footerUnaffiliated}</p>
       </div>
     </footer>
   )

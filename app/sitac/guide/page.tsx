@@ -6,7 +6,13 @@ import { aibLocaleHref, localeFromSearchParams } from '@/lib/locale'
 import { inlineMarkdown } from '@/lib/markdown-inline'
 import { aibSitacCopy } from '@/lib/sitac/copy'
 import { absoluteUrl, SITAC_APP_URL } from '@/lib/site'
-import { bodyClass, h2Class, pageLeadClass, pageTitleClass } from '@/lib/styles'
+import {
+  bodyClass,
+  h2Class,
+  pageLeadClass,
+  pageTitleClass,
+  statusClass,
+} from '@/lib/styles'
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
@@ -45,6 +51,7 @@ async function SitacGuidePageContent({ searchParams }: Props) {
       <header className="space-y-4">
         <h1 className={pageTitleClass}>{copy.guide.heading}</h1>
         <p className={pageLeadClass}>{copy.guide.lead}</p>
+        <p className={statusClass}>{copy.guide.status}</p>
         <div className="flex pt-1 [&_a]:w-full sm:[&_a]:w-auto">
           <ButtonLink href={SITAC_APP_URL} variant="secondary" size="sm">
             {copy.guide.openApp}

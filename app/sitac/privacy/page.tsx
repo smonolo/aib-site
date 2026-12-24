@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
+import { TableRegion } from '@/components/layout/table-region'
 import Link from 'next/link'
 import { aibLocaleHref, localeFromSearchParams } from '@/lib/locale'
 import { aibSitacCopy } from '@/lib/sitac/copy'
@@ -63,18 +64,29 @@ async function SitacPrivacyPageContent({ searchParams }: Props) {
       </section>
 
       <section className="space-y-4">
-        <h2 className={h2Class}>{copy.privacy.dataTitle}</h2>
-        <div className="overflow-x-auto rounded-aib bg-aib-canvas dark:bg-aib-canvas-inverse">
-          <table className="w-full min-w-[36rem] border-collapse text-left text-[13px]">
+        <h2 id="privacy-data-heading" className={h2Class}>
+          {copy.privacy.dataTitle}
+        </h2>
+        <TableRegion labelledBy="privacy-data-heading">
+          <table className="w-full min-w-[36rem] border-collapse text-left text-[0.8125rem]">
             <thead>
               <tr>
-                <th className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse">
+                <th
+                  scope="col"
+                  className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse"
+                >
                   {copy.privacy.colData}
                 </th>
-                <th className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse">
+                <th
+                  scope="col"
+                  className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse"
+                >
                   {copy.privacy.colWhere}
                 </th>
-                <th className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse">
+                <th
+                  scope="col"
+                  className="border-b border-aib-border px-3.5 py-3 font-semibold text-aib-fg dark:border-aib-border-dark dark:text-aib-fg-inverse"
+                >
                   {copy.privacy.colWhy}
                 </th>
               </tr>
@@ -98,7 +110,7 @@ async function SitacPrivacyPageContent({ searchParams }: Props) {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableRegion>
       </section>
 
       <section className="space-y-3">

@@ -1,6 +1,5 @@
 'use client'
 
-import { AltArrowDownIcon } from '@solar-icons/react/linear/alt-arrow-down'
 import { CheckIcon } from '@solar-icons/react/linear/check'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useTransition } from 'react'
@@ -81,19 +80,11 @@ function LanguageSelectInner({ className }: { className?: string }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(controlItemClass, className)}
-        aria-label={`${copy.languageLabel}: ${LOCALE_LABELS[locale]}. ${copy.languageSelect}`}
+        aria-label={`${locale.toUpperCase()}, ${copy.languageLabel}: ${LOCALE_LABELS[locale]}. ${copy.languageSelect}`}
         title={`${copy.languageLabel}: ${LOCALE_LABELS[locale]}`}
         disabled={pending}
       >
-        <LocaleFlag locale={locale} />
-        <span>{locale.toUpperCase()}</span>
-        <AltArrowDownIcon
-          size={14}
-          color="currentColor"
-          strokeWidth={1.75}
-          className="hidden opacity-70 sm:block"
-          aria-hidden
-        />
+        {locale.toUpperCase()}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" aria-label={copy.languagesAvailable}>
         {LOCALES.map(code => {
@@ -104,6 +95,7 @@ function LanguageSelectInner({ className }: { className?: string }) {
               onClick={() => applyLocale(code)}
               aria-checked={selected}
               role="menuitemradio"
+              lang={code}
             >
               <span
                 className="flex size-4 items-center justify-center"

@@ -1,6 +1,5 @@
 'use client'
 
-import { AltArrowDownIcon } from '@solar-icons/react/linear/alt-arrow-down'
 import { Suspense } from 'react'
 import { useSyncExternalStore } from 'react'
 import { AppIcon } from '@/components/icons/app-icon'
@@ -50,15 +49,7 @@ function ThemeToggleInner({ className }: { className?: string }) {
         aria-label={`${copy.themeLabel}: ${current.label}. ${copy.themeSelect}`}
         title={`${copy.themeLabel}: ${current.label}`}
       >
-        <AppIcon name={current.icon} size={16} strokeWidth={1.75} />
-        <span className="hidden sm:inline">{current.label}</span>
-        <AltArrowDownIcon
-          size={14}
-          color="currentColor"
-          strokeWidth={1.75}
-          className="hidden opacity-70 sm:block"
-          aria-hidden
-        />
+        <AppIcon name={current.icon} size={18} strokeWidth={1.75} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" aria-label={copy.themesAvailable}>
         <DropdownMenuRadioGroup

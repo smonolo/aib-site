@@ -1,16 +1,16 @@
-<!-- Regenera PDF + body HTML (IT + EN): npm run docs:aib-camera-guida (da apps/site) → public/docs/ + assets/aib-camera/ -->
+<!-- PDF + HTML (IT + EN): npm run docs:camera-guide. {{version}} e {{date}} arrivano da scripts/generate-aib-camera-guida.mjs -->
 
 # AIB Camera: Guida operativa
 
 <table class="doc-meta">
   <tbody>
-    <tr><td><strong>Versione documento</strong></td><td>5 novembre 2026</td></tr>
-    <tr><td><strong>Versione app di riferimento</strong></td><td>1.2.2</td></tr>
+    <tr><td><strong>Versione documento</strong></td><td>{{date}}</td></tr>
+    <tr><td><strong>Versione app di riferimento</strong></td><td>{{version}}</td></tr>
     <tr><td><strong>Lingua</strong></td><td>Italiano</td></tr>
-    <tr><td><strong>Sito</strong></td><td><a href="https://smnl.dev/aib-camera">smnl.dev/aib-camera</a></td></tr>
-    <tr><td><strong>Privacy</strong></td><td><a href="https://smnl.dev/aib-camera/privacy">smnl.dev/aib-camera/privacy</a></td></tr>
-    <tr><td><strong>Termini</strong></td><td><a href="https://smnl.dev/aib-camera/terms">smnl.dev/aib-camera/terms</a></td></tr>
-    <tr><td><strong>PDF</strong></td><td><a href="https://smnl.dev/docs/aib-camera-guida-operativa.pdf">smnl.dev/docs/aib-camera-guida-operativa.pdf</a></td></tr>
+    <tr><td><strong>Sito</strong></td><td><a href="https://aib.smnl.dev/camera">aib.smnl.dev/camera</a></td></tr>
+    <tr><td><strong>Privacy</strong></td><td><a href="https://aib.smnl.dev/camera/privacy">aib.smnl.dev/camera/privacy</a></td></tr>
+    <tr><td><strong>Termini</strong></td><td><a href="https://aib.smnl.dev/camera/terms">aib.smnl.dev/camera/terms</a></td></tr>
+    <tr><td><strong>PDF</strong></td><td><a href="https://aib.smnl.dev/docs/aib-camera-guida-operativa.pdf">aib.smnl.dev/docs/aib-camera-guida-operativa.pdf</a></td></tr>
   </tbody>
 </table>
 
@@ -40,7 +40,7 @@
 
 Questa guida spiega, in italiano, come funziona AIB Camera sul campo: permessi, scatto, timbro su foto, galleria, registro scatti e uso senza rete.
 
-È pensata per **chiunque** usi l’app: cittadini, volontari o altri, per documentare un incendio boschivo (AIB) o una situazione simile. Descrive il comportamento reale della versione **1.2.2**.
+È pensata per **chiunque** usi l’app: cittadini, volontari o altri, per documentare un incendio boschivo (AIB) o una situazione simile. Descrive il comportamento reale della versione **{{version}}**.
 
 ---
 
@@ -62,7 +62,7 @@ Usi tipici: documentare un incendio, inviare lo scatto a chi di dovere, oppure l
 
 **Avviso: natura non istituzionale**
 
-L’app **non** è realizzata, approvata né affiliata a Protezione Civile, Vigili del Fuoco, Regione Lombardia o altri enti pubblici. Non utilizza loghi, stemmi o sigle istituzionali. È uno strumento indipendente disponibile al pubblico; l’eventuale uso in contesti ufficiali resta sotto la responsabilità di chi la usa.
+L’app **non** è realizzata, approvata né affiliata a Protezione Civile, Vigili del Fuoco, Regione Lombardia o altri enti pubblici. Non utilizza loghi, stemmi o sigle istituzionali. È uno strumento indipendente, pensato per chiunque; l’eventuale uso in contesti ufficiali resta sotto la responsabilità di chi la usa.
 
 </aside>
 
@@ -89,7 +89,7 @@ L’app **non** è realizzata, approvata né affiliata a Protezione Civile, Vigi
 ### Cosa non fa
 
 - Non richiede account, login o sincronizzazione cloud.
-- Non invia foto, posizione o registro a server del sviluppatore.
+- Non invia foto, posizione o registro a server dello sviluppatore.
 - Non sostituisce procedure istituzionali di archiviazione, verbali o sistemi di comando e controllo.
 - Non garantisce precisione GPS o completezza EXIF: dipendono da dispositivo, permesso, segnale e build dell’app.
 - Non offre fotocamera anteriore né modalità flash «auto». La lingua dell’interfaccia (italiano predefinito o inglese) si cambia da Impostazioni.
@@ -105,7 +105,7 @@ L’app **non** è realizzata, approvata né affiliata a Protezione Civile, Vigi
 - Tema dell’app: **Sistema** (predefinito, sincronizzato con il tema del sistema operativo), **Chiaro** o **Scuro**, selezionabile in **Impostazioni** e memorizzato sul dispositivo.
 - Fuso orario sul timbro: sempre **Europe/Rome**, indipendente dal fuso impostato sul telefono.
 
-Informazioni aggiornate su disponibilità e distribuzione: [smnl.dev/aib-camera](https://smnl.dev/aib-camera). Per adozioni organizzate (distribuzione a più dispositivi, build dedicate), contattare lo sviluppatore (vedi § 17).
+L’app è **in fase di test** e non è ancora disponibile pubblicamente. Non farci affidamento in un’emergenza reale. Informazioni aggiornate su disponibilità e distribuzione: [aib.smnl.dev/camera](https://aib.smnl.dev/camera). Per adozioni organizzate (distribuzione a più dispositivi, build dedicate), contattare lo sviluppatore (vedi § 17).
 
 ---
 
@@ -127,12 +127,12 @@ I permessi si possono rivedere da **Impostazioni** e dalle Impostazioni di siste
 
 ## 6. Schermate principali
 
-Barra a schede flottante (vetro, uguale su iOS e Android) con **solo icone**:
+Barra a schede in basso, con **solo icone**: su iOS è quella nativa del sistema, su Android è ancorata al fondo dello schermo.
 
-1. **Fotocamera**. scatto e anteprima del timbro
-2. **Mappa**. punto effettivo (Qui o Mirato), stesso foglio **Punta** della fotocamera, stesse informazioni del timbro, copia / condivisione e apertura nelle Mappe di sistema
-3. **Foto**. galleria in-app
-4. **Impostazioni**. lingua (Italiano / English), permessi, versione e ID installazione (tocca per copiare), registro scatti, link a questa guida e informativa privacy. La configurazione del timbro si apre dall’icona in alto a destra sulla fotocamera.
+1. **Fotocamera**: scatto e anteprima del timbro
+2. **Mappa**: punto effettivo (Qui o Mirato), stesso foglio **Punta** della fotocamera, stesse informazioni del timbro, copia / condivisione e apertura nelle Mappe di sistema
+3. **Foto**: galleria in-app
+4. **Impostazioni**: lingua (Italiano / English), permessi, versione e ID installazione (tocca per copiare), registro scatti, link a questa guida e informativa privacy. La configurazione del timbro si apre dall’icona in alto a destra sulla fotocamera.
 
 I nomi restano disponibili a VoiceOver / TalkBack tramite etichette di accessibilità.
 
@@ -142,7 +142,7 @@ I nomi restano disponibili a VoiceOver / TalkBack tramite etichette di accessibi
 
 ### 7.1 Mirino e bande nere
 
-In **verticale**, l’anteprima live ha **bande nere** sopra e sotto. In alto: **flash** a sinistra; a destra **Qui/Mirato** (se attivo), **Punta** e **configurazione timbro**. In basso: scatto al centro, anteprima ultimo scatto a sinistra; a destra **zoom** (icona con menu). In **orizzontale**, le bande sono ai lati: flash / Qui-Mirato / Punta / configurazione a sinistra; a destra anteprima, scatto e **zoom**. Oltre 2× il menu zoom mostra il fattore live (3×, 4×, …).
+In **verticale**, l’anteprima live ha **bande nere** sopra e sotto. In alto: **flash** a sinistra; a destra **Qui/Mirato** (se attivo), **Punta** e **configurazione timbro**. In basso: scatto al centro, anteprima ultimo scatto a sinistra; a destra **zoom** (pulsante con il fattore attuale e menu). In **orizzontale**, le bande sono ai lati: flash / Qui-Mirato / Punta / configurazione a sinistra; a destra anteprima, scatto e **zoom**. Oltre 2× il menu zoom mostra il fattore live (3×, 4×, …).
 
 ### 7.2 Anteprima del timbro (live)
 
@@ -155,16 +155,16 @@ Carattere, dimensione del testo e opacità dello sfondo seguono la **Configurazi
 
 ### 7.3 Controlli
 
-| Controllo                   | Comportamento                                                                                                                                                                                                                                         |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Pulsante di scatto**      | Cerchio bianco (banda inferiore in verticale; rail destro in orizzontale): acquisisce la foto.                                                                                                                                                        |
-| **Anteprima ultimo scatto** | Quadratino vicino allo scatto: apre il visualizzatore sull’ultima foto pronta (swipe / filmstrip per le altre). Se l’elaborazione è ancora in corso compare un indicatore di caricamento.                                                             |
-| **Flash**                   | Icona torcia (alto a sinistra in verticale; rail sinistro in orizzontale): solo **acceso / spento** (non c’è modalità automatica).                                                                                                                    |
-| **Punta**                   | Icona mirino in alto a destra (accanto alla configurazione; rail sinistro in orizzontale), oppure **tieni premuto** il mirino (~0,5 s): foglio a tutta larghezza alto quanto il contenuto; chiusura con ✕ o tocco fuori; distanza e **Blocca punto**. |
-| **Qui / Mirato**            | Con un punto sticky attivo, selettore in alto a destra (accanto alla configurazione; nel rail sinistro in orizzontale): alterna tra GPS e punto mirato senza perderlo.                                                                                |
-| **Configurazione**          | Icona cursori (alto a destra in verticale; rail sinistro in orizzontale): foglio a tutta larghezza dal basso (altezza piena); chiusura con ✕ o tocco fuori.                                                                                           |
-| **Zoom**                    | Icona lente a destra dello scatto (sotto in orizzontale): apre un menu 0,5× / 1× / 2× se disponibili; anche gesto a **due dita**. **Doppio tocco** sul mirino riporta lo zoom a 1×.                                                                   |
-| **Scorrimento**             | Scorrere verso **sinistra** dal mirino per aprire la galleria.                                                                                                                                                                                        |
+| Controllo                   | Comportamento                                                                                                                                                                                                                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Pulsante di scatto**      | Cerchio bianco (banda inferiore in verticale; rail destro in orizzontale): acquisisce la foto.                                                                                                                                                                                       |
+| **Anteprima ultimo scatto** | Quadratino vicino allo scatto: apre il visualizzatore sull’ultima foto pronta (swipe / filmstrip per le altre). Se l’elaborazione è ancora in corso compare un indicatore di caricamento.                                                                                            |
+| **Flash**                   | Icona torcia (alto a sinistra in verticale; rail sinistro in orizzontale): solo **acceso / spento** (non c’è modalità automatica).                                                                                                                                                   |
+| **Punta**                   | Icona mirino in alto a destra (accanto alla configurazione; rail sinistro in orizzontale), oppure **tieni premuto** il mirino (~0,5 s): foglio a tutta larghezza alto quanto il contenuto; chiusura con ✕ o tocco fuori; distanza e **Blocca punto**.                                |
+| **Qui / Mirato**            | Con un punto sticky attivo, selettore in alto a destra (accanto alla configurazione; nel rail sinistro in orizzontale): alterna tra GPS e punto mirato senza perderlo.                                                                                                               |
+| **Configurazione**          | Icona cursori (alto a destra in verticale; rail sinistro in orizzontale): foglio a tutta larghezza dal basso (altezza piena); chiusura con ✕ o tocco fuori.                                                                                                                          |
+| **Zoom**                    | Pulsante con il fattore attuale (es. 1×) a destra dello scatto (sotto in orizzontale): apre un menu con i livelli disponibili sul telefono, di solito 0,5× / 1× / 2× su iOS e 1× / 2× / 4× su Android; anche gesto a **due dita**. **Doppio tocco** sul mirino riporta lo zoom a 1×. |
+| **Scorrimento**             | Scorrere verso **sinistra** dal mirino per aprire la galleria.                                                                                                                                                                                                                       |
 
 La fotocamera usata è solo quella **posteriore**.
 
@@ -196,7 +196,7 @@ Per il timbro l’app preferisce la **posizione già disponibile** sul mirino (G
 
 ## 8. Configurazione del timbro
 
-Percorso: icona cursori sulla **fotocamera**. foglio a tutta larghezza e altezza piena dal basso (Configurazione); chiudi con ✕ o toccando fuori.
+Percorso: icona cursori sulla **fotocamera**: foglio a tutta larghezza e altezza piena dal basso (Configurazione); chiudi con ✕ o toccando fuori.
 
 ### 8.1 Campi visibili (interruttori)
 
@@ -248,7 +248,7 @@ La scheda **Mappa** mostra il punto geo **effettivo** usato anche dal timbro:
 - icona **Punta** in alto a destra: apre lo stesso foglio della fotocamera (blocca, modifica distanza, cancella);
 - se un punto mirato è attivo, puoi alternare **Qui ↔ Mirato** anche da qui, e **trascinare il pin rosso** sulla mappa: al rilascio il punto bloccato e la distanza in metri si aggiornano rispetto alla tua posizione;
 - sullo stesso riquadro della mappa, il **timbro live** come in Fotocamera (data/ora, coordinate, meta, luogo e testo personalizzato, secondo la Configurazione);
-- **Copia** il testo negli appunti; **Mappe** apre Apple Maps / Google Maps; **Salva come foto** cattura la mappa (con i pin) e la salva in Foto dell’app con lo stesso timbro delle scatti dalla fotocamera.
+- **Copia** il testo negli appunti; **Mappe** apre Apple Maps / Google Maps; **Salva come foto** cattura la mappa (con i pin) e la salva in Foto dell’app con lo stesso timbro degli scatti dalla fotocamera.
 
 Senza GPS la scheda resta utilizzabile: compare un avviso e non c’è marker. Lo sfondo della mappa (OpenTopoMap) richiede rete: senza, posizione e pin restano visibili e un avviso lo segnala. Se la mappa non si avvia, usa **Ricarica la mappa**. Dopo averla spostata, il pulsante in basso a destra la ricentra. Copia e condivisione del testo funzionano comunque quando le coordinate sono disponibili.
 
@@ -258,7 +258,7 @@ Senza GPS la scheda resta utilizzabile: compare un avviso e non c’è marker. L
 
 - Le foto sono raggruppate per giorno (fuso Europe/Rome), con intestazioni tipo _Oggi_ / _Ieri_. Giorno più recente in alto; dentro ogni giorno, dal più recente al più vecchio (ultimo scatto per primo).
 - Griglia di miniature quadrate: **3 colonne** in verticale, **5** in orizzontale.
-- Il permesso **Foto** (album di sistema) viene chiesto subito dopo la fotocamera, come la posizione; resta opzionale.
+- Al primo avvio i permessi vengono chiesti in sequenza: Fotocamera, Posizione, **Foto** (album di sistema). Gli ultimi due sono opzionali.
 - Toccare una miniatura apre il **visualizzatore**: scorri le foto (swipe o filmstrip sotto), poi **Condividi** / **Elimina**.
 - Modalità selezione: pulsante **Seleziona** oppure pressione prolungata su una miniatura; quindi condivisione o eliminazione multipla.
 
@@ -340,7 +340,7 @@ Chi usa l’app deve tenere presenti questi punti:
 3. **Data e ora sul timbro** usano sempre Europe/Rome; verificare che l’orologio del telefono sia impostato correttamente.
 4. **Album «AIB Camera»** è una copia di comodo: sul dispositivo la copia affidabile è la **galleria in-app**.
 5. **Privacy:** foto, impostazioni e registro restano sul dispositivo; non c’è sincronizzazione cloud gestita dallo sviluppatore. La condivisione verso terzi è scelta di chi usa l’app.
-6. **Aggiornamenti:** questa guida si riferisce alla versione app **1.2.2**; in caso di release successive verificare eventuali differenze su [smnl.dev/aib-camera](https://smnl.dev/aib-camera).
+6. **Aggiornamenti:** questa guida si riferisce alla versione app **{{version}}**; in caso di release successive verificare eventuali differenze su [aib.smnl.dev/camera](https://aib.smnl.dev/camera).
 
 ---
 
@@ -362,13 +362,13 @@ Chi usa l’app deve tenere presenti questi punti:
 <table class="doc-meta">
   <tbody>
     <tr><td><strong>Domande sull’app</strong></td><td><a href="mailto:stefano@smnl.dev">stefano@smnl.dev</a></td></tr>
-    <tr><td><strong>Informativa privacy</strong></td><td><a href="https://smnl.dev/aib-camera/privacy">smnl.dev/aib-camera/privacy</a></td></tr>
-    <tr><td><strong>Termini di utilizzo</strong></td><td><a href="https://smnl.dev/aib-camera/terms">smnl.dev/aib-camera/terms</a></td></tr>
-    <tr><td><strong>Questa guida (web)</strong></td><td><a href="https://smnl.dev/aib-camera/guide">smnl.dev/aib-camera/guide</a></td></tr>
-    <tr><td><strong>Questa guida (PDF)</strong></td><td><a href="https://smnl.dev/docs/aib-camera-guida-operativa.pdf">smnl.dev/docs/aib-camera-guida-operativa.pdf</a></td></tr>
+    <tr><td><strong>Informativa privacy</strong></td><td><a href="https://aib.smnl.dev/camera/privacy">aib.smnl.dev/camera/privacy</a></td></tr>
+    <tr><td><strong>Termini di utilizzo</strong></td><td><a href="https://aib.smnl.dev/camera/terms">aib.smnl.dev/camera/terms</a></td></tr>
+    <tr><td><strong>Questa guida (web)</strong></td><td><a href="https://aib.smnl.dev/camera/guide">aib.smnl.dev/camera/guide</a></td></tr>
+    <tr><td><strong>Questa guida (PDF)</strong></td><td><a href="https://aib.smnl.dev/docs/aib-camera-guida-operativa.pdf">aib.smnl.dev/docs/aib-camera-guida-operativa.pdf</a></td></tr>
   </tbody>
 </table>
 
 ---
 
-_Documento non ufficiale · Versione app di riferimento 1.2.2 · Stampabile · © Stefano Monolo: smnl.dev_
+_Documento non ufficiale · Versione app di riferimento {{version}} · Stampabile · © Stefano Monolo: smnl.dev_
