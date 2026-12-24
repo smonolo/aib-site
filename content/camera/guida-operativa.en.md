@@ -105,7 +105,7 @@ The app is **not** built, endorsed, or affiliated with Civil Protection, the Fir
 - App theme: **System** (default, synced with the OS theme), **Light**, or **Dark**, selectable in **Settings** and stored on the device.
 - Stamp timezone: always **Europe/Rome**, independent of the phone timezone.
 
-The app is **available for iPhone on the App Store** and **coming soon to Android**, where it is in testing. It does not replace calling 112. Up-to-date availability and distribution: [aib.smnl.dev/camera](https://aib.smnl.dev/camera). For organized rollouts (many devices, dedicated builds), contact the developer (see § 17).
+The app is **available for iPhone on the [App Store](https://apps.apple.com/app/id6824997033)** and **coming soon to Android**, where it is in testing. It does not replace calling 112. Up-to-date availability and distribution: [aib.smnl.dev/camera](https://aib.smnl.dev/camera). For organized rollouts (many devices, dedicated builds), contact the developer (see § 17).
 
 ---
 

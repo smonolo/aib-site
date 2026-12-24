@@ -105,7 +105,7 @@ L’app **non** è realizzata, approvata né affiliata a Protezione Civile, Vigi
 - Tema dell’app: **Sistema** (predefinito, sincronizzato con il tema del sistema operativo), **Chiaro** o **Scuro**, selezionabile in **Impostazioni** e memorizzato sul dispositivo.
 - Fuso orario sul timbro: sempre **Europe/Rome**, indipendente dal fuso impostato sul telefono.
 
-L’app è **disponibile per iPhone su App Store** e arriverà **presto su Android**, dove è in fase di test. Non sostituisce la chiamata al 112. Informazioni aggiornate su disponibilità e distribuzione: [aib.smnl.dev/camera](https://aib.smnl.dev/camera). Per adozioni organizzate (distribuzione a più dispositivi, build dedicate), contattare lo sviluppatore (vedi § 17).
+L’app è **disponibile per iPhone su [App Store](https://apps.apple.com/it/app/aib-camera/id6824997033)** e arriverà **presto su Android**, dove è in fase di test. Non sostituisce la chiamata al 112. Informazioni aggiornate su disponibilità e distribuzione: [aib.smnl.dev/camera](https://aib.smnl.dev/camera). Per adozioni organizzate (distribuzione a più dispositivi, build dedicate), contattare lo sviluppatore (vedi § 17).
 
 ---
 

@@ -79,7 +79,12 @@ async function CameraHomePageContent({ searchParams }: Props) {
           <p className={`mt-5 max-w-xl ${pageLeadClass}`}>{copy.home.lead}</p>
           <p className={`mt-4 ${statusClass}`}>{copy.home.status}</p>
           <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-            <ButtonLink href={testerHref}>{copy.home.testerCta}</ButtonLink>
+            <ButtonLink href={copy.home.appStoreUrl}>
+              {copy.home.appStoreCta}
+            </ButtonLink>
+            <ButtonLink href={testerHref} variant="secondary">
+              {copy.home.testerCta}
+            </ButtonLink>
             <ButtonLink
               href={aibLocaleHref('/camera/guide', locale)}
               variant="secondary"

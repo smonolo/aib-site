@@ -22,6 +22,8 @@ export type AibCopy = {
     description: string
     lead: string
     status: string
+    appStoreCta: string
+    appStoreUrl: string
     testerCta: string
     testerSubject: string
     testerBody: string
@@ -145,6 +147,8 @@ const it: AibCopy = {
     lead: 'La fotocamera che scrive su ogni foto dove e quando è stata scattata.',
     status:
       'Disponibile per iPhone su App Store. Presto su Android. Non sostituisce la chiamata al 112.',
+    appStoreCta: 'Scarica da App Store',
+    appStoreUrl: 'https://apps.apple.com/it/app/aib-camera/id6824997033',
     testerCta: 'Prova la versione Android',
     testerSubject: 'Test di AIB Camera per Android',
     testerBody:
@@ -411,6 +415,8 @@ const en: AibCopy = {
     lead: 'The camera that writes where and when on every photo.',
     status:
       'Available for iPhone on the App Store. Coming soon to Android. It does not replace calling 112.',
+    appStoreCta: 'Download on the App Store',
+    appStoreUrl: 'https://apps.apple.com/app/id6824997033',
     testerCta: 'Try the Android version',
     testerSubject: 'AIB Camera testing on Android',
     testerBody:
