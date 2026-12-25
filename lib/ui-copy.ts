@@ -196,7 +196,7 @@ const it: UiCopy = {
   hub: {
     metaTitle: 'OpenAIB: app indipendenti per l’antincendio boschivo',
     metaDescription:
-      'AIB Camera imprime data, ora e coordinate GPS sulle foto. AIB SITAC è una mappa tattica condivisa, in versione di prova. Non ufficiali, utilizzabili senza account.',
+      'AIB Camera imprime data, ora e coordinate GPS sulle foto. AIB SITAC è una mappa tattica condivisa, in versione di prova. Strumenti non ufficiali.',
     title: 'Fotografa il punto.\nCondividi la mappa.',
     description:
       'Due strumenti indipendenti per l’antincendio boschivo: una fotocamera che timbra posizione e ora, una mappa tattica da aggiornare insieme.',
@@ -219,7 +219,7 @@ const it: UiCopy = {
       },
       {
         title: 'Si aprono e basta',
-        body: 'Nessun account obbligatorio. Le foto di Camera restano sul telefono; le mappe di SITAC stanno online, con una password se la vuoi.',
+        body: 'Camera funziona senza account e le foto restano sul telefono. Le mappe di SITAC stanno online, con una password se la vuoi: l’account serve solo per crearle.',
       },
       {
         title: 'Dicono cosa fanno',
@@ -333,7 +333,7 @@ const en: UiCopy = {
   hub: {
     metaTitle: 'OpenAIB: independent apps for wildfire response',
     metaDescription:
-      'AIB Camera stamps date, time and GPS coordinates on photos. AIB SITAC is a shared tactical map, in testing. Unofficial, no account needed.',
+      'AIB Camera stamps date, time and GPS coordinates on photos. AIB SITAC is a shared tactical map, in testing. Unofficial tools.',
     title: 'Capture the point.\nShare the map.',
     description:
       'Two independent tools for wildfire response: a camera that stamps place and time, and a tactical map you update together.',
@@ -356,7 +356,7 @@ const en: UiCopy = {
       },
       {
         title: 'Open and go',
-        body: 'No account required. Camera photos stay on your phone; SITAC maps are online, with a password if you want one.',
+        body: 'Camera needs no account and photos stay on your phone. SITAC maps are online, with a password if you want one: you only need an account to create them.',
       },
       {
         title: 'Clear about what they do',

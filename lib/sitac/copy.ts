@@ -81,13 +81,13 @@ const it = {
   home: {
     metaTitle: 'AIB SITAC: mappa tattica condivisa per incendi boschivi',
     description:
-      'Disegna simboli, aree e frecce su una mappa condivisa e ripercorri l’intervento. Dal browser, anche senza account. Versione di prova, non per emergenze reali.',
+      'Disegna simboli, aree e frecce su una mappa condivisa e ripercorri l’intervento. Dal browser, senza installare nulla. Versione di prova, non per emergenze reali.',
     lead: 'La situazione tattica (SITAC) di un incendio boschivo, disegnata insieme su una mappa.',
     status: 'Versione di prova: non usarla per gestire emergenze reali.',
     intro1:
       'Disegna simboli, aree e frecce su una mappa condivisa. Ogni segno ha un orario, così puoi ripercorrere come si è evoluto l’intervento.',
     intro2:
-      'Chiunque può provarla dal browser, su telefono e computer. L’account è facoltativo: senza, gli interventi durano 7 giorni; con un account li conservi.',
+      'Chiunque può provarla dal browser, su telefono e computer. Per creare un intervento serve un account; per collaborare basta il link.',
     symbolsTitle: 'Una legenda per tutti',
     symbolsLead:
       'Dieci simboli tattici, più frecce, forme e testo libero. Toccane uno per vedere cosa significa e come appare sulla mappa.',
@@ -136,18 +136,18 @@ const it = {
       {
         title: '1. Crea o apri un intervento',
         paragraphs: [
-          'Dalla home puoi creare un **Nuovo intervento** (titolo e password opzionale, minimo 4 caratteri se la imposti) oppure aprirne uno dall’elenco **Interventi**, con ricerca per titolo. L’elenco è pubblico: senza password, chiunque può aprire l’intervento e modificare la mappa.',
+          'La home è l’elenco **Interventi**, con ricerca per titolo: aprine uno oppure premi **Nuovo intervento**, accedi se non l’hai già fatto e scegli titolo e password (opzionale, minimo 4 caratteri). L’elenco è pubblico: senza password, chiunque può aprire l’intervento e modificare la mappa.',
           'In creazione, se il browser lo consente, la mappa può centrarsi sulla tua posizione; altrimenti usa il centro predefinito. Se l’intervento ha già dei segni, all’apertura la mappa li inquadra tutti.',
-          'Senza account, l’intervento viene eliminato dopo 7 giorni, o dopo 24 ore se non ha segni. Con un account non scade. Ogni intervento può contenere fino a 2.000 modifiche.',
-          'L’account si crea da **Accedi** con email e password. In **I miei interventi** trovi quelli creati con l’account e puoi rinominarli, cambiarne la password o eliminarli; in **Impostazioni** cambi nome e password o elimini l’account. Se hai creato un intervento senza account, accedi dallo stesso browser e scegli **Salva nel mio account** nelle impostazioni dell’intervento, prima che scada. Per una password dimenticata scrivi a stefano@smnl.dev.',
+          'Gli interventi non scadono. Ogni intervento può contenere fino a 2.000 modifiche.',
+          'L’account si crea da **Accedi** con nome completo, email e password. In **I miei interventi** trovi quelli che hai creato e puoi rinominarli, cambiarne la password o eliminarli; in **Impostazioni** cambi nome e password o elimini l’account. Se in passato hai creato un intervento senza account, aprilo dallo stesso browser e scegli **Salva nel mio account** nelle sue impostazioni. Per una password dimenticata scrivi a stefano@smnl.dev.',
           'Apri la stanza dal link o dall’elenco. Se è protetta, vedi la mappa (basemap) con un dialogo password obbligatorio: finché non sblocchi non partono richieste di dettaglio/eventi e gli strumenti restano disattivati. Dopo lo sblocco la password resta in sessionStorage del browser per quella stanza (si chiude con la sessione).',
         ],
       },
       {
-        title: '2. Profilo (nome visualizzato)',
+        title: '2. Il tuo nome',
         paragraphs: [
-          'In home: profilo nel pannello scuro, accanto a Informazioni e al controllo tema. Nella mappa: in fondo alla sidebar, profilo a sinistra e icona tema a destra.',
-          'Imposta un nome (es. Sala / Caposquadra); è obbligatorio prima di aggiungere, spostare, modificare o rimuovere segni. Il nome resta in localStorage; quando disegni, sposti, modifichi o elimini un segno viene copiato sull’evento e compare nella timeline. Con un account, il nome completo scelto nelle impostazioni viene usato come nome.',
+          'Ogni segno porta il nome di chi lo ha aggiunto, visibile nella timeline. Con un account è sempre il nome completo, che cambi in **Impostazioni**.',
+          'Senza account puoi collaborare lo stesso: al primo segno ti viene chiesto un nome (es. Sala / Caposquadra), che resta salvato nel browser. Lo cambi da **Il tuo nome**, in fondo alla barra laterale della mappa.',
         ],
       },
       {
@@ -155,7 +155,7 @@ const it = {
         paragraphs: [
           'Nella vista mappa non ci sono navbar/footer del sito. Su desktop: sidebar a sinistra e mappa a destra. Su telefono: mappa a tutto schermo e menu (☰) in alto a sinistra che apre la stessa sidebar a cassetto; scegliendo uno strumento il menu si chiude.',
           'Nella sidebar: logo (torna alla home), titolo intervento (lucchetto se protetto), poi «Cursore» e simboli (Freccia / Forma / Testo e tattici non ufficiali). In modalità cursore, tocca un segno per selezionarlo: un bordo bianco lo evidenzia. Il tocco sul vuoto deseleziona.',
-          'Sotto: impostazioni, «Esporta», «Informazioni» (su aib.smnl.dev/sitac). In fondo: profilo e icona tema. Rinomina/password solo in «Ora»; se l’intervento appartiene a un account, solo da quell’account; altrimenti, se non ha una password, solo dal browser che lo ha creato.',
+          'Sotto: impostazioni, «Esporta», «Informazioni» (su aib.smnl.dev/sitac). In fondo: il tuo nome e l’icona tema. Rinomina/password solo in «Ora» e solo dall’account che ha creato l’intervento.',
         ],
       },
       {
@@ -203,11 +203,11 @@ const it = {
       'Metadati dell’intervento e lo storico eventi (segni) sono salvati nel database PostgreSQL del prodotto quando crei o apri una stanza.',
       'L’elenco interventi in home (e l’API di elenco) è pubblico: per ogni stanza compaiono titolo, data di creazione (Europe/Rome), eventuale creatore e se è protetta da password; centro mappa e zoom delle stanze protette non sono esposti nell’elenco. Aprire o vedere i segni resta vincolato al link e, se impostata, alla password.',
       'Per evitare abusi, l’API tiene in memoria gli indirizzi IP dei visitatori per circa un giorno, per contare le richieste; non vengono salvati nel database.',
-      'Gli interventi creati senza account vengono eliminati dopo 7 giorni, o dopo 24 ore se non hanno segni. Quelli di un account restano finché non elimini l’intervento o l’account.',
-      'L’account è facoltativo. Se lo crei, salviamo email, nome completo (se lo imposti), hash della password, date di creazione e ultimo accesso. L’email non è pubblica e non viene usata per inviare messaggi; chi gestisce il servizio può vedere email, nome e interventi degli account.',
+      'Gli interventi non scadono: restano finché non vengono eliminati l’intervento o il suo account.',
+      'Per creare un intervento serve un account; per aprirne uno e disegnare no. Dell’account salviamo nome completo, email, hash della password, date di creazione e ultimo accesso. Il nome completo è pubblico: compare sugli interventi che crei e sui segni che aggiungi. L’email non è pubblica e non viene usata per inviare messaggi; chi gestisce il servizio può vedere email, nome e interventi degli account.',
       'Puoi eliminare l’account dalle impostazioni: vengono eliminati anche tutti i suoi interventi. I segni che hai aggiunto a interventi di altri restano, con il nome che avevi.',
       'L’app non include SDK di analytics di default.',
-      'Il nome visualizzato (profilo in home o in mappa) resta in localStorage del browser; alla creazione di un intervento può essere salvato come creatore (createdBy), e quando aggiungi, sposti, modifichi o rimuovi un segno viene copiato sull’evento come actorLabel.',
+      'Senza account, il nome che scrivi sulla mappa resta in localStorage del browser. Quando aggiungi, sposti, modifichi o rimuovi un segno, quel nome, o il nome completo dell’account, viene copiato sull’evento (actorLabel).',
       'La preferenza di tema (sistema / chiaro / scuro) resta in localStorage se la cambi dal predefinito (sistema).',
       'Le tile della mappa arrivano da server HOT OSM / openstreetmap.fr, che possono vedere IP e coordinate delle tile richieste.',
       'Guida, Privacy e Termini dall’app si aprono sul sito aib.smnl.dev/sitac (niente copie in-app).',
@@ -238,19 +238,19 @@ const it = {
         why: 'SITAC collaborativa e timeline',
       },
       {
-        data: 'Nome visualizzato (profilo locale)',
+        data: 'Nome scritto sulla mappa da chi non ha un account',
         where: 'localStorage del browser',
-        why: 'Creatore su nuovi interventi + etichetta sugli eventi',
+        why: 'Etichetta sui segni',
       },
       {
-        data: 'Chiave di chi crea l’intervento (casuale; nel database c’è solo l’hash)',
+        data: 'Chiave dei vecchi interventi creati senza account (casuale; nel database c’è solo l’hash)',
         where: 'localStorage del browser',
-        why: 'Permettere a chi lo ha creato di rinominare un intervento aperto o impostare la password',
+        why: 'Permettere a chi li ha creati di salvarli in un account',
       },
       {
-        data: 'Account facoltativo: email, nome completo, hash della password, date di creazione e ultimo accesso',
+        data: 'Account: nome completo, email, hash della password, date di creazione e ultimo accesso',
         where: 'Database',
-        why: 'Accedere e conservare i propri interventi',
+        why: 'Accedere, gestire i propri interventi e firmare i segni',
       },
       {
         data: 'Cookie di sessione (solo tecnico, dura 30 giorni; nel database c’è solo l’hash)',
@@ -280,10 +280,10 @@ const it = {
     ],
     accessTitle: 'Accesso e password',
     access: [
-      'Stanze aperte (senza password): chiunque può trovarle nell’elenco in home, vedere e modificare la mappa; solo l’account che le ha create, o il browser se sono state create senza account, può rinominarle o impostare una password; aggiornamenti live via Server-Sent Events. Se viene aggiunta una password, le connessioni live aperte vengono chiuse e serve sbloccare di nuovo.',
+      'Stanze aperte (senza password): chiunque può trovarle nell’elenco in home, vedere e modificare la mappa; solo l’account che le ha create può rinominarle o impostare una password; aggiornamenti live via Server-Sent Events. Se viene aggiunta una password, le connessioni live aperte vengono chiuse e serve sbloccare di nuovo.',
       'Stanze protette: l’UI chiede solo se la stanza è protetta (stesso flag dell’elenco home), poi mostra la shell mappa con dialogo password obbligatorio e non fa altre richieste (dettaglio, eventi, SSE) finché non sblocchi; ogni lettura/scrittura richiede la password solo come header HTTP X-Passphrase (mai nell’URL). L’API conserva un hash scrypt salato e limita i tentativi errati. Cambiare o togliere la password disconnette gli ascoltatori live di quella stanza.',
       'Dopo lo sblocco, la password resta in sessionStorage del browser per quella stanza (si chiude con la sessione); non viene messa nell’URL.',
-      'Il nome profilo resta in localStorage; alla creazione può diventare createdBy, sugli eventi compare come actorLabel. La preferenza tema resta in localStorage (chiave aib-sitac-theme) se impostata.',
+      'Il nome scritto da chi non ha un account resta in localStorage; sugli eventi compare come actorLabel. La preferenza tema resta in localStorage (chiave aib-sitac-theme) se impostata.',
     ],
     shareTitle: 'Condivisioni ed export',
     shareBody:
@@ -304,7 +304,7 @@ const it = {
       'Non presentarlo (né le mappe) come prodotto ufficiale di autorità pubbliche.',
       `Il <a href="${products.sitac.repo}" class="aib-link">codice</a> è pubblico per trasparenza, ma <a href="${products.sitac.repo}/blob/main/LICENSE" class="aib-link">tutti i diritti sono riservati</a>: codice, nome e asset di brand non possono essere riutilizzati senza autorizzazione scritta.`,
       'Il servizio può cambiare, interrompersi o essere ritirato senza preavviso.',
-      'Gli interventi creati senza account vengono eliminati dopo 7 giorni, o dopo 24 ore se non hanno segni. Interventi e account usati per abusi possono essere eliminati senza preavviso e la creazione è soggetta a limiti.',
+      'Per creare un intervento serve un account: conserva bene la password. Interventi e account usati per abusi possono essere eliminati senza preavviso e la creazione è soggetta a limiti.',
       'Non abusare dell’API (scraping automatico, spam di stanze, tentativi di forzare la password).',
     ],
     contactTitle: 'Contatto',
@@ -391,13 +391,13 @@ const en = {
   home: {
     metaTitle: 'AIB SITAC: shared tactical map for wildfires',
     description:
-      'Draw symbols, areas and arrows on a shared map and replay the incident. In the browser, with or without an account. Test version, not for real emergencies.',
+      'Draw symbols, areas and arrows on a shared map and replay the incident. In the browser, with nothing to install. Test version, not for real emergencies.',
     lead: 'The tactical situation (SITAC) of a wildfire, drawn together on one map.',
     status: 'Test version: do not use it to manage real emergencies.',
     intro1:
       'Draw symbols, areas and arrows on a shared map. Every mark has a time, so you can replay how the incident evolved.',
     intro2:
-      'Anyone can try it in the browser, on phones and computers. An account is optional: without one, incidents last 7 days; with one, you keep them.',
+      'Anyone can try it in the browser, on phones and computers. Creating an incident requires an account; collaborating only needs the link.',
     symbolsTitle: 'One legend for everyone',
     symbolsLead:
       'Ten tactical symbols, plus arrows, shapes and free text. Tap one to see what it means and how it looks on the map.',
@@ -446,18 +446,18 @@ const en = {
       {
         title: '1. Create or open an incident',
         paragraphs: [
-          'From home you can create a **new incident** (title and optional password, minimum 4 characters if you set one) or open one from the **incident list**, searchable by title. The list is public: without a password, anyone can open the incident and edit the map.',
+          'Home is the **incident list** (**Interventi**), searchable by title: open one, or press **Nuovo intervento** (new incident), sign in if you have not already, and choose a title and an optional password (minimum 4 characters). The list is public: without a password, anyone can open the incident and edit the map.',
           'When creating, if the browser allows it, the map may center on your location; otherwise it uses the default center. If the incident already has marks, the map opens framed on all of them.',
-          'Without an account, an incident is deleted after 7 days, or after 24 hours if it has no marks. With an account it does not expire. Each incident can hold up to 2,000 changes.',
-          'Create an account from **Accedi** (sign in) with an email and password. **I miei interventi** (my incidents) lists the ones created with your account, where you can rename them, change their password or delete them; in **Impostazioni** (settings) you change your name and password or delete the account. If you created an incident without an account, sign in from the same browser and choose **Salva nel mio account** (save to my account) in the incident settings before it expires. If you forget your password, write to stefano@smnl.dev.',
+          'Incidents do not expire. Each incident can hold up to 2,000 changes.',
+          'Create an account from **Accedi** (sign in) with your full name, an email and a password. **I miei interventi** (my incidents) lists the ones you created, where you can rename them, change their password or delete them; in **Impostazioni** (settings) you change your name and password or delete the account. If you created an incident without an account in the past, open it from the same browser and choose **Salva nel mio account** (save to my account) in its settings. If you forget your password, write to stefano@smnl.dev.',
           'Open the room from the link or the list. If it is protected, you see the map (basemap) with a required password dialog: until you unlock, detail/event requests do not run and tools stay disabled. After unlock, the password stays in the browser’s sessionStorage for that room (cleared when the session ends).',
         ],
       },
       {
-        title: '2. Profile (display name)',
+        title: '2. Your name',
         paragraphs: [
-          'On home: profile in the dark panel, next to Information and the theme control. In the map: at the bottom of the sidebar, profile on the left and theme icon on the right.',
-          'Set a name (e.g. Dispatch / Crew lead); it is required before you add, move, edit, or remove marks. The name stays in localStorage; when you draw, move, edit, or delete a mark it is copied onto the event and shown on the timeline. With an account, the full name from your settings is used.',
+          'Every mark carries the name of whoever added it, shown on the timeline. With an account it is always your full name, which you change in **Impostazioni** (settings).',
+          'You can collaborate without an account too: at your first mark you are asked for a name (e.g. Dispatch / Crew lead), which stays saved in the browser. Change it from **Il tuo nome** (your name), at the bottom of the map sidebar.',
         ],
       },
       {
@@ -465,7 +465,7 @@ const en = {
         paragraphs: [
           'In map view there is no site navbar/footer. On desktop: sidebar on the left and map on the right. On phone: full-screen map and a menu (☰) top left that opens the same drawer sidebar; choosing a tool closes the menu.',
           'In the sidebar: logo (back to home), incident title (lock if protected), then “Cursor” and symbols (Arrow / Shape / Text and unofficial tactical icons). In cursor mode, tap a mark to select it: a white outline highlights it. Tap empty space to deselect.',
-          'Below: settings, “Export”, “Information” (on aib.smnl.dev/sitac). At the bottom: profile and theme icon. Rename/password only in “Now”; if the incident belongs to an account, only from that account; otherwise, if it has no password, only from the browser that created it.',
+          'Below: settings, “Export”, “Information” (on aib.smnl.dev/sitac). At the bottom: your name and the theme icon. Rename/password only in “Now” and only from the account that created the incident.',
         ],
       },
       {
@@ -513,11 +513,11 @@ const en = {
       'Incident metadata and event history (marks) are stored in the product PostgreSQL database when you create or open a room.',
       'The incident list on home (and the list API) is public: for each room you see title, creation date (Europe/Rome), optional creator, and whether it is password-protected; map center and zoom for protected rooms are not exposed in the list. Opening or viewing marks still requires the link and, if set, the password.',
       'To prevent abuse, the API keeps visitors’ IP addresses in memory for about a day to count requests; they are not saved in the database.',
-      'Incidents created without an account are deleted after 7 days, or after 24 hours if they have no marks. Those of an account stay until you delete the incident or the account.',
-      'An account is optional. If you create one, we store your email, full name (if you set it), password hash, and creation and last sign-in dates. The email is not public and is not used to send messages; the service operator can see the email, name and incidents of accounts.',
+      'Incidents do not expire: they stay until the incident or its account is deleted.',
+      'Creating an incident requires an account; opening one and drawing does not. For an account we store your full name, email, password hash, and creation and last sign-in dates. Your full name is public: it appears on the incidents you create and the marks you add. The email is not public and is not used to send messages; the service operator can see the email, name and incidents of accounts.',
       'You can delete the account from its settings: all its incidents are deleted too. Marks you added to other people’s incidents stay, with the name you had.',
       'The app includes no analytics SDK by default.',
-      'The display name (profile on home or in the map) stays in the browser’s localStorage; when creating an incident it may be saved as creator (createdBy), and when you add, move, edit, or remove a mark it is copied onto the event as actorLabel.',
+      'Without an account, the name you type on the map stays in the browser’s localStorage. When you add, move, edit, or remove a mark, that name, or your account’s full name, is copied onto the event (actorLabel).',
       'Theme preference (system / light / dark) stays in localStorage if you change it from the default (system).',
       'Map tiles come from HOT OSM / openstreetmap.fr servers, which may see your IP and the coordinates of requested tiles.',
       'Guide, Privacy, and Terms from the app open on aib.smnl.dev/sitac (no in-app copies).',
@@ -548,19 +548,19 @@ const en = {
         why: 'Collaborative SITAC and timeline',
       },
       {
-        data: 'Display name (local profile)',
+        data: 'Name typed on the map by people without an account',
         where: 'Browser localStorage',
-        why: 'Creator on new incidents + label on events',
+        why: 'Label on their marks',
       },
       {
-        data: 'Incident creator key (random; only its hash is in the database)',
+        data: 'Key of older incidents created without an account (random; only its hash is in the database)',
         where: 'Browser localStorage',
-        why: 'Let the creator rename an open incident or set its password',
+        why: 'Let their creator save them to an account',
       },
       {
-        data: 'Optional account: email, full name, password hash, creation and last sign-in dates',
+        data: 'Account: full name, email, password hash, creation and last sign-in dates',
         where: 'Database',
-        why: 'Sign in and keep your own incidents',
+        why: 'Sign in, manage your incidents and sign your marks',
       },
       {
         data: 'Session cookie (strictly technical, lasts 30 days; only its hash is in the database)',
@@ -590,10 +590,10 @@ const en = {
     ],
     accessTitle: 'Access and password',
     access: [
-      'Open rooms (no password): anyone can find them in the home list, view and edit the map; only the account that created them, or the browser if they were created without one, can rename them or set a password; live updates via Server-Sent Events. If a password is added, open live connections are closed and you must unlock again.',
+      'Open rooms (no password): anyone can find them in the home list, view and edit the map; only the account that created them can rename them or set a password; live updates via Server-Sent Events. If a password is added, open live connections are closed and you must unlock again.',
       'Protected rooms: the UI only checks whether the room is protected (same flag as the home list), then shows the map shell with a required password dialog and makes no other requests (detail, events, SSE) until you unlock; every read/write sends the password only as the HTTP X-Passphrase header (never in the URL). The API stores a salted scrypt hash and limits failed attempts. Changing or removing the password disconnects live listeners for that room.',
       'After unlock, the password stays in the browser’s sessionStorage for that room (cleared when the session ends); it is not put in the URL.',
-      'The profile name stays in localStorage; on creation it may become createdBy, on events it appears as actorLabel. Theme preference stays in localStorage (key aib-sitac-theme) if set.',
+      'The name typed by people without an account stays in localStorage; on events it appears as actorLabel. Theme preference stays in localStorage (key aib-sitac-theme) if set.',
     ],
     shareTitle: 'Sharing and export',
     shareBody:
@@ -614,7 +614,7 @@ const en = {
       'Do not present it (or the maps) as an official product of public authorities.',
       `The <a href="${products.sitac.repo}" class="aib-link">code</a> is public for transparency, but <a href="${products.sitac.repo}/blob/main/LICENSE" class="aib-link">all rights are reserved</a>: the code, name, and brand assets may not be reused without written permission.`,
       'The service may change, stop, or be withdrawn without notice.',
-      'Incidents created without an account are deleted after 7 days, or after 24 hours if they have no marks. Incidents and accounts used for abuse may be deleted without notice, and creation limits apply.',
+      'Creating an incident requires an account; keep its password safe. Incidents and accounts used for abuse may be deleted without notice, and creation limits apply.',
       'Do not abuse the API (automated scraping, room spam, password-guessing attempts).',
     ],
     contactTitle: 'Contact',
