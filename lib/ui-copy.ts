@@ -196,7 +196,7 @@ const it: UiCopy = {
   hub: {
     metaTitle: 'OpenAIB: app indipendenti per l’antincendio boschivo',
     metaDescription:
-      'AIB Camera imprime data, ora e coordinate GPS sulle foto. AIB SITAC è una mappa tattica condivisa, in versione di prova. Non ufficiali, senza account.',
+      'AIB Camera imprime data, ora e coordinate GPS sulle foto. AIB SITAC è una mappa tattica condivisa, in versione di prova. Non ufficiali, utilizzabili senza account.',
     title: 'Fotografa il punto.\nCondividi la mappa.',
     description:
       'Due strumenti indipendenti per l’antincendio boschivo: una fotocamera che timbra posizione e ora, una mappa tattica da aggiornare insieme.',
@@ -219,7 +219,7 @@ const it: UiCopy = {
       },
       {
         title: 'Si aprono e basta',
-        body: 'Nessun account. Le foto di Camera restano sul telefono; le mappe di SITAC stanno online, con una password se la vuoi.',
+        body: 'Nessun account obbligatorio. Le foto di Camera restano sul telefono; le mappe di SITAC stanno online, con una password se la vuoi.',
       },
       {
         title: 'Dicono cosa fanno',
@@ -356,7 +356,7 @@ const en: UiCopy = {
       },
       {
         title: 'Open and go',
-        body: 'No account. Camera photos stay on your phone; SITAC maps are online, with a password if you want one.',
+        body: 'No account required. Camera photos stay on your phone; SITAC maps are online, with a password if you want one.',
       },
       {
         title: 'Clear about what they do',
