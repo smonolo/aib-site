@@ -36,6 +36,10 @@ export function SitacPrivacyPage({ locale }: { locale: AibLocale }) {
 
       <div className="space-y-4">
         <p className={bodyClass}>{copy.privacy.intro}</p>
+        <p
+          className={bodyClass}
+          dangerouslySetInnerHTML={{ __html: copy.privacy.sourceBodyHtml }}
+        />
         <SitePrivacyNote locale={locale} />
       </div>
 

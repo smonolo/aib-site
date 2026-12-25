@@ -1,4 +1,5 @@
 import type { AibLocale } from '@/lib/locale'
+import { products } from '@/lib/site'
 
 type Feature = { title: string; body: string }
 type DataRow = { data: string; where: string; why: string }
@@ -126,7 +127,7 @@ export type AibCopy = {
     privacyTitle: string
     privacyBodyHtml: string
     ipTitle: string
-    ipBody: string
+    ipBodyHtml: string
     updatesTitle: string
     updatesBody: string
     contactsTitle: string
@@ -338,8 +339,7 @@ const it: AibCopy = {
     exifTitle: 'Metadati EXIF',
     exifBodyHtml:
       'Dopo il timbro visivo sulle foto l’app prova a scrivere tag EXIF standard sul JPEG salvato (ad esempio <code data-aib="code">Software</code>, <code data-aib="code">Artist</code>, <code data-aib="code">ImageUniqueID</code>, campi GPS e un <code data-aib="code">UserComment</code> JSON). Se la build del dispositivo non può scrivere EXIF, la foto resta salvata con il timbro visivo e la voce nel registro scatti. Se anche il compositing del timbro fallisce, resta comunque il JPEG non timbrato nella galleria in-app.',
-    noBackendHtml:
-      'Lo sviluppatore <strong>non</strong> gestisce un backend che riceve foto, posizione, impostazioni, ID di scatto o ID installazione.',
+    noBackendHtml: `Lo sviluppatore <strong>non</strong> gestisce un backend che riceve foto, posizione, impostazioni, ID di scatto o ID installazione. Puoi controllare come l’app tratta i dati nel <a href="${products.camera.repo}" class="aib-link">codice sorgente</a>, che è pubblico.`,
     permissionsTitle: 'Permessi',
     permissions: [
       '<strong>Fotocamera</strong>: necessaria per scattare foto.',
@@ -399,8 +399,7 @@ const it: AibCopy = {
     privacyBodyHtml:
       'Il trattamento dei dati sull’app è descritto nell’ <a data-aib="privacy">informativa privacy</a>. In sintesi: elaborazione prevalentemente sul dispositivo, senza account né sincronizzazione cloud gestita dallo sviluppatore.',
     ipTitle: 'Proprietà intellettuale',
-    ipBody:
-      'L’app, il nome «AIB Camera» come usato qui e i materiali del sito correlati appartengono allo sviluppatore, fatti salvi componenti di terzi (librerie open source, font, ecc.) con le rispettive licenze. Non è concessa alcuna licenza a marchi o segni di istituzioni pubbliche. Il codice sorgente è pubblico per trasparenza, ma tutti i diritti sono riservati: non puoi copiarlo, modificarlo, ripubblicarlo o riutilizzarlo senza autorizzazione scritta. Lo stesso vale per il nome «AIB Camera», le icone e gli altri asset di brand.',
+    ipBodyHtml: `L’app, il nome «AIB Camera» come usato qui e i materiali del sito correlati appartengono allo sviluppatore, fatti salvi componenti di terzi (librerie open source, font, ecc.) con le rispettive licenze. Non è concessa alcuna licenza a marchi o segni di istituzioni pubbliche. Il <a href="${products.camera.repo}" class="aib-link">codice sorgente</a> è pubblico per trasparenza, ma <a href="${products.camera.repo}/blob/main/LICENSE" class="aib-link">tutti i diritti sono riservati</a>: non puoi copiarlo, modificarlo, ripubblicarlo o riutilizzarlo senza autorizzazione scritta. Lo stesso vale per il nome «AIB Camera», le icone e gli altri asset di brand.`,
     updatesTitle: 'Aggiornamenti',
     updatesBody:
       'L’app e questi termini possono cambiare. La data di «Ultimo aggiornamento» verrà rivista in caso di modifiche sostanziali. Continuare a usare l’app dopo un aggiornamento implica l’accettazione dei termini rivisti.',
@@ -612,8 +611,7 @@ const en: AibCopy = {
     exifTitle: 'EXIF metadata',
     exifBodyHtml:
       'After the visual stamp on photos, the app tries to write standard EXIF tags on the saved JPEG (for example <code data-aib="code">Software</code>, <code data-aib="code">Artist</code>, <code data-aib="code">ImageUniqueID</code>, GPS fields, and a JSON <code data-aib="code">UserComment</code>). If the device build cannot write EXIF, the photo remains saved with the visual stamp and the capture-log entry. If stamp compositing also fails, the unstamped JPEG still remains in the in-app gallery.',
-    noBackendHtml:
-      'The developer does <strong>not</strong> run a backend that receives photos, location, settings, capture IDs, or install IDs.',
+    noBackendHtml: `The developer does <strong>not</strong> run a backend that receives photos, location, settings, capture IDs, or install IDs. You can check how the app handles data in the <a href="${products.camera.repo}" class="aib-link">source code</a>, which is public.`,
     permissionsTitle: 'Permissions',
     permissions: [
       '<strong>Camera</strong>: required to take photos.',
@@ -673,8 +671,7 @@ const en: AibCopy = {
     privacyBodyHtml:
       'How the app handles data is described in the <a data-aib="privacy">privacy policy</a>. In short: mostly on-device processing, with no account or developer-managed cloud sync.',
     ipTitle: 'Intellectual property',
-    ipBody:
-      'The app, the name “AIB Camera” as used here, and related site materials belong to the developer, subject to third-party components (open-source libraries, fonts, etc.) under their licenses. No license is granted to trademarks or marks of public institutions. The source code is public for transparency, but all rights are reserved: you may not copy, modify, republish, or reuse it without written permission. The same applies to the “AIB Camera” name, icons, and other brand assets.',
+    ipBodyHtml: `The app, the name “AIB Camera” as used here, and related site materials belong to the developer, subject to third-party components (open-source libraries, fonts, etc.) under their licenses. No license is granted to trademarks or marks of public institutions. The <a href="${products.camera.repo}" class="aib-link">source code</a> is public for transparency, but <a href="${products.camera.repo}/blob/main/LICENSE" class="aib-link">all rights are reserved</a>: you may not copy, modify, republish, or reuse it without written permission. The same applies to the “AIB Camera” name, icons, and other brand assets.`,
     updatesTitle: 'Updates',
     updatesBody:
       'The app and these terms may change. The “Last updated” date will be revised for material changes. Continuing to use the app after an update means you accept the revised terms.',

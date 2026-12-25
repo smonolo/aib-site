@@ -1,4 +1,5 @@
 import type { AibLocale } from '@/lib/locale'
+import { products } from '@/lib/site'
 
 const it = {
   nav: {
@@ -196,6 +197,7 @@ const it = {
     updated: 'Ultimo aggiornamento: 25 dicembre 2026',
     intro:
       'AIB SITAC è uno strumento per mappe di situazione tattica su incendi boschivi: stanze condivise, segni con timestamp e timeline.',
+    sourceBodyHtml: `Puoi controllare come l’app tratta i dati nel <a href="${products.sitac.repo}" class="aib-link">codice sorgente</a>, che è pubblico.`,
     summaryTitle: 'In sintesi',
     summary: [
       'Metadati dell’intervento e lo storico eventi (segni) sono salvati nel database PostgreSQL del prodotto quando crei o apri una stanza.',
@@ -289,7 +291,7 @@ const it = {
       'È una versione di prova: non usarla per gestire emergenze reali. In caso di emergenza chiama il 112.',
       'I segni possono essere stimati, incompleti o non aggiornati.',
       'Non presentarlo (né le mappe) come prodotto ufficiale di autorità pubbliche.',
-      'Il codice è pubblico per trasparenza, ma tutti i diritti sono riservati: codice, nome e asset di brand non possono essere riutilizzati senza autorizzazione scritta.',
+      `Il <a href="${products.sitac.repo}" class="aib-link">codice</a> è pubblico per trasparenza, ma <a href="${products.sitac.repo}/blob/main/LICENSE" class="aib-link">tutti i diritti sono riservati</a>: codice, nome e asset di brand non possono essere riutilizzati senza autorizzazione scritta.`,
       'Il servizio può cambiare, interrompersi o essere ritirato senza preavviso.',
       'Gli interventi in cui non è mai stato messo un segno vengono eliminati dopo 24 ore. Quelli usati per abusi possono essere eliminati senza preavviso e la creazione è soggetta a limiti.',
       'Non abusare dell’API (scraping automatico, spam di stanze, tentativi di forzare la password).',
@@ -494,6 +496,7 @@ const en = {
     updated: 'Last updated: 25 December 2026',
     intro:
       'AIB SITAC is a tool for tactical situation maps on wildfires: shared rooms, timestamped marks, and a timeline.',
+    sourceBodyHtml: `You can check how the app handles data in the <a href="${products.sitac.repo}" class="aib-link">source code</a>, which is public.`,
     summaryTitle: 'In brief',
     summary: [
       'Incident metadata and event history (marks) are stored in the product PostgreSQL database when you create or open a room.',
@@ -587,7 +590,7 @@ const en = {
       'This is a test version: do not use it to manage real emergencies. In an emergency, call 112.',
       'Marks may be estimated, incomplete, or out of date.',
       'Do not present it (or the maps) as an official product of public authorities.',
-      'The code is public for transparency, but all rights are reserved: the code, name, and brand assets may not be reused without written permission.',
+      `The <a href="${products.sitac.repo}" class="aib-link">code</a> is public for transparency, but <a href="${products.sitac.repo}/blob/main/LICENSE" class="aib-link">all rights are reserved</a>: the code, name, and brand assets may not be reused without written permission.`,
       'The service may change, stop, or be withdrawn without notice.',
       'Incidents that never had a mark are deleted after 24 hours. Those used for abuse may be deleted without notice, and creation limits apply.',
       'Do not abuse the API (automated scraping, room spam, password-guessing attempts).',

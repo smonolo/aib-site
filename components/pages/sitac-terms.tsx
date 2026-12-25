@@ -36,7 +36,7 @@ export function SitacTermsPage({ locale }: { locale: AibLocale }) {
 
       <ul className={listClass}>
         {copy.terms.items.map((item, i) => (
-          <li key={i}>{item}</li>
+          <li key={i} dangerouslySetInnerHTML={{ __html: item }} />
         ))}
       </ul>
 

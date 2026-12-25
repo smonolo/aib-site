@@ -18,6 +18,8 @@ export type UiCopy = {
   themeDark: string
   footerNav: string
   footerContacts: string
+  footerSource: string
+  footerSiteCommit: string
   footerUnaffiliated: string
   footerAbout: string
   opensInNewTab: string
@@ -116,6 +118,8 @@ const it: UiCopy = {
   themeDark: 'Scuro',
   footerNav: 'Navigazione',
   footerContacts: 'Contatti',
+  footerSource: 'Codice sorgente',
+  footerSiteCommit: 'Sito:',
   footerUnaffiliated: 'Non affiliato a enti pubblici.',
   footerAbout:
     'AIB sta per antincendio boschivo. Strumenti indipendenti per chi lavora sul terreno.',
@@ -215,7 +219,7 @@ const it: UiCopy = {
       },
       {
         title: 'Dicono cosa fanno',
-        body: 'Guide, privacy e termini sono pubblici, scritti per essere letti e aggiornati insieme alle app.',
+        body: 'Guide, privacy e termini sono scritti per essere letti e aggiornati insieme alle app. Anche il codice sorgente è pubblico.',
       },
     ],
     cameraHighlights: [
@@ -249,6 +253,8 @@ const en: UiCopy = {
   themeDark: 'Dark',
   footerNav: 'Navigation',
   footerContacts: 'Contact',
+  footerSource: 'Source code',
+  footerSiteCommit: 'Site:',
   footerUnaffiliated: 'Not affiliated with public agencies.',
   footerAbout:
     'AIB is short for antincendio boschivo, Italian for wildfire fighting. Independent tools for people on the ground.',
@@ -348,7 +354,7 @@ const en: UiCopy = {
       },
       {
         title: 'Clear about what they do',
-        body: 'Guides, privacy and terms are public, written to be read and updated along with the apps.',
+        body: 'Guides, privacy and terms are written to be read and updated along with the apps. The source code is public too.',
       },
     ],
     cameraHighlights: [

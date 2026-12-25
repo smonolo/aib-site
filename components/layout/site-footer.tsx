@@ -22,6 +22,8 @@ const footerLinkClass = cn(
 
 const legalLinkClass = cn(footerLinkClass, 'text-[0.8125rem]')
 
+const siteCommit = process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA
+
 const footerHeadingClass = 'text-[0.9375rem] font-semibold'
 
 export function SiteFooter() {
@@ -90,6 +92,17 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={product.repo}
+                    className={footerLinkClass}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${copy.footerSource}, ${product.name} (${copy.opensInNewTab})`}
+                  >
+                    {copy.footerSource}
+                  </a>
+                </li>
               </ul>
             </div>
           ))}
@@ -138,6 +151,17 @@ export function SiteFooter() {
           <CookieSettingsButton className={legalLinkClass}>
             {copy.consent.settings}
           </CookieSettingsButton>
+          {siteCommit ? (
+            <a
+              href={`${site.credits.repository.href}/commit/${siteCommit}`}
+              className={legalLinkClass}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${copy.footerSiteCommit} ${siteCommit.slice(0, 7)} (${copy.opensInNewTab})`}
+            >
+              {copy.footerSiteCommit} {siteCommit.slice(0, 7)}
+            </a>
+          ) : null}
         </div>
         <p>{copy.footerUnaffiliated}</p>
       </div>

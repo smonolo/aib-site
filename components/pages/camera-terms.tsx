@@ -101,7 +101,10 @@ export function CameraTermsPage({ locale }: { locale: AibLocale }) {
 
       <section className="space-y-3">
         <h2 className={h2Class}>{copy.terms.ipTitle}</h2>
-        <p className={bodyClass}>{copy.terms.ipBody}</p>
+        <p
+          className={bodyClass}
+          dangerouslySetInnerHTML={{ __html: copy.terms.ipBodyHtml }}
+        />
       </section>
 
       <section className="space-y-3">
