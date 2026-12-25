@@ -152,20 +152,20 @@ const it = {
         title: '3. Sidebar: info, segni e azioni',
         paragraphs: [
           'Nella vista mappa non ci sono navbar/footer del sito. Su desktop: sidebar a sinistra e mappa a destra. Su telefono: mappa a tutto schermo e menu (☰) in alto a sinistra che apre la stessa sidebar a cassetto; scegliendo uno strumento il menu si chiude.',
-          'Nella sidebar: logo (torna alla home), titolo intervento (lucchetto se protetto), poi «Cursore» e simboli (Freccia / Forma / Testo e tattici non ufficiali). In modalità cursore, tocca un segno per selezionarlo; il tocco sul vuoto deseleziona.',
+          'Nella sidebar: logo (torna alla home), titolo intervento (lucchetto se protetto), poi «Cursore» e simboli (Freccia / Forma / Testo e tattici non ufficiali). In modalità cursore, tocca un segno per selezionarlo: un bordo bianco lo evidenzia. Il tocco sul vuoto deseleziona.',
           'Sotto: impostazioni, «Esporta», «Informazioni» (su aib.smnl.dev/sitac). In fondo: profilo e icona tema. Rinomina/password solo in «Ora».',
         ],
       },
       {
         title: '4. Controlli flottanti in basso',
         paragraphs: [
-          'Al centro in basso sulla mappa: nome del tool o del segno selezionato, icona info (apre una finestra con a cosa serve e come si usa), «Termina» / «Annulla» mentre disegni una freccia o una forma, e «Sposta» / «Modifica» / «Elimina» quando hai un segno selezionato («Sposta» = trascina, poi «Termina» per salvare o «Annulla»; «Modifica» = cambia il testo di un’etichetta; «Elimina» con conferma; solo in «Ora», non mentre scrubbi la timeline).',
+          'Al centro in basso sulla mappa: nome del tool o del segno selezionato, icona info (apre una finestra con a cosa serve e come si usa), «Termina» / «Annulla» mentre disegni una freccia o una forma, e «Sposta» / «Modifica» / «Elimina» quando hai un segno selezionato («Sposta» = trascina, poi «Termina» per salvare o «Annulla»; «Modifica» = cambia il testo di un’etichetta; «Elimina» con conferma; non mentre guardi uno step passato). «Termina» si attiva quando i punti bastano e la freccia accanto toglie l’ultimo punto; da tastiera, Esc annulla.',
         ],
       },
       {
         title: '5. Timeline flottante in alto',
         paragraphs: [
-          'In alto sulla mappa (su telefono può andare su due righe): ogni aggiunta, spostamento, modifica testo o rimozione è uno step automatico. Usa lo slider, ← →, o «« / »» per inizio/fine (live). Lo step corrente va in ?step= nell’URL; «Copia link» include lo step se stai scrubbando.',
+          'In alto sulla mappa (su telefono può andare su due righe): ogni aggiunta, spostamento, modifica testo o rimozione è uno step automatico. Usa lo slider, ← →, o «« / »» per inizio/fine (live). Lo step corrente va in ?step= nell’URL; «Copia link» include lo step che stai guardando. Su uno step passato gli strumenti sono disattivati: tocca «Torna a ora» per riprendere a modificare.',
         ],
       },
       {
@@ -436,20 +436,20 @@ const en = {
         title: '3. Sidebar: info, marks, and actions',
         paragraphs: [
           'In map view there is no site navbar/footer. On desktop: sidebar on the left and map on the right. On phone: full-screen map and a menu (☰) top left that opens the same drawer sidebar; choosing a tool closes the menu.',
-          'In the sidebar: logo (back to home), incident title (lock if protected), then “Cursor” and symbols (Arrow / Shape / Text and unofficial tactical icons). In cursor mode, tap a mark to select it; tap empty space to deselect.',
+          'In the sidebar: logo (back to home), incident title (lock if protected), then “Cursor” and symbols (Arrow / Shape / Text and unofficial tactical icons). In cursor mode, tap a mark to select it: a white outline highlights it. Tap empty space to deselect.',
           'Below: settings, “Export”, “Information” (on aib.smnl.dev/sitac). At the bottom: profile and theme icon. Rename/password only in “Now”.',
         ],
       },
       {
         title: '4. Floating controls at the bottom',
         paragraphs: [
-          'Center bottom on the map: name of the tool or selected mark, info icon (opens a window explaining what it does and how to use it), “Finish” / “Cancel” while drawing an arrow or shape, and “Move” / “Edit” / “Delete” when a mark is selected (“Move” = drag, then “Finish” to save or “Cancel”; “Edit” = change label text; “Delete” with confirmation; only in “Now”, not while scrubbing the timeline).',
+          'Center bottom on the map: name of the tool or selected mark, info icon (opens a window explaining what it does and how to use it), “Finish” / “Cancel” while drawing an arrow or shape, and “Move” / “Edit” / “Delete” when a mark is selected (“Move” = drag, then “Finish” to save or “Cancel”; “Edit” = change label text; “Delete” with confirmation; not while viewing a past step). “Finish” turns on once there are enough points, and the arrow next to it removes the last point; on a keyboard, Esc cancels.',
         ],
       },
       {
         title: '5. Floating timeline at the top',
         paragraphs: [
-          'Top of the map (may wrap on two lines on phone): every add, move, text edit, or remove is an automatic step. Use the slider, ← →, or “« / »” for start/end (live). The current step goes in ?step= in the URL; “Copy link” includes the step if you are scrubbing.',
+          'Top of the map (may wrap on two lines on phone): every add, move, text edit, or remove is an automatic step. Use the slider, ← →, or “« / »” for start/end (live). The current step goes in ?step= in the URL; “Copy link” includes the step you are viewing. On a past step the tools are turned off: tap “Torna a ora” (back to now) to edit again.',
         ],
       },
       {
