@@ -159,7 +159,8 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               aria-label={`${copy.footerSiteCommit} ${siteCommit.slice(0, 7)} (${copy.opensInNewTab})`}
             >
-              {copy.footerSiteCommit} {siteCommit.slice(0, 7)}
+              {copy.footerSiteCommit}
+              <span className="ml-1.5 font-mono">{siteCommit.slice(0, 7)}</span>
             </a>
           ) : null}
         </div>
