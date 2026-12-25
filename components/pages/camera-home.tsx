@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ProductTitle } from '@/components/brand/product-title'
 import { CompassRose } from '@/components/brand/compass'
 import { PhotoCredit } from '@/components/brand/photo-credit'
 import { SheetFrame } from '@/components/brand/sheet-frame'
@@ -16,7 +17,6 @@ import {
   closingSectionClass,
   h2Class,
   pageLeadClass,
-  pageTitleClass,
   richBodyClass,
   raisedSectionClass,
   sectionClass,
@@ -71,7 +71,7 @@ export function CameraHomePage({ locale }: { locale: AibLocale }) {
       <JsonLd data={cameraStructuredData(locale)} />
       <header className="relative isolate grid grid-cols-1 items-center gap-12 pb-18 sm:pb-28 md:grid-cols-[1fr_auto] md:gap-14 lg:pr-12">
         <div>
-          <h1 className={pageTitleClass}>{copy.home.title}</h1>
+          <ProductTitle product="camera" />
           <p className={`mt-5 max-w-xl ${pageLeadClass}`}>{copy.home.lead}</p>
           <p className={`mt-4 ${statusClass}`}>{copy.home.status}</p>
           <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap">

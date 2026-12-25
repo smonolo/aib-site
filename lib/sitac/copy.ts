@@ -79,7 +79,6 @@ const it = {
     },
   },
   home: {
-    title: 'AIB SITAC',
     metaTitle: 'AIB SITAC: mappa tattica condivisa per incendi boschivi',
     description:
       'Disegna simboli, aree e frecce su una mappa condivisa e ripercorri l’intervento. Dal browser, senza account. Versione di prova, non per emergenze reali.',
@@ -378,7 +377,6 @@ const en = {
     },
   },
   home: {
-    title: 'AIB SITAC',
     metaTitle: 'AIB SITAC: shared tactical map for wildfires',
     description:
       'Draw symbols, areas and arrows on a shared map and replay the incident. In the browser, no account needed. Test version, not for real emergencies.',

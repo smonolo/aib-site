@@ -12,14 +12,14 @@ export type ShareCard = 'hub' | 'camera' | 'sitac'
 
 const SHARE_CARD_ALT: Record<AibLocale, Record<ShareCard, string>> = {
   it: {
-    hub: 'Una bussola su curve di livello, con il logo AIB.',
+    hub: 'Una bussola su curve di livello, con il logo OpenAIB.',
     camera:
       'Un rilevamento verso un punto lontano su curve di livello, con il logo e la scritta AIB Camera.',
     sitac:
       'Perimetri successivi di un incendio su curve di livello, con il logo e la scritta AIB SITAC.',
   },
   en: {
-    hub: 'A compass over contour lines, with the AIB logo.',
+    hub: 'A compass over contour lines, with the OpenAIB logo.',
     camera:
       'A bearing to a distant point over contour lines, with the logo and the words AIB Camera.',
     sitac:
@@ -95,8 +95,8 @@ export function rootMetadata(locale: AibLocale): Metadata {
     authors: [{ name: 'Stefano Monolo', url: 'https://smnl.dev' }],
     creator: 'Stefano Monolo',
     icons: {
-      icon: '/camera/favicon.png',
-      apple: '/camera/apple-touch-icon.png',
+      icon: { url: '/brand/favicon.svg', type: 'image/svg+xml' },
+      apple: '/brand/apple-touch-icon.png',
     },
   }
 }

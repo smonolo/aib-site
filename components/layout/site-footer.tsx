@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { AibMark } from '@/components/brand/aib-mark'
+import { AibLogo } from '@/components/brand/aib-logo'
 import { Contours } from '@/components/brand/contours'
 import { Ridge } from '@/components/brand/ridge'
 import { CookieSettingsButton } from '@/components/layout/cookie-settings-button'
@@ -63,10 +63,15 @@ export function SiteFooter() {
         )}
       >
         <div className="col-span-2 md:col-span-1">
-          <AibMark className="h-12 w-auto" />
+          <AibLogo className="text-[2.25rem]" />
           <p className="mt-4 max-w-72 text-[0.9375rem] leading-relaxed text-aib-muted dark:text-aib-muted-dark">
             {copy.footerAbout}
           </p>
+          <address className="mt-3 not-italic">
+            <a href={site.email.href} className={footerLinkClass}>
+              {site.email.display}
+            </a>
+          </address>
         </div>
         <nav aria-label={copy.footerNav} className="contents">
           {groups.map(({ product, links }) => (
@@ -106,31 +111,51 @@ export function SiteFooter() {
               </ul>
             </div>
           ))}
-        </nav>
-        <div>
-          <h2
-            className={cn(
-              footerHeadingClass,
-              'flex min-h-11 items-center sm:pointer-fine:min-h-9'
-            )}
-          >
-            {copy.footerContacts}
-          </h2>
-          <address className="flex flex-col items-start not-italic">
-            <a href={site.email.href} className={footerLinkClass}>
-              {site.email.display}
-            </a>
-            <a
-              href={site.credits.author.href}
-              className={footerLinkClass}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`smnl.dev (${copy.opensInNewTab})`}
+          <div>
+            <h2
+              className={cn(
+                footerHeadingClass,
+                'flex min-h-11 items-center sm:pointer-fine:min-h-9'
+              )}
             >
-              smnl.dev
-            </a>
-          </address>
-        </div>
+              {copy.footerSite}
+            </h2>
+            <ul>
+              <li>
+                <Link
+                  href={aibLocaleHref('/brand', locale)}
+                  className={footerLinkClass}
+                >
+                  {copy.footerBrand}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={aibLocaleHref('/cookies', locale)}
+                  className={footerLinkClass}
+                >
+                  {copy.footerPrivacy}
+                </Link>
+              </li>
+              <li>
+                <CookieSettingsButton className={footerLinkClass}>
+                  {copy.consent.settings}
+                </CookieSettingsButton>
+              </li>
+              <li>
+                <a
+                  href={site.credits.repository.href}
+                  className={footerLinkClass}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${copy.footerSource}, ${copy.footerSite} (${copy.opensInNewTab})`}
+                >
+                  {copy.footerSource}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
       </div>
       <div
         className={cn(
@@ -139,31 +164,29 @@ export function SiteFooter() {
         )}
       >
         <p>
-          © {site.copyrightYear} {site.credits.author.name}
-        </p>
-        <div className="flex flex-wrap gap-x-6">
-          <Link
-            href={aibLocaleHref('/cookies', locale)}
+          © {site.copyrightYear}{' '}
+          <a
+            href={site.credits.author.href}
             className={legalLinkClass}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${site.credits.author.name} (${copy.opensInNewTab})`}
           >
-            {copy.consent.policyLink}
-          </Link>
-          <CookieSettingsButton className={legalLinkClass}>
-            {copy.consent.settings}
-          </CookieSettingsButton>
-          {siteCommit ? (
-            <a
-              href={`${site.credits.repository.href}/commit/${siteCommit}`}
-              className={legalLinkClass}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${copy.footerSiteCommit} ${siteCommit.slice(0, 7)} (${copy.opensInNewTab})`}
-            >
-              {copy.footerSiteCommit}
-              <span className="ml-1.5 font-mono">{siteCommit.slice(0, 7)}</span>
-            </a>
-          ) : null}
-        </div>
+            {site.credits.author.name}
+          </a>
+        </p>
+        {siteCommit ? (
+          <a
+            href={`${site.credits.repository.href}/commit/${siteCommit}`}
+            className={legalLinkClass}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${copy.footerSiteCommit} ${siteCommit.slice(0, 7)} (${copy.opensInNewTab})`}
+          >
+            {copy.footerSiteCommit}
+            <span className="ml-1.5 font-mono">{siteCommit.slice(0, 7)}</span>
+          </a>
+        ) : null}
         <p>{copy.footerUnaffiliated}</p>
       </div>
     </footer>

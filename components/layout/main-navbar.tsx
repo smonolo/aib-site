@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { AibMark } from '@/components/brand/aib-mark'
+import { AibLogo } from '@/components/brand/aib-logo'
 import { AppIcon } from '@/components/icons/app-icon'
 import { LanguageSelect } from '@/components/layout/language-select'
 import { ThemeToggle } from '@/components/layout/theme-toggle'
@@ -37,7 +37,10 @@ export function MainNavbar() {
         )}
         aria-label={copy.homeAriaLabel}
       >
-        <AibMark className="h-[24px] w-auto sm:h-7" />
+        <AibLogo
+          className="text-[1.5rem]"
+          wordmarkClassName="hidden sm:inline"
+        />
       </Link>
 
       <span

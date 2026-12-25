@@ -15,7 +15,9 @@
     "check": "npm run format:check && npm run lint && npm run typecheck",
     "brand:terrain": "node scripts/generate-terrain.mjs",
     "brand:kit": "node scripts/generate-brand-kit.mjs",
+    "brand:icons": "node scripts/generate-icons.mjs",
     "brand:share-cards": "node scripts/generate-share-cards.mjs",
+    "brand:press-kit": "node scripts/generate-press-kit.mjs",
     "docs:camera-guide": "node scripts/generate-aib-camera-guida.mjs",
     "docs:camera-changelog": "node scripts/generate-aib-camera-changelog.mjs"
   },

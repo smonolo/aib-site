@@ -41,7 +41,9 @@ npm run check
 npm run format
 npm run brand:terrain
 npm run brand:kit
+npm run brand:icons
 npm run brand:share-cards
+npm run brand:press-kit
 npm run docs:camera-guide
 npm run docs:camera-changelog
 ```

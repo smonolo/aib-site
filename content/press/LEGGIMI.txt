@@ -1,0 +1,47 @@
+PRESS KIT DI OPENAIB
+
+IL PROGETTO
+AIB sta per antincendio boschivo. OpenAIB è una famiglia di due strumenti
+indipendenti per chi lavora sul terreno:
+
+- AIB Camera imprime data, ora e posizione GPS su ogni foto. Funziona offline e
+  senza account. È su App Store per iPhone e arriverà presto su Android. Non
+  sostituisce la chiamata al 112.
+- AIB SITAC è una mappa tattica da disegnare insieme nel browser. Ogni segno ha
+  un orario, così si può ripercorrere l'intervento. È una versione di prova e
+  non serve a gestire emergenze reali.
+
+Li realizza Stefano Monolo, come volontario. Non sono ufficiali e non sono
+affiliati ad alcun ente pubblico.
+
+IN BREVE
+Strumenti indipendenti per l'antincendio boschivo: una fotocamera che timbra
+posizione e ora, e una mappa tattica da aggiornare insieme.
+
+LINK
+Sito                 https://aib.smnl.dev
+AIB Camera           https://aib.smnl.dev/camera
+App Store            https://apps.apple.com/it/app/aib-camera/id6824997033
+AIB SITAC            https://aib.smnl.dev/sitac
+Regole del marchio   https://aib.smnl.dev/brand
+Contatti             stefano@smnl.dev
+
+CONTENUTO
+logo/    Logo completo, nero e bianco, SVG e PNG
+marks/   Simboli del marchio, di Camera e di SITAC, nero e bianco, SVG e PNG
+images/  Sei immagini di copertina, 1200 x 630, in italiano e in inglese
+
+COLORI
+Nero #171717   Bianco #FAFAFA   Rosso #AF2525
+
+USO DEI FILE
+Puoi usare questi file, senza modificarli, per parlare o scrivere del progetto.
+Per ogni altro uso serve un permesso scritto. Non è consentito:
+
+- cambiare forma o colore del logo, o aggiungere effetti;
+- far credere che il progetto sia ufficiale o approvato da un ente pubblico;
+- usare i file come marchio di un altro prodotto o servizio;
+- descrivere il progetto come open source: il codice è pubblico in lettura, con
+  tutti i diritti riservati.
+
+(c) 2026 Stefano Monolo. Tutti i diritti riservati.

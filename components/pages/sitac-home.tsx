@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ProductTitle } from '@/components/brand/product-title'
 import Link from 'next/link'
 import { SheetFrame } from '@/components/brand/sheet-frame'
 import { FeatureList } from '@/components/layout/feature-list'
@@ -14,7 +15,6 @@ import {
   closingSectionClass,
   h2Class,
   pageLeadClass,
-  pageTitleClass,
   raisedSectionClass,
   sectionClass,
   sectionTitleClass,
@@ -55,7 +55,7 @@ export function SitacHomePage({ locale }: { locale: AibLocale }) {
       <div className="relative isolate space-y-10 pb-18 sm:space-y-12 sm:pb-28">
         <header className="grid gap-8 md:grid-cols-2 md:gap-16">
           <div>
-            <h1 className={pageTitleClass}>{copy.home.title}</h1>
+            <ProductTitle product="sitac" />
             <p className={`mt-5 ${pageLeadClass}`}>{copy.home.lead}</p>
             <p className={`mt-4 ${statusClass}`}>{copy.home.status}</p>
             <div className="mt-8 flex flex-col sm:flex-row">

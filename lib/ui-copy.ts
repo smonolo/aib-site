@@ -17,9 +17,11 @@ export type UiCopy = {
   themeLight: string
   themeDark: string
   footerNav: string
-  footerContacts: string
+  footerSite: string
+  footerPrivacy: string
   footerSource: string
   footerSiteCommit: string
+  footerBrand: string
   footerUnaffiliated: string
   footerAbout: string
   opensInNewTab: string
@@ -104,7 +106,7 @@ export type UiCopy = {
 
 const it: UiCopy = {
   skipToContent: 'Vai al contenuto',
-  homeAriaLabel: 'AIB, pagina iniziale',
+  homeAriaLabel: 'OpenAIB, pagina iniziale',
   productsNav: 'Prodotti AIB',
   languageAndTheme: 'Lingua e tema',
   languageLabel: 'Lingua',
@@ -117,9 +119,11 @@ const it: UiCopy = {
   themeLight: 'Chiaro',
   themeDark: 'Scuro',
   footerNav: 'Navigazione',
-  footerContacts: 'Contatti',
+  footerSite: 'Sito',
+  footerPrivacy: 'Privacy e cookie',
   footerSource: 'Codice sorgente',
   footerSiteCommit: 'Sito:',
+  footerBrand: 'Marchio',
   footerUnaffiliated: 'Non affiliato a enti pubblici.',
   footerAbout:
     'AIB sta per antincendio boschivo. Strumenti indipendenti per chi lavora sul terreno.',
@@ -239,7 +243,7 @@ const it: UiCopy = {
 
 const en: UiCopy = {
   skipToContent: 'Skip to content',
-  homeAriaLabel: 'AIB home',
+  homeAriaLabel: 'OpenAIB home',
   productsNav: 'AIB products',
   languageAndTheme: 'Language and theme',
   languageLabel: 'Language',
@@ -252,9 +256,11 @@ const en: UiCopy = {
   themeLight: 'Light',
   themeDark: 'Dark',
   footerNav: 'Navigation',
-  footerContacts: 'Contact',
+  footerSite: 'Site',
+  footerPrivacy: 'Privacy and cookies',
   footerSource: 'Source code',
   footerSiteCommit: 'Site:',
+  footerBrand: 'Brand',
   footerUnaffiliated: 'Not affiliated with public agencies.',
   footerAbout:
     'AIB is short for antincendio boschivo, Italian for wildfire fighting. Independent tools for people on the ground.',

@@ -19,7 +19,6 @@ export type AibCopy = {
     brand: string
   }
   home: {
-    title: string
     metaTitle: string
     description: string
     lead: string
@@ -151,7 +150,6 @@ const it: AibCopy = {
     brand: 'AIB Camera',
   },
   home: {
-    title: 'AIB Camera',
     metaTitle: 'AIB Camera: foto con data, ora e GPS per incendi boschivi',
     description:
       'App gratuita per iPhone che imprime data, ora e coordinate GPS sulle foto di un incendio boschivo. Funziona offline, senza account. Presto su Android.',
@@ -426,7 +424,6 @@ const en: AibCopy = {
     brand: 'AIB Camera',
   },
   home: {
-    title: 'AIB Camera',
     metaTitle: 'AIB Camera: photos with date, time and GPS for wildfires',
     description:
       'Free iPhone app that stamps date, time and GPS coordinates on wildfire photos. Works offline, no account needed. Coming soon to Android.',

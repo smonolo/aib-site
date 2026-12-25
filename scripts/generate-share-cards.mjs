@@ -3,8 +3,9 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer'
 import { DRAWING_VIEW_BOX, drawings } from '../lib/brand/drawings.ts'
-import { MARK_PATH, MARK_VIEW_BOX } from '../lib/brand/mark.ts'
+import { MARK_VIEW_BOX } from '../lib/brand/mark.ts'
 import { drawingMarkup } from './drawing-markup.mjs'
+import { markPaths } from './mark-markup.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'public/og')
@@ -49,14 +50,15 @@ const cards = [
   },
 ]
 
-function cardHtml({ drawing }, [title, lead]) {
+function cardHtml({ name, drawing }, [title, lead]) {
   return `<!DOCTYPE html>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500;700&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=block">
 <style>
   body { margin: 0; width: 1200px; height: 630px; position: relative; color: #fff; font-family: Geist; background: #111; }
   .contours { position: absolute; inset: 0; background: #2e2e2e; mask: ${contours} center / cover; }
   main { position: absolute; inset: 0; box-sizing: border-box; padding: 72px; display: flex; flex-direction: column; justify-content: space-between; }
-  .mark { height: 80px; align-self: start; }
+  .logo { display: flex; align-items: center; gap: 22px; font-size: 64px; line-height: 1; letter-spacing: -0.04em; }
+  .logo svg { height: 68px; }
   .drawing { position: absolute; right: 24px; top: 28px; width: 620px; }
   h1 { margin: 0; font-size: 88px; line-height: 1.02; letter-spacing: -0.045em; }
   p { margin: 24px 0 0; font-size: 34px; font-weight: 500; }
@@ -64,7 +66,7 @@ function cardHtml({ drawing }, [title, lead]) {
 <div class="contours"></div>
 <svg class="drawing" viewBox="${DRAWING_VIEW_BOX}">${drawingMarkup(drawings[drawing], { ink: '#fafafa', paper: '#1a1a1a' })}</svg>
 <main>
-  <svg class="mark" viewBox="${MARK_VIEW_BOX}" fill="currentColor"><path fill-rule="evenodd" d="${MARK_PATH}"/></svg>
+  <div class="logo"><svg viewBox="${MARK_VIEW_BOX}">${markPaths({ variant: name === 'hub' ? 'brand' : name, ink: '#fff' })}</svg><span>Open<b>AIB</b></span></div>
   <div><h1>${title}</h1><p>${lead}</p></div>
 </main>`
 }

@@ -310,7 +310,7 @@
 
   .aib-prose th,
   .aib-prose td {
-    @apply border border-aib-border px-2.5 py-2 text-left align-top dark:border-aib-border-dark;
+    @apply border border-aib-border px-1.5 py-2 text-left align-top sm:px-2.5 dark:border-aib-border-dark;
   }
 
   .aib-prose th {

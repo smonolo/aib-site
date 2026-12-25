@@ -2,9 +2,10 @@ import { copyFile, mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DRAWING_VIEW_BOX, drawings } from '../lib/brand/drawings.ts'
-import { MARK_PATH, MARK_VIEW_BOX } from '../lib/brand/mark.ts'
+import { MARK_POINTS, MARK_VIEW_BOX } from '../lib/brand/mark.ts'
 import { PROFILE_RIDGE, PROFILE_VIEW_BOX } from '../lib/brand/profile.ts'
 import { drawingMarkup } from './drawing-markup.mjs'
+import { markPaths } from './mark-markup.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'brand')
@@ -29,13 +30,13 @@ await copyFile(
 for (const [theme, colors] of Object.entries(themes)) {
   const drawingsDir = join(outDir, 'instruments', theme)
   await mkdir(drawingsDir, { recursive: true })
-  await writeFile(
-    join(outDir, `mark-${theme}.svg`),
-    svg(
-      MARK_VIEW_BOX,
-      `<path fill="${colors.ink}" fill-rule="evenodd" d="${MARK_PATH}"/>`
+  for (const variant of Object.keys(MARK_POINTS)) {
+    const suffix = variant === 'brand' ? theme : `${variant}-${theme}`
+    await writeFile(
+      join(outDir, `mark-${suffix}.svg`),
+      svg(MARK_VIEW_BOX, markPaths({ variant, ink: colors.ink }))
     )
-  )
+  }
   await writeFile(
     join(outDir, `profile-${theme}.svg`),
     svg(

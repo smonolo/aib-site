@@ -12,6 +12,7 @@ const routes = [
   '/sitac/guide',
   '/sitac/privacy',
   '/sitac/terms',
+  '/brand',
   '/cookies',
 ]
 

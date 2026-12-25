@@ -6,23 +6,29 @@ This file describes the marketing site. AIB Camera and AIB SITAC share the neutr
 
 ## Brand kit
 
+The public summary of these rules is the `/brand` page (`components/pages/brand.tsx`, copy in `lib/brand/copy.ts`, colour values in `lib/brand/palette.ts`). When a rule here changes, update it there too, in both languages.
+
 | Piece       | Source                         | Rule                                                                                        |
 | ----------- | ------------------------------ | ------------------------------------------------------------------------------------------- |
-| Mark        | `lib/brand/mark.ts`            | One colour, never outlined                                                                  |
+| Mark        | `lib/brand/mark.ts`            | A summit and its survey point. Never outlined                                               |
 | Terrain     | `scripts/generate-terrain.mjs` | One sheet of ground for everything. Show different parts of it; never draw a second terrain |
 | Profile     | `lib/brand/profile.ts`         | A section cut through that same terrain. It closes every page, above the footer             |
 | Relief      | `public/brand/relief.svg`      | That same terrain raised and seen at an angle, always on the dark canvas                    |
 | Instruments | `lib/brand/drawings.ts`        | Plain path data, shared by the site, the share cards and the exported files                 |
 
-- `npm run brand:terrain` rebuilds the terrain, the relief and the profile, `npm run brand:kit` exports every piece as SVG (light and dark) to `brand/`, and `npm run brand:share-cards` rebuilds `public/og/`. Run the last two after changing a drawing. Never edit the output by hand. The share cards need a browser: set `PUPPETEER_EXECUTABLE_PATH` if puppeteer cannot find one.
+- `npm run brand:terrain` rebuilds the terrain, the relief and the profile, `npm run brand:kit` exports every piece as SVG (light and dark) to `brand/`, `npm run brand:icons` rebuilds the app icons and favicons, and `npm run brand:share-cards` rebuilds `public/og/`. `npm run brand:press-kit` then packs the logos, marks, share cards and the texts in `content/press/` into the ZIP offered on `/brand`. Run the last four, in this order, after changing the mark or a drawing. Never edit the output by hand. The icons, share cards and press kit need a browser: set `PUPPETEER_EXECUTABLE_PATH` if puppeteer cannot find one.
 - Terrain lines are thin, with every fourth line thicker, as on a printed map. They are always neutral, except on the sample incident map.
 - Instruments use only the tones in `drawings.ts`: ink, faint, paper, solid and red, with a 1.5px line and one dash pattern. A new drawing must be a real instrument or survey sign that explains the feature next to it: no people, documents, devices or clouds.
 - Each drawing has exactly one red accent, on the thing being measured or read.
 
 ## Logo
 
-- `AibMark` (`components/brand/aib-mark.tsx`) is the vector mark. It inherits `currentColor`.
-- White on photos and dark surfaces, black on light ones. Never recolour single letters.
+- `AibMark` (`components/brand/aib-mark.tsx`) is the trig point sign with its base left open, so it also reads as an A. It inherits `currentColor`.
+- Always one colour: black on light surfaces, white on photos, dark surfaces and red. The point is never red.
+- The summit never changes; only the point does: a dot for the brand, a lens ring for Camera, a diamond for SITAC.
+- `AibLogo` adds the wordmark: “Open” regular, “AIB” bold. Below `sm` the header shows the mark alone.
+- `lib/brand/wordmark.ts` holds the wordmark as outlines, for files that cannot load Geist.
+- `ProductTitle` opens each product page: the product’s own mark, then “Camera” or “SITAC”. Screen readers still hear the full name.
 
 ## Type
 
@@ -45,7 +51,7 @@ Headings are sentence case. Class strings live in `lib/styles.ts`. The stamp dra
 
 - Radii: 12px for controls, 16px for media and panels.
 - Shell: `shellClass`, `max-w-5xl`. Pages scroll normally; no nested scroll panels.
-- Header: the mark already says AIB, so its links are just “Camera” and “SITAC”. Every control that opens a menu has a chevron. Languages are written out, never shown as flags. Links that leave the site carry an outgoing arrow.
+- Header: the logo already says AIB, so its links are just “Camera” and “SITAC”. Every control that opens a menu has a chevron. Languages are written out, never shown as flags. Links that leave the site carry an outgoing arrow.
 - Header and product tabs are solid. The header is transparent only over the hub hero, before scrolling.
 - Both header bars are `fixed`, never `sticky`: a sticky bar moves with the macOS overscroll bounce and opens a gap under the header.
 - The hub hero and the footer are dark in both themes. The footer closes every page.

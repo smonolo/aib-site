@@ -7,6 +7,7 @@ Marketing home for the AIB product family: [aib.smnl.dev](https://aib.smnl.dev).
 | `/`        | Hub                                                                                               |
 | `/camera`  | [AIB Camera](https://aib.smnl.dev/camera)                                                         |
 | `/sitac`   | [AIB SITAC](https://aib.smnl.dev/sitac) · app at [sitac.aib.smnl.dev](https://sitac.aib.smnl.dev) |
+| `/brand`   | Brand specifications                                                                              |
 | `/cookies` | Site privacy and cookies                                                                          |
 
 Italian is the primary language; the English version of each page is under `/en`.
@@ -27,7 +28,9 @@ npm run format
 npm run check      # format, lint, typecheck
 npm run brand:terrain
 npm run brand:kit
+npm run brand:icons
 npm run brand:share-cards
+npm run brand:press-kit
 npm run docs:camera-guide
 npm run docs:camera-changelog
 ```
