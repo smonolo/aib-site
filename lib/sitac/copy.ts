@@ -136,15 +136,16 @@ const it = {
       {
         title: '1. Crea o apri un intervento',
         paragraphs: [
-          'Dalla home (scheda centrata, senza navbar/footer) scegli **Cerca** per trovare e aprire un intervento esistente (ricerca per titolo, paginazione) oppure **Crea** per uno nuovo (titolo e password opzionale, minimo 4 caratteri se la imposti).',
+          'Dalla home puoi creare un **Nuovo intervento** (titolo e password opzionale, minimo 4 caratteri se la imposti) oppure aprirne uno dall’elenco **Interventi**, con ricerca per titolo. L’elenco è pubblico: senza password, chiunque può aprire l’intervento e modificare la mappa.',
           'In creazione, se il browser lo consente, la mappa può centrarsi sulla tua posizione; altrimenti usa il centro predefinito. Se l’intervento ha già dei segni, all’apertura la mappa li inquadra tutti.',
+          'Gli interventi in cui non è mai stato messo un segno vengono eliminati dopo 24 ore. Ogni intervento può contenere fino a 2.000 modifiche.',
           'Apri la stanza dal link o dall’elenco. Se è protetta, vedi la mappa (basemap) con un dialogo password obbligatorio: finché non sblocchi non partono richieste di dettaglio/eventi e gli strumenti restano disattivati. Dopo lo sblocco la password resta in sessionStorage del browser per quella stanza (si chiude con la sessione).',
         ],
       },
       {
         title: '2. Profilo (nome visualizzato)',
         paragraphs: [
-          'In home: profilo in basso nella scheda (accanto a Informazioni e al controllo tema). Nella mappa: in fondo alla sidebar, profilo a sinistra e icona tema a destra.',
+          'In home: profilo nel pannello scuro, accanto a Informazioni e al controllo tema. Nella mappa: in fondo alla sidebar, profilo a sinistra e icona tema a destra.',
           'Imposta un nome (es. Sala / Caposquadra); è obbligatorio prima di aggiungere, spostare, modificare o rimuovere segni. Il nome resta in localStorage; quando disegni, sposti, modifichi o elimini un segno viene copiato sull’evento e compare nella timeline.',
         ],
       },
@@ -153,7 +154,7 @@ const it = {
         paragraphs: [
           'Nella vista mappa non ci sono navbar/footer del sito. Su desktop: sidebar a sinistra e mappa a destra. Su telefono: mappa a tutto schermo e menu (☰) in alto a sinistra che apre la stessa sidebar a cassetto; scegliendo uno strumento il menu si chiude.',
           'Nella sidebar: logo (torna alla home), titolo intervento (lucchetto se protetto), poi «Cursore» e simboli (Freccia / Forma / Testo e tattici non ufficiali). In modalità cursore, tocca un segno per selezionarlo: un bordo bianco lo evidenzia. Il tocco sul vuoto deseleziona.',
-          'Sotto: impostazioni, «Esporta», «Informazioni» (su aib.smnl.dev/sitac). In fondo: profilo e icona tema. Rinomina/password solo in «Ora».',
+          'Sotto: impostazioni, «Esporta», «Informazioni» (su aib.smnl.dev/sitac). In fondo: profilo e icona tema. Rinomina/password solo in «Ora»; se l’intervento non ha una password, solo dal browser che lo ha creato.',
         ],
       },
       {
@@ -171,7 +172,7 @@ const it = {
       {
         title: '6. Collaborazione e password',
         paragraphs: [
-          'Stanze senza password: chiunque col link può vedere e modificare; aggiornamenti live via SSE. Se viene aggiunta una password, le connessioni live si chiudono e serve sbloccare.',
+          'Stanze senza password: chiunque può aprirle dall’elenco, vedere e modificare la mappa; aggiornamenti live via SSE. Se viene aggiunta una password, le connessioni live si chiudono e serve sbloccare.',
           'Stanze con password: la mappa si apre in sola lettura con dialogo password non chiudibile; serve la password per caricare i dati, leggere eventi e modificare; gli aggiornamenti arrivano con polling. Non mettere la password nell’URL.',
         ],
       },
@@ -192,13 +193,15 @@ const it = {
     description:
       'Quali dati salva AIB SITAC, quali sono pubblici, cosa resta nel browser e come funziona la password opzionale.',
     heading: 'Privacy',
-    updated: 'Ultimo aggiornamento: 24 dicembre 2026',
+    updated: 'Ultimo aggiornamento: 25 dicembre 2026',
     intro:
       'AIB SITAC è uno strumento per mappe di situazione tattica su incendi boschivi: stanze condivise, segni con timestamp e timeline.',
     summaryTitle: 'In sintesi',
     summary: [
       'Metadati dell’intervento e lo storico eventi (segni) sono salvati nel database PostgreSQL del prodotto quando crei o apri una stanza.',
       'L’elenco interventi in home (e l’API di elenco) è pubblico: per ogni stanza compaiono titolo, data di creazione (Europe/Rome), eventuale creatore e se è protetta da password; centro mappa e zoom delle stanze protette non sono esposti nell’elenco. Aprire o vedere i segni resta vincolato al link e, se impostata, alla password.',
+      'Per evitare abusi, l’API tiene in memoria gli indirizzi IP dei visitatori per circa un giorno, per contare le richieste; non vengono salvati nel database.',
+      'Gli interventi in cui non è mai stato messo un segno vengono eliminati dopo 24 ore. Gli altri non hanno una scadenza automatica.',
       'Niente account in v1: l’accesso è il link dell’intervento e, se impostata, la password.',
       'L’app non include SDK di analytics di default.',
       'Il nome visualizzato (profilo in home o in mappa) resta in localStorage del browser; alla creazione di un intervento può essere salvato come creatore (createdBy), e quando aggiungi, sposti, modifichi o rimuovi un segno viene copiato sull’evento come actorLabel.',
@@ -237,6 +240,16 @@ const it = {
         why: 'Creatore su nuovi interventi + etichetta sugli eventi',
       },
       {
+        data: 'Chiave di chi crea l’intervento (casuale; nel database c’è solo l’hash)',
+        where: 'localStorage del browser',
+        why: 'Permettere a chi lo ha creato di rinominare un intervento aperto o impostare la password',
+      },
+      {
+        data: 'Indirizzo IP del visitatore',
+        where: 'Solo memoria dell’API',
+        why: 'Limitare gli abusi',
+      },
+      {
         data: 'Preferenza tema (sistema / chiaro / scuro)',
         where: 'localStorage del browser',
         why: 'Ricordare il tema UI',
@@ -254,7 +267,7 @@ const it = {
     ],
     accessTitle: 'Accesso e password',
     access: [
-      'Stanze aperte (senza password): chiunque col link può vedere e modificare; aggiornamenti live via Server-Sent Events. Se viene aggiunta una password, le connessioni live aperte vengono chiuse e serve sbloccare di nuovo.',
+      'Stanze aperte (senza password): chiunque può trovarle nell’elenco in home, vedere e modificare la mappa; solo il browser che le ha create può rinominarle o impostare una password; aggiornamenti live via Server-Sent Events. Se viene aggiunta una password, le connessioni live aperte vengono chiuse e serve sbloccare di nuovo.',
       'Stanze protette: l’UI chiede solo se la stanza è protetta (stesso flag dell’elenco home), poi mostra la shell mappa con dialogo password obbligatorio e non fa altre richieste (dettaglio, eventi, SSE) finché non sblocchi; ogni lettura/scrittura richiede la password solo come header HTTP X-Passphrase (mai nell’URL). L’API conserva un hash scrypt salato e limita i tentativi errati. Cambiare o togliere la password disconnette gli ascoltatori live di quella stanza.',
       'Dopo lo sblocco, la password resta in sessionStorage del browser per quella stanza (si chiude con la sessione); non viene messa nell’URL.',
       'Il nome profilo resta in localStorage; alla creazione può diventare createdBy, sugli eventi compare come actorLabel. La preferenza tema resta in localStorage (chiave aib-sitac-theme) se impostata.',
@@ -269,7 +282,7 @@ const it = {
     description:
       'Termini di utilizzo di AIB SITAC: strumento non ufficiale in versione di prova, licenza e uso responsabile.',
     heading: 'Termini di utilizzo',
-    updated: 'Ultimo aggiornamento: 24 dicembre 2026',
+    updated: 'Ultimo aggiornamento: 25 dicembre 2026',
     intro:
       'AIB SITAC è uno strumento di volontariato non ufficiale per la mappa tattica di incendi boschivi. Non sostituisce i numeri di emergenza, i canali ufficiali né i sistemi istituzionali.',
     items: [
@@ -278,6 +291,7 @@ const it = {
       'Non presentarlo (né le mappe) come prodotto ufficiale di autorità pubbliche.',
       'Il codice è pubblico per trasparenza, ma tutti i diritti sono riservati: codice, nome e asset di brand non possono essere riutilizzati senza autorizzazione scritta.',
       'Il servizio può cambiare, interrompersi o essere ritirato senza preavviso.',
+      'Gli interventi in cui non è mai stato messo un segno vengono eliminati dopo 24 ore. Quelli usati per abusi possono essere eliminati senza preavviso e la creazione è soggetta a limiti.',
       'Non abusare dell’API (scraping automatico, spam di stanze, tentativi di forzare la password).',
     ],
     contactTitle: 'Contatto',
@@ -420,15 +434,16 @@ const en = {
       {
         title: '1. Create or open an incident',
         paragraphs: [
-          'From home (centered card, no site navbar/footer) choose **Search** to find and open an existing incident (search by title, pagination) or **Create** for a new one (title and optional password, minimum 4 characters if you set one).',
+          'From home you can create a **new incident** (title and optional password, minimum 4 characters if you set one) or open one from the **incident list**, searchable by title. The list is public: without a password, anyone can open the incident and edit the map.',
           'When creating, if the browser allows it, the map may center on your location; otherwise it uses the default center. If the incident already has marks, the map opens framed on all of them.',
+          'Incidents that never had a mark are deleted after 24 hours. Each incident can hold up to 2,000 changes.',
           'Open the room from the link or the list. If it is protected, you see the map (basemap) with a required password dialog: until you unlock, detail/event requests do not run and tools stay disabled. After unlock, the password stays in the browser’s sessionStorage for that room (cleared when the session ends).',
         ],
       },
       {
         title: '2. Profile (display name)',
         paragraphs: [
-          'On home: profile at the bottom of the card (next to Information and the theme control). In the map: at the bottom of the sidebar, profile on the left and theme icon on the right.',
+          'On home: profile in the dark panel, next to Information and the theme control. In the map: at the bottom of the sidebar, profile on the left and theme icon on the right.',
           'Set a name (e.g. Dispatch / Crew lead); it is required before you add, move, edit, or remove marks. The name stays in localStorage; when you draw, move, edit, or delete a mark it is copied onto the event and shown on the timeline.',
         ],
       },
@@ -437,7 +452,7 @@ const en = {
         paragraphs: [
           'In map view there is no site navbar/footer. On desktop: sidebar on the left and map on the right. On phone: full-screen map and a menu (☰) top left that opens the same drawer sidebar; choosing a tool closes the menu.',
           'In the sidebar: logo (back to home), incident title (lock if protected), then “Cursor” and symbols (Arrow / Shape / Text and unofficial tactical icons). In cursor mode, tap a mark to select it: a white outline highlights it. Tap empty space to deselect.',
-          'Below: settings, “Export”, “Information” (on aib.smnl.dev/sitac). At the bottom: profile and theme icon. Rename/password only in “Now”.',
+          'Below: settings, “Export”, “Information” (on aib.smnl.dev/sitac). At the bottom: profile and theme icon. Rename/password only in “Now”; if the incident has no password, only from the browser that created it.',
         ],
       },
       {
@@ -455,7 +470,7 @@ const en = {
       {
         title: '6. Collaboration and password',
         paragraphs: [
-          'Rooms without a password: anyone with the link can view and edit; live updates via SSE. If a password is added, live connections close and you must unlock again.',
+          'Rooms without a password: anyone can open them from the list, view and edit the map; live updates via SSE. If a password is added, live connections close and you must unlock again.',
           'Password-protected rooms: the map opens read-only with a non-dismissable password dialog; the password is required to load data, read events, and edit; updates arrive via polling. Do not put the password in the URL.',
         ],
       },
@@ -476,13 +491,15 @@ const en = {
     description:
       'What data AIB SITAC stores, what is public, what stays in the browser and how the optional password works.',
     heading: 'Privacy',
-    updated: 'Last updated: 24 December 2026',
+    updated: 'Last updated: 25 December 2026',
     intro:
       'AIB SITAC is a tool for tactical situation maps on wildfires: shared rooms, timestamped marks, and a timeline.',
     summaryTitle: 'In brief',
     summary: [
       'Incident metadata and event history (marks) are stored in the product PostgreSQL database when you create or open a room.',
       'The incident list on home (and the list API) is public: for each room you see title, creation date (Europe/Rome), optional creator, and whether it is password-protected; map center and zoom for protected rooms are not exposed in the list. Opening or viewing marks still requires the link and, if set, the password.',
+      'To prevent abuse, the API keeps visitors’ IP addresses in memory for about a day to count requests; they are not saved in the database.',
+      'Incidents that never had a mark are deleted after 24 hours. Others have no automatic expiry.',
       'No accounts in v1: access is the incident link and, if set, the password.',
       'The app includes no analytics SDK by default.',
       'The display name (profile on home or in the map) stays in the browser’s localStorage; when creating an incident it may be saved as creator (createdBy), and when you add, move, edit, or remove a mark it is copied onto the event as actorLabel.',
@@ -521,6 +538,16 @@ const en = {
         why: 'Creator on new incidents + label on events',
       },
       {
+        data: 'Incident creator key (random; only its hash is in the database)',
+        where: 'Browser localStorage',
+        why: 'Let the creator rename an open incident or set its password',
+      },
+      {
+        data: 'Visitor IP address',
+        where: 'API memory only',
+        why: 'Limit abuse',
+      },
+      {
         data: 'Theme preference (system / light / dark)',
         where: 'Browser localStorage',
         why: 'Remember UI theme',
@@ -538,7 +565,7 @@ const en = {
     ],
     accessTitle: 'Access and password',
     access: [
-      'Open rooms (no password): anyone with the link can view and edit; live updates via Server-Sent Events. If a password is added, open live connections are closed and you must unlock again.',
+      'Open rooms (no password): anyone can find them in the home list, view and edit the map; only the browser that created them can rename them or set a password; live updates via Server-Sent Events. If a password is added, open live connections are closed and you must unlock again.',
       'Protected rooms: the UI only checks whether the room is protected (same flag as the home list), then shows the map shell with a required password dialog and makes no other requests (detail, events, SSE) until you unlock; every read/write sends the password only as the HTTP X-Passphrase header (never in the URL). The API stores a salted scrypt hash and limits failed attempts. Changing or removing the password disconnects live listeners for that room.',
       'After unlock, the password stays in the browser’s sessionStorage for that room (cleared when the session ends); it is not put in the URL.',
       'The profile name stays in localStorage; on creation it may become createdBy, on events it appears as actorLabel. Theme preference stays in localStorage (key aib-sitac-theme) if set.',
@@ -553,7 +580,7 @@ const en = {
     description:
       'AIB SITAC terms of use: an unofficial tool in testing, its license and responsible use.',
     heading: 'Terms of use',
-    updated: 'Last updated: 24 December 2026',
+    updated: 'Last updated: 25 December 2026',
     intro:
       'AIB SITAC is an unofficial volunteer tool for wildfire tactical mapping. It does not replace emergency numbers, official channels, or institutional systems.',
     items: [
@@ -562,6 +589,7 @@ const en = {
       'Do not present it (or the maps) as an official product of public authorities.',
       'The code is public for transparency, but all rights are reserved: the code, name, and brand assets may not be reused without written permission.',
       'The service may change, stop, or be withdrawn without notice.',
+      'Incidents that never had a mark are deleted after 24 hours. Those used for abuse may be deleted without notice, and creation limits apply.',
       'Do not abuse the API (automated scraping, room spam, password-guessing attempts).',
     ],
     contactTitle: 'Contact',
