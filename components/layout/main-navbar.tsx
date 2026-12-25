@@ -44,7 +44,7 @@ export function MainNavbar() {
         aria-hidden
         className="mr-2 ml-5 hidden h-5 w-px bg-current opacity-20 sm:block"
       />
-      <nav aria-label={copy.productsNav}>
+      <nav aria-label={copy.productsNav} className="ml-3 sm:ml-0">
         <ul className="flex">
           {links.map(link => {
             const active =

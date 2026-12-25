@@ -283,7 +283,7 @@
   }
 
   .aib-prose .doc-index a {
-    @apply inline-flex min-h-11 items-center rounded-sm sm:pointer-fine:min-h-8;
+    @apply inline-flex min-h-11 min-w-11 items-center rounded-sm sm:pointer-fine:min-h-8;
   }
 
   .aib-prose strong {

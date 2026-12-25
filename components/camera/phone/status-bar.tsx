@@ -4,7 +4,7 @@ export function StatusBar() {
   return (
     <div
       aria-hidden
-      className="absolute inset-x-0 top-0 z-2 h-15.5 font-semibold"
+      className="pointer-events-none absolute inset-x-0 top-0 z-2 h-15.5 font-semibold"
     >
       <span className="absolute top-5 left-13 text-[calc(17*var(--pt))] leading-[calc(22*var(--pt))] tracking-[-0.02em] tabular-nums">
         {demoStamp.clock}

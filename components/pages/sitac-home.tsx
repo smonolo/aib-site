@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
-import { PhotoCredit } from '@/components/brand/photo-credit'
 import { SheetFrame } from '@/components/brand/sheet-frame'
 import { FeatureList } from '@/components/layout/feature-list'
 import { JsonLd } from '@/components/layout/json-ld'
 import { IncidentMap } from '@/components/sitac/incident-map'
+import { ScenarioMap } from '@/components/sitac/scenario-map'
 import { SymbolGrid } from '@/components/sitac/symbol-grid'
 import { ButtonLink } from '@/components/ui/button-link'
 import { aibSitacCopy } from '@/lib/sitac/copy'
@@ -23,7 +22,6 @@ import {
   wideMediaClass,
 } from '@/lib/styles'
 import type { DrawingId } from '@/lib/brand/drawings'
-import { photos } from '@/lib/photos'
 import { uiCopy } from '@/lib/ui-copy'
 import { cn } from '@/lib/utils'
 import { aibLocaleHref, type AibLocale } from '@/lib/locale'
@@ -100,17 +98,12 @@ export function SitacHomePage({ locale }: { locale: AibLocale }) {
           {copy.home.featuresLabel}
         </h2>
         <figure className="mb-10 sm:mb-14">
-          <div className="relative left-1/2 aspect-4/3 max-h-[40rem] w-screen -translate-x-1/2 overflow-hidden sm:aspect-21/9">
-            <Image
-              src={photos.smokeCloud.src}
-              alt={uiCopy(locale).photos.alt.smokeCloud}
-              fill
-              sizes="100vw"
-              className="object-cover object-[center_10%]"
-            />
-          </div>
+          <ScenarioMap
+            locale={locale}
+            className="relative left-1/2 aspect-4/3 max-h-[40rem] w-screen -translate-x-1/2 sm:aspect-21/9"
+          />
           <figcaption className="mt-3 text-[0.8125rem] text-aib-muted dark:text-aib-muted-dark">
-            <PhotoCredit photo="smokeCloud" locale={locale} />
+            {uiCopy(locale).demo.note}
           </figcaption>
         </figure>
         <FeatureList items={copy.home.features} plates={FEATURE_PLATES} />

@@ -68,6 +68,15 @@ const it = {
     replay: 'Rivedi l’intervento',
     pause: 'Metti in pausa',
   },
+  scenario: {
+    alt: 'Mappa di esempio di un incendio più esteso: due fronti attivi, un focolaio oltre la strada chiusa, squadre e mezzi divisi in due settori e un’area di attesa, con frecce, forme ed etichette di testo.',
+    labels: {
+      eastSector: 'Settore Est',
+      southSector: 'Settore Sud',
+      secondSquad: 'Squadra 2 · 16:40',
+      stagingArea: 'Area di attesa',
+    },
+  },
   home: {
     title: 'AIB SITAC',
     metaTitle: 'AIB SITAC: mappa tattica condivisa per incendi boschivi',
@@ -342,6 +351,15 @@ const en = {
     next: 'Next mark',
     replay: 'Replay the incident',
     pause: 'Pause',
+  },
+  scenario: {
+    alt: 'Sample map of a larger wildfire: two active fronts, a spot fire beyond the closed road, squads and vehicles split into two sectors and a staging area, with arrows, shapes and text labels.',
+    labels: {
+      eastSector: 'East sector',
+      southSector: 'South sector',
+      secondSquad: 'Squad 2 · 16:40',
+      stagingArea: 'Staging area',
+    },
   },
   home: {
     title: 'AIB SITAC',

@@ -4,14 +4,6 @@ const CC_BY_2 = {
 }
 
 export const photos = {
-  smokeCloud: {
-    src: '/photos/smoke-cloud-2012.jpg',
-    place: { it: 'Wyoming, USA, 2012', en: 'Wyoming, USA, 2012' },
-    author: 'Tony Hisgett',
-    source:
-      'https://commons.wikimedia.org/wiki/File:Forest_Fire_(8045036104).jpg',
-    license: CC_BY_2,
-  },
   simiValley: {
     src: '/photos/simi-valley-2003.jpg',
     place: { it: 'Simi Valley, USA, 2003', en: 'Simi Valley, USA, 2003' },

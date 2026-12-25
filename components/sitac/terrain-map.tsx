@@ -15,7 +15,13 @@ const GRID =
 
 const viewBox = `0 0 ${DEMO_MAP.width} ${DEMO_MAP.height}`
 
-export function TerrainMap({ alwaysLight = false }: { alwaysLight?: boolean }) {
+export function TerrainMap({
+  alwaysLight = false,
+  roadWidth = 8,
+}: {
+  alwaysLight?: boolean
+  roadWidth?: number
+}) {
   const themed = (light: string, dark: string) =>
     cn(light, !alwaysLight && dark)
 
@@ -59,12 +65,12 @@ export function TerrainMap({ alwaysLight = false }: { alwaysLight?: boolean }) {
         />
         <path
           d={DEMO_ROAD}
-          strokeWidth={13}
+          strokeWidth={roadWidth * 1.625}
           className={themed('stroke-aib-muted', 'dark:stroke-black')}
         />
         <path
           d={DEMO_ROAD}
-          strokeWidth={8}
+          strokeWidth={roadWidth}
           className={themed('stroke-white', 'dark:stroke-aib-muted-dark')}
         />
       </svg>

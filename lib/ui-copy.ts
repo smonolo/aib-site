@@ -159,8 +159,6 @@ const it: UiCopy = {
     stampAlt:
       'In alto il timbro di AIB Camera: data, ora, coordinate, letture dei sensori e luogo.',
     alt: {
-      smokeCloud:
-        'Un’enorme nube di fumo bianco si alza dietro un crinale boscoso.',
       simiValley:
         'Un fronte di fiamme risale un crinale sotto dense nubi di fumo.',
       lasConchas: 'Fiamme lungo un crinale sotto una grande nube di fumo.',
@@ -294,7 +292,6 @@ const en: UiCopy = {
     stampAlt:
       'The AIB Camera stamp is at the top: date, time, coordinates, sensor readings and place.',
     alt: {
-      smokeCloud: 'A huge white smoke cloud rises behind a wooded ridge.',
       simiValley:
         'A wall of flames climbs a ridge under dense clouds of smoke.',
       lasConchas: 'Flames along a ridge under a large cloud of smoke.',

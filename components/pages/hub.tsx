@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { CompassTape } from '@/components/brand/compass'
+import { Contours } from '@/components/brand/contours'
 import { PhotoCredit } from '@/components/brand/photo-credit'
 import { SurveyPlate } from '@/components/brand/drawing'
 import { Relief } from '@/components/brand/relief'
@@ -105,10 +106,11 @@ function HubContent({ locale }: { locale: AibLocale }) {
         className="relative isolate overflow-clip bg-aib-canvas-inverse text-white"
         aria-labelledby="hub-hero-heading"
       >
+        <Contours className="bottom-auto -z-1 hidden h-[36rem] mask-[radial-gradient(ellipse_60%_55%_at_12%_0%,black_35%,transparent),url(/brand/contours.svg)] mask-intersect text-aib-track-active/70 lg:block" />
         <div
           className={cn(
             shellClass,
-            'relative grid grid-cols-1 items-center gap-24 pt-[calc(env(safe-area-inset-top)+7rem)] md:min-h-[min(100svh,60rem)] md:grid-cols-[1fr_auto] md:gap-10 md:pt-[calc(env(safe-area-inset-top)+5.5rem)] md:pb-12 lg:pr-20'
+            'relative grid grid-cols-1 items-center gap-24 pt-[calc(env(safe-area-inset-top)+7rem)] pb-12 md:min-h-[min(100svh,60rem)] md:grid-cols-[1fr_auto] md:gap-10 md:pt-[calc(env(safe-area-inset-top)+5.5rem)] lg:pr-20'
           )}
         >
           <div>
@@ -139,21 +141,12 @@ function HubContent({ locale }: { locale: AibLocale }) {
           <div className="relative max-w-full justify-self-center">
             <Relief />
             <Viewfinder locale={locale} />
-          </div>
-        </div>
-        <CompassTape className="bg-aib-canvas-inverse text-white" />
-        <div className="relative bg-aib-canvas-inverse">
-          <div
-            className={cn(
-              shellClass,
-              'py-4 text-[0.8125rem] text-white/85 [&_a]:focus-visible:ring-white [&_a]:focus-visible:ring-offset-black'
-            )}
-          >
-            <p>
+            <p className="mt-5 w-0 min-w-full text-center text-[0.8125rem] text-balance text-white/85 [&_a]:focus-visible:ring-white [&_a]:focus-visible:ring-offset-black">
               {demo.note} <PhotoCredit photo="smokeColumn" locale={locale} />
             </p>
           </div>
         </div>
+        <CompassTape className="h-14 bg-aib-canvas-inverse text-white" />
       </section>
 
       <section

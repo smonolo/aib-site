@@ -48,7 +48,7 @@ export function CameraScreen({
 
   return (
     <div className="absolute inset-0">
-      <div className="absolute inset-x-5 top-17.5 flex justify-between">
+      <div className="absolute inset-x-5 top-17.5 z-1 flex justify-between">
         <button
           type="button"
           aria-label={copy.flash}
