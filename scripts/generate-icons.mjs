@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { neutralPalette } from '../lib/brand/palette.ts'
 import { tileMarkup } from './mark-markup.mjs'
 import { launchBrowser, rasterize } from './rasterize.mjs'
 
@@ -8,6 +9,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const iconsDir = join(root, 'brand/icons')
 const publicDir = join(root, 'public/brand')
 const FAVICON_SIZES = [16, 32, 48]
+const FAVICON = { size: 48, radius: 9, scale: 0.74 }
+const CAMERA_LAYERS = {
+  'android-foreground': { scale: 0.42 },
+  'splash-light': { scale: 0.5, ink: neutralPalette.canvas.dark },
+  'splash-dark': { scale: 0.5 },
+}
 
 function icoFile(images) {
   const header = Buffer.alloc(6 + images.length * 16)
@@ -46,11 +53,31 @@ try {
     await rasterize(browser, tileMarkup({ variant: 'brand', size: 180 }), 180)
   )
 
+  for (const [name, options] of Object.entries(CAMERA_LAYERS)) {
+    const markup = tileMarkup({
+      variant: 'camera',
+      size: 1024,
+      background: 'none',
+      ...options,
+    })
+    await writeFile(
+      join(iconsDir, `camera-${name}.png`),
+      await rasterize(browser, markup, 1024)
+    )
+  }
+
+  await writeFile(
+    join(iconsDir, 'sitac-favicon.svg'),
+    tileMarkup({ ...FAVICON, variant: 'sitac' })
+  )
+  await writeFile(
+    join(iconsDir, 'sitac-apple-touch-icon.png'),
+    await rasterize(browser, tileMarkup({ variant: 'sitac', size: 180 }), 180)
+  )
+
   const favicon = tileMarkup({
+    ...FAVICON,
     variant: 'brand',
-    size: 48,
-    radius: 9,
-    scale: 0.74,
   })
   await writeFile(join(publicDir, 'favicon.svg'), favicon)
   const images = []

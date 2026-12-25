@@ -2,6 +2,11 @@
 
 # Changelog: AIB Camera
 
+## 1.4.1 (25 December 2026)
+
+- **New icon:** AIB Camera is now part of **OpenAIB**, together with AIB SITAC. The app icon and launch screen change; photos, settings and the «AIB Camera» album stay as they were.
+- **Settings:** new link to the OpenAIB site.
+
 ## 1.4.0 (23 December 2026)
 
 - **First-launch permissions:** prompts are now **sequenced** (Camera → Location → Photos) instead of overlapping, so the system Photos dialog appears reliably without blocking the camera preview.

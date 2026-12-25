@@ -46,7 +46,7 @@ Questa guida spiega, in italiano, come funziona AIB Camera sul campo: permessi, 
 
 ## 2. Cos’è AIB Camera
 
-AIB Camera è un’applicazione mobile **indipendente e non ufficiale** per la fotografia di campo nell’antincendio boschivo e situazioni simili. È **aperta a chiunque**: non è riservata a una specifica organizzazione né solo a operatori professionali. Consente di:
+AIB Camera è un’applicazione mobile **indipendente e non ufficiale** per la fotografia di campo nell’antincendio boschivo e situazioni simili. Fa parte di [OpenAIB](https://aib.smnl.dev), insieme alla mappa tattica [AIB SITAC](https://aib.smnl.dev/sitac). È **aperta a chiunque**: non è riservata a una specifica organizzazione né solo a operatori professionali. Consente di:
 
 - scattare foto con la fotocamera posteriore;
 - stampare sul JPEG (timbro visivo) data, ora, posizione e, se disponibili, luogo e altri dati di contesto;
@@ -132,7 +132,7 @@ Barra a schede in basso, con **solo icone**: su iOS è quella nativa del sistema
 1. **Fotocamera**: scatto e anteprima del timbro
 2. **Mappa**: punto effettivo (Qui o Mirato), stesso foglio **Punta** della fotocamera, stesse informazioni del timbro, copia / condivisione e apertura nelle Mappe di sistema
 3. **Foto**: galleria in-app
-4. **Impostazioni**: lingua (Italiano / English), permessi, versione e ID installazione (tocca per copiare), registro scatti, link a questa guida, all’informativa privacy, ai termini e ai crediti dei dati meteo. La configurazione del timbro si apre dall’icona in alto a destra sulla fotocamera.
+4. **Impostazioni**: lingua (Italiano / English), permessi, versione e ID installazione (tocca per copiare), registro scatti, link al sito di OpenAIB, a questa guida, all’informativa privacy, ai termini e ai crediti dei dati meteo. La configurazione del timbro si apre dall’icona in alto a destra sulla fotocamera.
 
 I nomi restano disponibili a VoiceOver / TalkBack tramite etichette di accessibilità.
 
@@ -371,4 +371,4 @@ Chi usa l’app deve tenere presenti questi punti:
 
 ---
 
-_Documento non ufficiale · Versione app di riferimento {{version}} · Stampabile · © Stefano Monolo: smnl.dev_
+_OpenAIB · Documento non ufficiale · Versione app di riferimento {{version}} · Stampabile · © Stefano Monolo: smnl.dev_

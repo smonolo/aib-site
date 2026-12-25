@@ -21,14 +21,21 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { marked } from 'marked'
 import puppeteer from 'puppeteer'
+import { neutralPalette } from '../lib/brand/palette.ts'
+import {
+  LOGO_MARK_TRANSFORM,
+  LOGO_VIEW_BOX,
+  WORDMARK_PATH,
+} from '../lib/brand/wordmark.ts'
+import { markPaths } from './mark-markup.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'public/docs')
 const assetDir = join(root, 'content/camera/bodies')
 
-const DOC_VERSION_IT = '24 dicembre 2026'
-const DOC_VERSION_EN = '24 December 2026'
-const APP_VERSION = '1.4.0'
+const DOC_VERSION_IT = '25 dicembre 2026'
+const DOC_VERSION_EN = '25 December 2026'
+const APP_VERSION = '1.4.1'
 
 const docs = [
   {
@@ -38,7 +45,7 @@ const docs = [
     lang: 'it',
     date: DOC_VERSION_IT,
     title: 'AIB Camera: Guida operativa',
-    footerLabel: `AIB Camera: Guida operativa · app ${APP_VERSION} · ${DOC_VERSION_IT}`,
+    footerLabel: `OpenAIB · AIB Camera: Guida operativa · app ${APP_VERSION} · ${DOC_VERSION_IT}`,
     pageLabel: 'Pagina',
   },
   {
@@ -48,7 +55,7 @@ const docs = [
     lang: 'en',
     date: DOC_VERSION_EN,
     title: 'AIB Camera: Field guide',
-    footerLabel: `AIB Camera: Field guide · app ${APP_VERSION} · ${DOC_VERSION_EN}`,
+    footerLabel: `OpenAIB · AIB Camera: Field guide · app ${APP_VERSION} · ${DOC_VERSION_EN}`,
     pageLabel: 'Page',
   },
 ]
@@ -60,14 +67,14 @@ const sharedCss = `
     --muted: #3f3f46;
     --line: #d4d4d8;
     --wash: #f4f4f5;
-    --accent: #0b5fff;
+    --accent: #171717;
     --warn-bg: #fff7ed;
     --warn-border: #fb923c;
     --info-bg: #f0f9ff;
     --info-border: #38bdf8;
   }
   body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: Geist, "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 10.5pt;
     line-height: 1.5;
     color: var(--ink);
@@ -99,7 +106,8 @@ const sharedCss = `
   li::marker { color: var(--muted); }
   strong { font-weight: 600; }
   em { color: var(--muted); font-style: italic; }
-  a { color: var(--accent); text-decoration: none; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; }
+  .logo { display: block; height: 26px; margin: 0 0 22px; }
   hr {
     border: none;
     border-top: 1px solid var(--line);
@@ -120,7 +128,7 @@ const sharedCss = `
   }
   th { background: var(--wash); font-weight: 600; }
   code {
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
     font-size: 8.8pt;
     background: var(--wash);
     padding: 0.08em 0.32em;
@@ -166,6 +174,9 @@ const executablePath =
     }
   })
 
+const ink = neutralPalette.text.light
+const logo = `<svg class="logo" role="img" aria-label="OpenAIB" viewBox="${LOGO_VIEW_BOX}"><g transform="${LOGO_MARK_TRANSFORM}">${markPaths({ ink })}</g><path fill="${ink}" d="${WORDMARK_PATH}"/></svg>`
+
 await mkdir(outDir, { recursive: true })
 await mkdir(assetDir, { recursive: true })
 
@@ -190,6 +201,7 @@ try {
 <head>
   <meta charset="utf-8" />
   <title>${doc.title}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:ital,wght@0,400;0,600;0,700;1,400&family=Geist+Mono:wght@400&display=block" />
   <style>
     @page { size: A4; margin: 16mm 15mm 18mm; }
     ${sharedCss}
@@ -197,6 +209,7 @@ try {
   </style>
 </head>
 <body>
+${logo}
 ${body}
 </body>
 </html>`

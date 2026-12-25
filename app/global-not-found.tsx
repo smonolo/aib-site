@@ -6,7 +6,7 @@ import { rootMetadata } from '@/lib/metadata'
 export { viewport } from '@/lib/metadata'
 export const metadata: Metadata = {
   ...rootMetadata('it'),
-  title: '404 · AIB',
+  title: '404 · OpenAIB',
 }
 
 export default function GlobalNotFound() {

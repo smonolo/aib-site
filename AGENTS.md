@@ -8,12 +8,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# AGENTS.md: AIB site
+# AGENTS.md: OpenAIB site
 
-Marketing site for the AIB product family at **aib.smnl.dev**. Product apps live in sibling repos (`../aib-camera`, `../aib-sitac`).
+Marketing site for OpenAIB, the brand behind AIB Camera and AIB SITAC, at **aib.smnl.dev**. Product apps live in sibling repos (`../aib-camera`, `../aib-sitac`).
 
 ## Product constraints
 
+- **Names.** The brand is **OpenAIB**; the products are **AIB Camera** and **AIB SITAC**, part of OpenAIB. “AIB” alone means only antincendio boschivo. The domain is still aib.smnl.dev.
 - **Public audience.** Never imply membership, affiliation, or restricted access.
 - **Test status.** AIB Camera is public on iOS and coming soon on Android (in testing there); AIB SITAC is a test version. Keep the notices described in [DESIGN.md](./DESIGN.md).
 - **Unofficial.** No Protezione Civile / VVF / Regione logos or endorsement language.

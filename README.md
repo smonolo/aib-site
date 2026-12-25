@@ -1,6 +1,6 @@
-# AIB site
+# OpenAIB site
 
-Marketing home for the AIB product family: [aib.smnl.dev](https://aib.smnl.dev).
+Home of **OpenAIB**, the brand behind AIB Camera and AIB SITAC: [aib.smnl.dev](https://aib.smnl.dev).
 
 | Path       | Product                                                                                           |
 | ---------- | ------------------------------------------------------------------------------------------------- |

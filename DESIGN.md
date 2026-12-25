@@ -1,4 +1,4 @@
-# AIB design system
+# OpenAIB design system
 
 The idea is **one piece of ground, and the instruments that measure it**. AIB Camera records a point on the ground and AIB SITAC draws the whole situation, so every graphic is either the terrain or a tool for reading it: compass, clinometer, bearing, scale bar, survey point. If a decoration could appear on any other product’s site, leave it out.
 
@@ -16,7 +16,7 @@ The public summary of these rules is the `/brand` page (`components/pages/brand.
 | Relief      | `public/brand/relief.svg`      | That same terrain raised and seen at an angle, always on the dark canvas                    |
 | Instruments | `lib/brand/drawings.ts`        | Plain path data, shared by the site, the share cards and the exported files                 |
 
-- `npm run brand:terrain` rebuilds the terrain, the relief and the profile, `npm run brand:kit` exports every piece as SVG (light and dark) to `brand/`, `npm run brand:icons` rebuilds the app icons and favicons, and `npm run brand:share-cards` rebuilds `public/og/`. `npm run brand:press-kit` then packs the logos, marks, share cards and the texts in `content/press/` into the ZIP offered on `/brand`. Run the last four, in this order, after changing the mark or a drawing. Never edit the output by hand. The icons, share cards and press kit need a browser: set `PUPPETEER_EXECUTABLE_PATH` if puppeteer cannot find one.
+- `npm run brand:terrain` rebuilds the terrain, the relief and the profile, `npm run brand:kit` exports every piece as SVG (light and dark) to `brand/`, `npm run brand:icons` rebuilds the app icons and favicons, and `npm run brand:share-cards` rebuilds `public/og/`. `npm run brand:press-kit` then packs the logos, marks, share cards and the texts in `content/press/` into the ZIP offered on `/brand`. Run the last four, in this order, after changing the mark or a drawing. AIB Camera and AIB SITAC copy their app icons, splash and favicons from `brand/icons/`. Never edit the output by hand. The icons, share cards and press kit need a browser: set `PUPPETEER_EXECUTABLE_PATH` if puppeteer cannot find one.
 - Terrain lines are thin, with every fourth line thicker, as on a printed map. They are always neutral, except on the sample incident map.
 - Instruments use only the tones in `drawings.ts`: ink, faint, paper, solid and red, with a 1.5px line and one dash pattern. A new drawing must be a real instrument or survey sign that explains the feature next to it: no people, documents, devices or clouds.
 - Each drawing has exactly one red accent, on the thing being measured or read.

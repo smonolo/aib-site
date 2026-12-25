@@ -46,7 +46,7 @@ It is for **anyone** who uses the app: citizens, volunteers, or others, to docum
 
 ## 2. What AIB Camera is
 
-AIB Camera is an **independent, unofficial** mobile app for field photography in wildfire response and similar situations. It is **open to anyone**: not limited to a specific organization or only to professional operators. It lets you:
+AIB Camera is an **independent, unofficial** mobile app for field photography in wildfire response and similar situations. It is part of [OpenAIB](https://aib.smnl.dev/en), together with the tactical map [AIB SITAC](https://aib.smnl.dev/en/sitac). It is **open to anyone**: not limited to a specific organization or only to professional operators. It lets you:
 
 - take photos with the rear camera;
 - print on the JPEG (visual stamp) date, time, position, and, when available, place and other context;
@@ -132,7 +132,7 @@ A bottom tab bar with **icons only**: the native system bar on iOS, docked to th
 1. **Camera**: capture and stamp preview
 2. **Map**: effective point (Me or Aimed), the same **Aim** sheet as Camera, stamp-parity info, copy, open in system Maps, and save the map as a stamped in-app photo
 3. **Photos**: in-app gallery
-4. **Settings**: language (Italiano / English), permissions, version and install ID (tap to copy), capture log, links to this guide, the privacy policy, the terms, and the weather data credit. Stamp settings open from the icon at the top right of the camera.
+4. **Settings**: language (Italiano / English), permissions, version and install ID (tap to copy), capture log, links to the OpenAIB site, this guide, the privacy policy, the terms, and the weather data credit. Stamp settings open from the icon at the top right of the camera.
 
 Names stay available to VoiceOver / TalkBack via accessibility labels.
 
@@ -371,4 +371,4 @@ Anyone using the app should keep these points in mind:
 
 ---
 
-_Unofficial document · Reference app version {{version}} · Printable · © Stefano Monolo: smnl.dev_
+_OpenAIB · Unofficial document · Reference app version {{version}} · Printable · © Stefano Monolo: smnl.dev_

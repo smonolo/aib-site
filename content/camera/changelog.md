@@ -2,6 +2,11 @@
 
 # Novità: AIB Camera
 
+## 1.4.1 (25 dicembre 2026)
+
+- **Nuova icona:** AIB Camera ora fa parte di **OpenAIB**, insieme ad AIB SITAC. Cambiano l’icona dell’app e la schermata di avvio; foto, impostazioni e album «AIB Camera» restano come prima.
+- **Impostazioni:** nuovo link al sito di OpenAIB.
+
 ## 1.4.0 (23 dicembre 2026)
 
 - **Permessi al primo avvio:** richieste **in sequenza** (Fotocamera → Posizione → Foto) anziché sovrapposte, così la finestra di sistema per l’accesso a Foto compare in modo affidabile senza bloccare il mirino.

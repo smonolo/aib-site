@@ -107,7 +107,7 @@ export type UiCopy = {
 const it: UiCopy = {
   skipToContent: 'Vai al contenuto',
   homeAriaLabel: 'OpenAIB, pagina iniziale',
-  productsNav: 'Prodotti AIB',
+  productsNav: 'Prodotti OpenAIB',
   languageAndTheme: 'Lingua e tema',
   languageLabel: 'Lingua',
   languageSelect: 'Seleziona lingua',
@@ -194,7 +194,7 @@ const it: UiCopy = {
     home: 'Torna alla home',
   },
   hub: {
-    metaTitle: 'AIB: app indipendenti per l’antincendio boschivo',
+    metaTitle: 'OpenAIB: app indipendenti per l’antincendio boschivo',
     metaDescription:
       'AIB Camera imprime data, ora e coordinate GPS sulle foto. AIB SITAC è una mappa tattica condivisa, in versione di prova. Non ufficiali, senza account.',
     title: 'Fotografa il punto.\nCondividi la mappa.',
@@ -244,7 +244,7 @@ const it: UiCopy = {
 const en: UiCopy = {
   skipToContent: 'Skip to content',
   homeAriaLabel: 'OpenAIB home',
-  productsNav: 'AIB products',
+  productsNav: 'OpenAIB products',
   languageAndTheme: 'Language and theme',
   languageLabel: 'Language',
   languageSelect: 'Select language',
@@ -331,7 +331,7 @@ const en: UiCopy = {
     home: 'Back to home',
   },
   hub: {
-    metaTitle: 'AIB: independent apps for wildfire response',
+    metaTitle: 'OpenAIB: independent apps for wildfire response',
     metaDescription:
       'AIB Camera stamps date, time and GPS coordinates on photos. AIB SITAC is a shared tactical map, in testing. Unofficial, no account needed.',
     title: 'Capture the point.\nShare the map.',

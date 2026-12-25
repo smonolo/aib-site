@@ -7,7 +7,7 @@ export const GA_MEASUREMENT_ID = 'G-ZCXPTR0N5H'
 export const GA_COOKIES = ['_ga', `_ga_${GA_MEASUREMENT_ID.slice(2)}`]
 
 export const site = {
-  name: 'AIB',
+  name: 'OpenAIB',
   tagline: 'Strumenti indipendenti per antincendio boschivo',
   description:
     'Fotocamera di campo e mappa tattica per antincendio boschivo: AIB Camera e AIB SITAC.',

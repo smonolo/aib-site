@@ -229,7 +229,7 @@ const it: AibCopy = {
       'Come usare AIB Camera sul campo: permessi, scatto, timbro con coordinate, galleria, registro scatti e limiti. Da leggere online o scaricare in PDF.',
     heading: 'Guida operativa',
     leadHtml:
-      'Come funziona AIB Camera sul campo: permessi, scatto, timbro, galleria e registro scatti. Versione di riferimento <strong>1.4.0</strong>.',
+      'Come funziona AIB Camera sul campo: permessi, scatto, timbro, galleria e registro scatti. Versione di riferimento <strong>1.4.1</strong>.',
     downloadPdf: 'Scarica PDF',
     openPdf: 'Apri PDF',
     pdfHref: '/docs/aib-camera-guida-operativa.pdf',
@@ -241,7 +241,7 @@ const it: AibCopy = {
       'Registro delle versioni di AIB Camera: cosa è cambiato in ogni versione, dalla 1.0.0 alla versione corrente.',
     heading: 'Novità',
     leadHtml:
-      'Cosa è cambiato in ogni versione. Quella corrente è la <strong>1.4.0</strong>, su App Store per iPhone e presto su Android.',
+      'Cosa è cambiato in ogni versione. Quella corrente è la <strong>1.4.1</strong>, su App Store per iPhone e presto su Android.',
   },
   privacy: {
     title: 'Informativa privacy: AIB Camera',
@@ -504,7 +504,7 @@ const en: AibCopy = {
       'How to use AIB Camera in the field: permissions, capture, coordinate stamp, gallery, capture log and limits. Read it online or download the PDF.',
     heading: 'Field guide',
     leadHtml:
-      'How AIB Camera works in the field: permissions, capture, stamp, gallery, and capture log. Reference version <strong>1.4.0</strong>.',
+      'How AIB Camera works in the field: permissions, capture, stamp, gallery, and capture log. Reference version <strong>1.4.1</strong>.',
     downloadPdf: 'Download PDF',
     openPdf: 'Open PDF',
     pdfHref: '/docs/aib-camera-field-guide.pdf',
@@ -516,7 +516,7 @@ const en: AibCopy = {
       'AIB Camera release notes: what changed in each version, from 1.0.0 to the current release.',
     heading: 'Changelog',
     leadHtml:
-      'What changed in each version. The current one is <strong>1.4.0</strong>, on the App Store for iPhone and coming soon to Android.',
+      'What changed in each version. The current one is <strong>1.4.1</strong>, on the App Store for iPhone and coming soon to Android.',
   },
   privacy: {
     title: 'Privacy policy: AIB Camera',
