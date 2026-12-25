@@ -130,7 +130,7 @@ const it = {
     description:
       'Come usare AIB SITAC: creare un intervento, disegnare simboli e aree sulla mappa, scorrere la timeline, impostare una password ed esportare.',
     heading: 'Guida',
-    lead: 'Guida breve per provare la mappa. L’interfaccia è in italiano; tema chiaro o scuro (predefinito: sistema).',
+    lead: 'Guida breve per provare la mappa. L’interfaccia è in italiano e in inglese, con tema chiaro o scuro: si cambiano in fondo a ogni pagina.',
     status: 'Versione di prova: non usarla per gestire emergenze reali.',
     sections: [
       {
@@ -155,7 +155,7 @@ const it = {
         paragraphs: [
           'Nella vista mappa non ci sono navbar/footer del sito. Su desktop: sidebar a sinistra e mappa a destra. Su telefono: mappa a tutto schermo e menu (☰) in alto a sinistra che apre la stessa sidebar a cassetto; scegliendo uno strumento il menu si chiude.',
           'Nella sidebar: logo (torna alla home), titolo intervento (lucchetto se protetto), poi «Cursore» e simboli (Freccia / Forma / Testo e tattici non ufficiali). In modalità cursore, tocca un segno per selezionarlo: un bordo bianco lo evidenzia. Il tocco sul vuoto deseleziona.',
-          'Sotto: impostazioni, «Esporta», «Informazioni» (su aib.smnl.dev/sitac). In fondo: il tuo nome e l’icona tema. Rinomina/password solo in «Ora» e solo dall’account che ha creato l’intervento.',
+          'Sotto: impostazioni, «Esporta», «Informazioni» (su aib.smnl.dev/sitac). In fondo: il tuo nome e il pulsante «Lingua e tema». Rinomina/password solo in «Ora» e solo dall’account che ha creato l’intervento.',
         ],
       },
       {
@@ -209,6 +209,7 @@ const it = {
       'L’app non include SDK di analytics di default.',
       'Senza account, il nome che scrivi sulla mappa resta in localStorage del browser. Quando aggiungi, sposti, modifichi o rimuovi un segno, quel nome, o il nome completo dell’account, viene copiato sull’evento (actorLabel).',
       'La preferenza di tema (sistema / chiaro / scuro) resta in localStorage se la cambi dal predefinito (sistema).',
+      'Se scegli la lingua, la scelta resta per un anno in un cookie tecnico (aib-sitac-lang). Altrimenti si usa la lingua del browser.',
       'Le tile della mappa arrivano da server HOT OSM / openstreetmap.fr, che possono vedere IP e coordinate delle tile richieste.',
       'Guida, Privacy e Termini dall’app si aprono sul sito aib.smnl.dev/sitac (niente copie in-app).',
     ],
@@ -266,6 +267,11 @@ const it = {
         data: 'Preferenza tema (sistema / chiaro / scuro)',
         where: 'localStorage del browser',
         why: 'Ricordare il tema UI',
+      },
+      {
+        data: 'Lingua scelta (cookie tecnico, dura un anno)',
+        where: 'Browser, solo se la cambi',
+        why: 'Mostrare l’app nella lingua scelta',
       },
       {
         data: 'Richieste tile mappa (zoom/x/y)',
@@ -362,11 +368,11 @@ const en = {
     },
     how: {
       point: 'Tap the map to place it, even on top of an area.',
-      line: 'Tap to add points to the line. Double-tap or press “Termina” to finish.',
+      line: 'Tap to add points to the line. Double-tap or press “Finish” to finish.',
       arrow:
-        'Tap the start and the tip of the arrow, with more points if needed. Double-tap or press “Termina” to finish.',
+        'Tap the start and the tip of the arrow, with more points if needed. Double-tap or press “Finish” to finish.',
       polygon:
-        'Tap the corners of the area. Double-tap or press “Termina” to finish.',
+        'Tap the corners of the area. Double-tap or press “Finish” to finish.',
     },
   },
   demo: {
@@ -440,24 +446,24 @@ const en = {
     description:
       'How to use AIB SITAC: create an incident, draw symbols and areas on the map, move through the timeline, set a password and export.',
     heading: 'Guide',
-    lead: 'Short guide to trying the map. The app UI is in Italian; light or dark theme (default: system).',
+    lead: 'Short guide to trying the map. The app is available in Italian and English, with a light or dark theme: change both at the bottom of any page.',
     status: 'Test version: do not use it to manage real emergencies.',
     sections: [
       {
         title: '1. Create or open an incident',
         paragraphs: [
-          'Home is the **incident list** (**Interventi**), searchable by title: open one, or press **Nuovo intervento** (new incident), sign in if you have not already, and choose a title and an optional password (minimum 4 characters). The list is public: without a password, anyone can open the incident and edit the map.',
+          'Home is the **Incidents** list, searchable by title: open one, or press **New incident**, sign in if you have not already, and choose a title and an optional password (minimum 4 characters). The list is public: without a password, anyone can open the incident and edit the map.',
           'When creating, if the browser allows it, the map may center on your location; otherwise it uses the default center. If the incident already has marks, the map opens framed on all of them.',
           'Incidents do not expire. Each incident can hold up to 2,000 changes.',
-          'Create an account from **Accedi** (sign in) with your full name, an email and a password. **I miei interventi** (my incidents) lists the ones you created, where you can rename them, change their password or delete them; in **Impostazioni** (settings) you change your name and password or delete the account. If you created an incident without an account in the past, open it from the same browser and choose **Salva nel mio account** (save to my account) in its settings. If you forget your password, write to stefano@smnl.dev.',
+          'Create an account from **Sign in** with your full name, an email and a password. **My incidents** lists the ones you created, where you can rename them, change their password or delete them; in **Settings** you change your name and password or delete the account. If you created an incident without an account in the past, open it from the same browser and choose **Save to my account** in its settings. If you forget your password, write to stefano@smnl.dev.',
           'Open the room from the link or the list. If it is protected, you see the map (basemap) with a required password dialog: until you unlock, detail/event requests do not run and tools stay disabled. After unlock, the password stays in the browser’s sessionStorage for that room (cleared when the session ends).',
         ],
       },
       {
         title: '2. Your name',
         paragraphs: [
-          'Every mark carries the name of whoever added it, shown on the timeline. With an account it is always your full name, which you change in **Impostazioni** (settings).',
-          'You can collaborate without an account too: at your first mark you are asked for a name (e.g. Dispatch / Crew lead), which stays saved in the browser. Change it from **Il tuo nome** (your name), at the bottom of the map sidebar.',
+          'Every mark carries the name of whoever added it, shown on the timeline. With an account it is always your full name, which you change in **Settings**.',
+          'You can collaborate without an account too: at your first mark you are asked for a name (e.g. Dispatch / Crew lead), which stays saved in the browser. Change it from **Your name**, at the bottom of the map sidebar.',
         ],
       },
       {
@@ -465,7 +471,7 @@ const en = {
         paragraphs: [
           'In map view there is no site navbar/footer. On desktop: sidebar on the left and map on the right. On phone: full-screen map and a menu (☰) top left that opens the same drawer sidebar; choosing a tool closes the menu.',
           'In the sidebar: logo (back to home), incident title (lock if protected), then “Cursor” and symbols (Arrow / Shape / Text and unofficial tactical icons). In cursor mode, tap a mark to select it: a white outline highlights it. Tap empty space to deselect.',
-          'Below: settings, “Export”, “Information” (on aib.smnl.dev/sitac). At the bottom: your name and the theme icon. Rename/password only in “Now” and only from the account that created the incident.',
+          'Below: settings, “Export”, “Information” (on aib.smnl.dev/sitac). At the bottom: your name and the “Language and theme” button. Rename/password only in “Now” and only from the account that created the incident.',
         ],
       },
       {
@@ -477,7 +483,7 @@ const en = {
       {
         title: '5. Floating timeline at the top',
         paragraphs: [
-          'Top of the map (may wrap on two lines on phone): every add, move, text edit, or remove is an automatic step. Use the slider, ← →, or “« / »” for start/end (live). The current step goes in ?step= in the URL; “Copy link” includes the step you are viewing. On a past step the tools are turned off: tap “Torna a ora” (back to now) to edit again.',
+          'Top of the map (may wrap on two lines on phone): every add, move, text edit, or remove is an automatic step. Use the slider, ← →, or “« / »” for start/end (live). The current step goes in ?step= in the URL; “Copy link” includes the step you are viewing. On a past step the tools are turned off: tap “Back to now” to edit again.',
         ],
       },
       {
@@ -519,6 +525,7 @@ const en = {
       'The app includes no analytics SDK by default.',
       'Without an account, the name you type on the map stays in the browser’s localStorage. When you add, move, edit, or remove a mark, that name, or your account’s full name, is copied onto the event (actorLabel).',
       'Theme preference (system / light / dark) stays in localStorage if you change it from the default (system).',
+      'If you choose a language, the choice stays for one year in a strictly technical cookie (aib-sitac-lang). Otherwise the browser’s language is used.',
       'Map tiles come from HOT OSM / openstreetmap.fr servers, which may see your IP and the coordinates of requested tiles.',
       'Guide, Privacy, and Terms from the app open on aib.smnl.dev/sitac (no in-app copies).',
     ],
@@ -576,6 +583,11 @@ const en = {
         data: 'Theme preference (system / light / dark)',
         where: 'Browser localStorage',
         why: 'Remember UI theme',
+      },
+      {
+        data: 'Chosen language (strictly technical cookie, lasts one year)',
+        where: 'Browser, only if you change it',
+        why: 'Show the app in the chosen language',
       },
       {
         data: 'Map tile requests (zoom/x/y)',
