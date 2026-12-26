@@ -139,7 +139,7 @@ const it = {
           'La home è l’elenco **Interventi**, con ricerca per titolo: aprine uno oppure premi **Nuovo intervento**, accedi se non l’hai già fatto e scegli titolo e password (opzionale, minimo 4 caratteri). L’elenco è pubblico: senza password, chiunque può aprire l’intervento e modificare la mappa.',
           'In creazione, se il browser lo consente, la mappa può centrarsi sulla tua posizione; altrimenti usa il centro predefinito. Se l’intervento ha già dei segni, all’apertura la mappa li inquadra tutti.',
           'Gli interventi non scadono. Ogni intervento può contenere fino a 2.000 modifiche.',
-          'L’account si crea da **Accedi** con nome completo, email e password. In **I miei interventi** trovi quelli che hai creato e puoi rinominarli, cambiarne la password o eliminarli; in **Impostazioni** cambi nome e password o elimini l’account. Se in passato hai creato un intervento senza account, aprilo dallo stesso browser e scegli **Salva nel mio account** nelle sue impostazioni. Per una password dimenticata scrivi a stefano@smnl.dev.',
+          'L’account si crea da **Accedi** con nome completo, email e password. In **I miei interventi** trovi quelli che hai creato e puoi rinominarli, cambiarne la password o eliminarli; in **Impostazioni**, nel menu con il tuo nome in alto a destra, cambi nome e password o elimini l’account. Se in passato hai creato un intervento senza account, aprilo dallo stesso browser e scegli **Salva nel mio account** nelle sue impostazioni. Per una password dimenticata scrivi a stefano@smnl.dev.',
           'Apri la stanza dal link o dall’elenco. Se è protetta, vedi la mappa (basemap) con un dialogo password obbligatorio: finché non sblocchi non partono richieste di dettaglio/eventi e gli strumenti restano disattivati. Dopo lo sblocco la password resta in sessionStorage del browser per quella stanza (si chiude con la sessione).',
         ],
       },
@@ -155,7 +155,7 @@ const it = {
         paragraphs: [
           'Nella vista mappa non ci sono navbar/footer del sito. Su desktop: sidebar a sinistra e mappa a destra. Su telefono: mappa a tutto schermo e menu (☰) in alto a sinistra che apre la stessa sidebar a cassetto; scegliendo uno strumento il menu si chiude.',
           'Nella sidebar: logo (torna alla home), titolo intervento (lucchetto se protetto), poi «Cursore» e simboli (Freccia / Forma / Testo e tattici non ufficiali). In modalità cursore, tocca un segno per selezionarlo: un bordo bianco lo evidenzia. Il tocco sul vuoto deseleziona.',
-          'Sotto: impostazioni, «Esporta», «Informazioni» (su aib.smnl.dev/sitac). In fondo: il tuo nome e il pulsante «Lingua e tema». Rinomina/password solo in «Ora» e solo dall’account che ha creato l’intervento.',
+          'Sotto: impostazioni, «Esporta», «Informazioni» (su aib.smnl.dev/sitac). In fondo: il tuo nome e i menu per lingua e tema. Rinomina/password solo in «Ora» e solo dall’account che ha creato l’intervento.',
         ],
       },
       {
@@ -455,7 +455,7 @@ const en = {
           'Home is the **Incidents** list, searchable by title: open one, or press **New incident**, sign in if you have not already, and choose a title and an optional password (minimum 4 characters). The list is public: without a password, anyone can open the incident and edit the map.',
           'When creating, if the browser allows it, the map may center on your location; otherwise it uses the default center. If the incident already has marks, the map opens framed on all of them.',
           'Incidents do not expire. Each incident can hold up to 2,000 changes.',
-          'Create an account from **Sign in** with your full name, an email and a password. **My incidents** lists the ones you created, where you can rename them, change their password or delete them; in **Settings** you change your name and password or delete the account. If you created an incident without an account in the past, open it from the same browser and choose **Save to my account** in its settings. If you forget your password, write to stefano@smnl.dev.',
+          'Create an account from **Sign in** with your full name, an email and a password. **My incidents** lists the ones you created, where you can rename them, change their password or delete them; in **Settings**, in the menu with your name at the top right, you change your name and password or delete the account. If you created an incident without an account in the past, open it from the same browser and choose **Save to my account** in its settings. If you forget your password, write to stefano@smnl.dev.',
           'Open the room from the link or the list. If it is protected, you see the map (basemap) with a required password dialog: until you unlock, detail/event requests do not run and tools stay disabled. After unlock, the password stays in the browser’s sessionStorage for that room (cleared when the session ends).',
         ],
       },
@@ -471,7 +471,7 @@ const en = {
         paragraphs: [
           'In map view there is no site navbar/footer. On desktop: sidebar on the left and map on the right. On phone: full-screen map and a menu (☰) top left that opens the same drawer sidebar; choosing a tool closes the menu.',
           'In the sidebar: logo (back to home), incident title (lock if protected), then “Cursor” and symbols (Arrow / Shape / Text and unofficial tactical icons). In cursor mode, tap a mark to select it: a white outline highlights it. Tap empty space to deselect.',
-          'Below: settings, “Export”, “Information” (on aib.smnl.dev/sitac). At the bottom: your name and the “Language and theme” button. Rename/password only in “Now” and only from the account that created the incident.',
+          'Below: settings, “Export”, “Information” (on aib.smnl.dev/sitac). At the bottom: your name and the language and theme menus. Rename/password only in “Now” and only from the account that created the incident.',
         ],
       },
       {
