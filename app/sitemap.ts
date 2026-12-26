@@ -8,6 +8,7 @@ const routes = [
   '/camera/changelog',
   '/camera/privacy',
   '/camera/terms',
+  '/camera/accessibility',
   '/sitac',
   '/sitac/guide',
   '/sitac/privacy',

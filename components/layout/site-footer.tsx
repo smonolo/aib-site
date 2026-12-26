@@ -40,6 +40,7 @@ export function SiteFooter() {
         { path: '/camera/changelog', label: camera.changelog },
         { path: '/camera/privacy', label: camera.privacy },
         { path: '/camera/terms', label: camera.terms },
+        { path: '/camera/accessibility', label: camera.accessibility },
       ],
     },
     {

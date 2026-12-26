@@ -11,6 +11,7 @@ export type AibCopy = {
     changelog: string
     privacy: string
     terms: string
+    accessibility: string
     langIt: string
     langEn: string
     langSwitchAria: string
@@ -133,6 +134,24 @@ export type AibCopy = {
     contactsBodyHtml: string
     contactsMailHtml: string
   }
+  accessibility: {
+    title: string
+    description: string
+    heading: string
+    updated: string
+    intro: string
+    supportTitle: string
+    support: Feature[]
+    gesturesTitle: string
+    gesturesLead: string
+    gestures: Feature[]
+    limitsTitle: string
+    limitsLead: string
+    limits: string[]
+    contactTitle: string
+    contactBody: string
+    contactEmergency: string
+  }
 }
 
 const it: AibCopy = {
@@ -142,6 +161,7 @@ const it: AibCopy = {
     changelog: 'Novità',
     privacy: 'Privacy',
     terms: 'Termini',
+    accessibility: 'Accessibilità',
     langIt: 'IT',
     langEn: 'EN',
     langSwitchAria: 'Seleziona lingua',
@@ -407,6 +427,80 @@ const it: AibCopy = {
     contactsMailHtml:
       'Domande sui termini o sull’app: <a href="mailto:stefano@smnl.dev">stefano@smnl.dev</a>.',
   },
+  accessibility: {
+    title: 'Accessibilità: AIB Camera',
+    description:
+      'Come usare AIB Camera su iPhone con VoiceOver, testo più grande e tema scuro, le alternative ai gesti e i limiti noti.',
+    heading: 'Accessibilità di AIB Camera',
+    updated:
+      'Ultimo aggiornamento: 26 dicembre 2026 · Versione 1.4.1 per iPhone',
+    intro:
+      'AIB Camera deve permettere a chiunque di scattare e condividere una foto con luogo e ora. Qui trovi cosa offre oggi l’app e dove deve ancora migliorare.',
+    supportTitle: 'Cosa offre l’app',
+    support: [
+      {
+        title: 'VoiceOver',
+        body: 'Le schede e i comandi principali della fotocamera, della mappa e della foto aperta hanno un nome che VoiceOver può leggere, anche quando mostrano solo un’icona. Il nome del flash dice se è acceso o spento, quello dello zoom il fattore attuale.',
+      },
+      {
+        title: 'Testo più grande',
+        body: 'I testi dell’interfaccia seguono la dimensione scelta nelle impostazioni di iPhone. Il timbro ha una regolazione separata: piccolo, medio o grande.',
+      },
+      {
+        title: 'Tema chiaro e scuro',
+        body: 'L’app segue il tema di iPhone, oppure puoi sceglierne uno fisso nelle Impostazioni. La cartografia resta sempre chiara.',
+      },
+      {
+        title: 'Timbro leggibile',
+        body: 'Puoi rendere più opaco lo sfondo del timbro, fino al 100%, per staccare il testo dalla foto.',
+      },
+      {
+        title: 'Non solo colore',
+        body: 'Il punto mirato è indicato anche a parole sul timbro, il flash cambia icona e i messaggi di errore hanno sempre un testo.',
+      },
+      {
+        title: 'Non solo suono',
+        body: 'Nessuna informazione arriva solo tramite un suono.',
+      },
+    ],
+    gesturesTitle: 'Alternative ai gesti',
+    gesturesLead: 'Ogni gesto sul mirino e sulla mappa ha un’alternativa.',
+    gestures: [
+      {
+        title: 'Pizzicare per lo zoom',
+        body: 'Usa il pulsante dello zoom e scegli un fattore dal menu.',
+      },
+      {
+        title: 'Tenere premuto il mirino',
+        body: 'Usa il pulsante Punta, nella fotocamera o nella mappa.',
+      },
+      {
+        title: 'Scorrere verso le foto',
+        body: 'Usa la scheda Foto o l’anteprima dell’ultimo scatto.',
+      },
+      {
+        title: 'Trascinare il punto mirato',
+        body: 'Rivolgi il telefono verso il punto, apri Punta e scrivi la distanza in metri.',
+      },
+    ],
+    limitsTitle: 'Limiti noti',
+    limitsLead: 'Questi punti possono rendere l’app più difficile da usare:',
+    limits: [
+      'Nella galleria VoiceOver non distingue le foto per nome e non dice quali sono selezionate. Per aprire l’ultimo scatto usa l’anteprima nella fotocamera.',
+      'Nella configurazione del timbro gli interruttori non leggono la voce a cui si riferiscono: il nome si trova subito prima.',
+      'Nelle scelte affiancate, come tema, lingua e Qui/Mirato, VoiceOver non dice quale opzione è attiva.',
+      'I messaggi di conferma e di errore scompaiono dopo circa 4 secondi e VoiceOver potrebbe non annunciarli.',
+      'L’app non descrive a voce cosa inquadra la fotocamera, e la cartografia è solo visiva.',
+      'Il testo stampato sulla foto fa parte dell’immagine. Per inviarlo in una forma leggibile dagli screen reader, copia le informazioni dalla scheda Mappa quando scatti: riguardano il punto attuale, non le foto precedenti.',
+      'Con i caratteri molto grandi alcune etichette possono risultare tagliate.',
+      'I suggerimenti nei campi di testo vuoti hanno un contrasto basso.',
+    ],
+    contactTitle: 'Segnala un problema',
+    contactBody:
+      'Se qualcosa ti impedisce di usare l’app, scrivi indicando il modello di iPhone, la versione dell’app e la funzione di accessibilità che usi:',
+    contactEmergency:
+      'Questo indirizzo non serve per le emergenze: in caso di incendio chiama il 112.',
+  },
 }
 
 const en: AibCopy = {
@@ -416,6 +510,7 @@ const en: AibCopy = {
     changelog: 'Changelog',
     privacy: 'Privacy',
     terms: 'Terms',
+    accessibility: 'Accessibility',
     langIt: 'IT',
     langEn: 'EN',
     langSwitchAria: 'Select language',
@@ -677,6 +772,80 @@ const en: AibCopy = {
       'Developer site: <a href="https://smnl.dev/?ref=aib-camera-terms">smnl.dev</a> · Terms URL: <a data-aib="terms">aib.smnl.dev/en/camera/terms</a> · Privacy: <a data-aib="privacy">aib.smnl.dev/en/camera/privacy</a>',
     contactsMailHtml:
       'Questions about the terms or the app: <a href="mailto:stefano@smnl.dev">stefano@smnl.dev</a>.',
+  },
+  accessibility: {
+    title: 'Accessibility: AIB Camera',
+    description:
+      'Using AIB Camera on iPhone with VoiceOver, larger text and the dark theme, plus alternatives to gestures and known limits.',
+    heading: 'AIB Camera accessibility',
+    updated: 'Last updated: 26 December 2026 · Version 1.4.1 for iPhone',
+    intro:
+      'AIB Camera should let anyone take and share a photo with its place and time. This page explains what the app offers today and where it still needs to improve.',
+    supportTitle: 'What the app offers',
+    support: [
+      {
+        title: 'VoiceOver',
+        body: 'The tabs and the main controls for the camera, the map and an open photo have names VoiceOver can read, even when they only show an icon. The flash name says whether it is on or off, and the zoom name gives the current level.',
+      },
+      {
+        title: 'Larger text',
+        body: 'Interface text follows the size set in your iPhone settings. The stamp has its own setting: small, medium or large.',
+      },
+      {
+        title: 'Light and dark themes',
+        body: 'The app follows your iPhone’s theme, or you can pick a fixed one in Settings. The map itself always stays light.',
+      },
+      {
+        title: 'Readable stamp',
+        body: 'You can make the stamp background more opaque, up to 100%, so the text stands out from the photo.',
+      },
+      {
+        title: 'Not colour alone',
+        body: 'The aimed target is also named in words on the stamp, the flash changes icon, and error messages always include text.',
+      },
+      {
+        title: 'Not sound alone',
+        body: 'No information is given only through sound.',
+      },
+    ],
+    gesturesTitle: 'Alternatives to gestures',
+    gesturesLead:
+      'Every gesture on the viewfinder and the map has an alternative.',
+    gestures: [
+      {
+        title: 'Pinch to zoom',
+        body: 'Use the zoom button and pick a level from the menu.',
+      },
+      {
+        title: 'Press and hold the viewfinder',
+        body: 'Use the Aim button, on the camera or the map.',
+      },
+      {
+        title: 'Swipe to photos',
+        body: 'Use the Photos tab or the preview of your latest shot.',
+      },
+      {
+        title: 'Drag the aimed target',
+        body: 'Point the phone at the target, open Aim and enter the distance in metres.',
+      },
+    ],
+    limitsTitle: 'Known limits',
+    limitsLead: 'These can make the app harder to use:',
+    limits: [
+      'In the gallery, VoiceOver does not tell photos apart by name or say which ones are selected. To open your latest shot, use the preview on the camera screen.',
+      'In the stamp settings, switches do not read out the item they control: its name comes just before.',
+      'In side-by-side choices, such as theme, language and Me/Target, VoiceOver does not say which option is active.',
+      'Confirmation and error messages disappear after about 4 seconds, and VoiceOver may not announce them.',
+      'The app does not describe aloud what the camera is pointing at, and the map itself is visual only.',
+      'Text stamped on a photo is part of the image. To send it in a form screen readers can read, copy the details from the Map tab when you take it: they describe the current point, not earlier photos.',
+      'At very large text sizes some labels may be cut off.',
+      'Hints in empty text fields have low contrast.',
+    ],
+    contactTitle: 'Report a problem',
+    contactBody:
+      'If something stops you from using the app, write to us with your iPhone model, the app version and the accessibility feature you use:',
+    contactEmergency:
+      'This address is not for emergencies: if there is a fire, call 112.',
   },
 }
 
