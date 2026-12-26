@@ -116,6 +116,43 @@ export function SitacPrivacyPage({ locale }: { locale: AibLocale }) {
         <p className={bodyClass}>{copy.privacy.shareBody}</p>
       </section>
 
+      <section className="space-y-3">
+        <h2 className={h2Class}>{copy.privacy.legalTitle}</h2>
+        <ul className={listClass}>
+          {copy.privacy.legal.map(item => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2Class}>{copy.privacy.recipientsTitle}</h2>
+        <ul className={listClass}>
+          {copy.privacy.recipients.map(item => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2Class}>{copy.privacy.retentionTitle}</h2>
+        <ul className={listClass}>
+          {copy.privacy.retention.map(item => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2Class}>{copy.privacy.rightsTitle}</h2>
+        <p className={bodyClass}>{copy.privacy.rights}</p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className={h2Class}>{copy.privacy.minorsTitle}</h2>
+        <p className={bodyClass}>{copy.privacy.minors}</p>
+      </section>
+
       <section className="space-y-2">
         <h2 className={h2Class}>{copy.privacy.contactTitle}</h2>
         <p className={bodyClass}>
