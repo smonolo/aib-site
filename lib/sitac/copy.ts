@@ -107,7 +107,7 @@ const it = {
       },
       {
         title: 'Tempo reale ed export',
-        body: 'Le modifiche degli altri compaiono sulla mappa da sole. Puoi esportare in GeoJSON o PNG.',
+        body: 'Le modifiche degli altri compaiono sulla mappa da sole. Puoi esportare la situazione in GeoJSON o PNG e lo storico dei segni in un file di testo.',
       },
     ],
     appCta: 'Prova l’app',
@@ -139,7 +139,7 @@ const it = {
           'La home è l’elenco **Interventi**, con ricerca per titolo: aprine uno oppure premi **Nuovo intervento**, accedi se non l’hai già fatto e scegli titolo e password (opzionale, minimo 4 caratteri). L’elenco è pubblico: senza password, chiunque può aprire l’intervento e modificare la mappa.',
           'In creazione, se il browser lo consente, la mappa può centrarsi sulla tua posizione; altrimenti usa il centro predefinito. Se l’intervento ha già dei segni, all’apertura la mappa li inquadra tutti.',
           'Gli interventi non scadono. Ogni intervento può contenere fino a 2.000 modifiche.',
-          'L’account si crea da **Accedi** con nome completo, email e password. In **I miei interventi** trovi quelli che hai creato e puoi rinominarli, cambiarne la password o eliminarli; in **Impostazioni**, nel menu con il tuo nome in alto a destra, cambi nome e password o elimini l’account. Se in passato hai creato un intervento senza account, aprilo dallo stesso browser e scegli **Salva nel mio account** nelle sue impostazioni. Per una password dimenticata scrivi a stefano@smnl.dev.',
+          'L’account si crea da **Accedi** con nome completo, email e password. In **I miei interventi** trovi quelli che hai creato e puoi rinominarli, cambiarne la password o eliminarli; in **Impostazioni**, nel menu con il tuo nome in alto a destra, cambi nome e password o elimini l’account. Se in passato hai creato un intervento senza account, aprilo dallo stesso browser e scegli **Salva nel mio account** nelle sue impostazioni. Se dimentichi la password, premi **Password dimenticata?** nella pagina di accesso: riceverai all’email dell’account un link per sceglierne una nuova. Le richieste sono gestite a mano, quindi può volerci un po’.',
           'Apri la stanza dal link o dall’elenco. Se è protetta, vedi la mappa (basemap) con un dialogo password obbligatorio: finché non sblocchi non partono richieste di dettaglio/eventi e gli strumenti restano disattivati. Dopo lo sblocco la password resta in sessionStorage del browser per quella stanza (si chiude con la sessione).',
         ],
       },
@@ -156,6 +156,7 @@ const it = {
           'Nella vista mappa non ci sono navbar/footer del sito. Su desktop: sidebar a sinistra e mappa a destra. Su telefono: mappa a tutto schermo e menu (☰) in alto a sinistra che apre la stessa sidebar a cassetto; scegliendo uno strumento il menu si chiude.',
           'Nella sidebar: logo (torna alla home), titolo intervento (lucchetto se protetto), poi «Cursore» e simboli (Freccia / Forma / Testo e tattici non ufficiali). In modalità cursore, tocca un segno per selezionarlo: un bordo bianco lo evidenzia. Il tocco sul vuoto deseleziona.',
           'Sotto: impostazioni, «Esporta», «Informazioni» (su aib.smnl.dev/sitac). In fondo: il tuo nome e i menu per lingua e tema. Rinomina/password solo in «Ora» e solo dall’account che ha creato l’intervento.',
+          '«Esporta» salva la situazione che stai guardando in GeoJSON o PNG, oppure lo storico completo dei segni in un file di testo: una riga per ogni modifica, con ora, azione, segno, posizione e nome di chi l’ha fatta, anche per i segni rimossi.',
         ],
       },
       {
@@ -203,8 +204,9 @@ const it = {
       'Metadati dell’intervento e lo storico eventi (segni) sono salvati nel database PostgreSQL del prodotto quando crei o apri una stanza.',
       'L’elenco interventi in home (e l’API di elenco) è pubblico: per ogni stanza compaiono titolo, data di creazione (Europe/Rome), eventuale creatore e se è protetta da password; centro mappa e zoom delle stanze protette non sono esposti nell’elenco. Aprire o vedere i segni resta vincolato al link e, se impostata, alla password.',
       'Per evitare abusi, l’API tiene in memoria gli indirizzi IP dei visitatori per circa un giorno, per contare le richieste; non vengono salvati nel database.',
+      'Alcuni avvisi arrivano a chi gestisce il servizio tramite Discord, un servizio esterno: richieste di nuova password e registrazioni sospette (nome completo ed email), e creazione insolitamente rapida di account (nome completo ed email), interventi o segni (nome dell’autore, titolo e link dell’intervento). Non contengono mai password o indirizzi IP.',
       'Gli interventi non scadono: restano finché non vengono eliminati l’intervento o il suo account.',
-      'Per creare un intervento serve un account; per aprirne uno e disegnare no. Dell’account salviamo nome completo, email, hash della password, date di creazione e ultimo accesso. Il nome completo è pubblico: compare sugli interventi che crei e sui segni che aggiungi. L’email non è pubblica e non viene usata per inviare messaggi; chi gestisce il servizio può vedere email, nome e interventi degli account.',
+      'Per creare un intervento serve un account; per aprirne uno e disegnare no. Dell’account salviamo nome completo, email, hash della password, date di creazione e ultimo accesso. Il nome completo è pubblico: compare sugli interventi che crei e sui segni che aggiungi. L’email non è pubblica e viene usata per scriverti solo se chiedi una nuova password; chi gestisce il servizio può vedere email, nome e interventi degli account.',
       'Chi gestisce il servizio può anche rinominare un intervento, collegarlo a un altro account e sostituirne o toglierne la password. Non può leggere la password esistente, ma sostituendola può aprire l’intervento.',
       'Puoi eliminare l’account dalle impostazioni: vengono eliminati anche tutti i suoi interventi. I segni che hai aggiunto a interventi di altri restano, con il nome che avevi.',
       'L’app non include SDK di analytics di default.',
@@ -260,6 +262,11 @@ const it = {
         why: 'Restare collegati all’account',
       },
       {
+        data: 'Avvisi a chi gestisce il servizio: nome, email oppure titolo e link dell’intervento',
+        where: 'Discord',
+        why: 'Rispondere alle richieste di password e notare gli abusi',
+      },
+      {
         data: 'Indirizzo IP del visitatore',
         where: 'Solo memoria dell’API',
         why: 'Limitare gli abusi',
@@ -294,7 +301,7 @@ const it = {
     ],
     shareTitle: 'Condivisioni ed export',
     shareBody:
-      'Export GeoJSON / PNG e link condivisi escono dall’app secondo le regole degli strumenti in cui li salvi o inoltri (chat, email, file).',
+      'Export GeoJSON / PNG / TXT e link condivisi escono dall’app secondo le regole degli strumenti in cui li salvi o inoltri (chat, email, file). Lo storico dei segni contiene tutte le modifiche, anche dei segni rimossi, con ora, posizione, note e nome di chi le ha fatte.',
     contactTitle: 'Contatto',
   },
   terms: {
@@ -424,7 +431,7 @@ const en = {
       },
       {
         title: 'Live updates and export',
-        body: 'Other people’s changes appear on the map on their own. Export as GeoJSON or PNG.',
+        body: 'Other people’s changes appear on the map on their own. Export the situation as GeoJSON or PNG, and the mark history as a text file.',
       },
     ],
     appCta: 'Try the app',
@@ -456,7 +463,7 @@ const en = {
           'Home is the **Incidents** list, searchable by title: open one, or press **New incident**, sign in if you have not already, and choose a title and an optional password (minimum 4 characters). The list is public: without a password, anyone can open the incident and edit the map.',
           'When creating, if the browser allows it, the map may center on your location; otherwise it uses the default center. If the incident already has marks, the map opens framed on all of them.',
           'Incidents do not expire. Each incident can hold up to 2,000 changes.',
-          'Create an account from **Sign in** with your full name, an email and a password. **My incidents** lists the ones you created, where you can rename them, change their password or delete them; in **Settings**, in the menu with your name at the top right, you change your name and password or delete the account. If you created an incident without an account in the past, open it from the same browser and choose **Save to my account** in its settings. If you forget your password, write to stefano@smnl.dev.',
+          'Create an account from **Sign in** with your full name, an email and a password. **My incidents** lists the ones you created, where you can rename them, change their password or delete them; in **Settings**, in the menu with your name at the top right, you change your name and password or delete the account. If you created an incident without an account in the past, open it from the same browser and choose **Save to my account** in its settings. If you forget your password, press **Forgot your password?** on the sign-in page: you will receive a link to choose a new one at the email of your account. Requests are handled by hand, so it may take a while.',
           'Open the room from the link or the list. If it is protected, you see the map (basemap) with a required password dialog: until you unlock, detail/event requests do not run and tools stay disabled. After unlock, the password stays in the browser’s sessionStorage for that room (cleared when the session ends).',
         ],
       },
@@ -473,6 +480,7 @@ const en = {
           'In map view there is no site navbar/footer. On desktop: sidebar on the left and map on the right. On phone: full-screen map and a menu (☰) top left that opens the same drawer sidebar; choosing a tool closes the menu.',
           'In the sidebar: logo (back to home), incident title (lock if protected), then “Cursor” and symbols (Arrow / Shape / Text and unofficial tactical icons). In cursor mode, tap a mark to select it: a white outline highlights it. Tap empty space to deselect.',
           'Below: settings, “Export”, “Information” (on aib.smnl.dev/sitac). At the bottom: your name and the language and theme menus. Rename/password only in “Now” and only from the account that created the incident.',
+          '“Export” saves the situation you are viewing as GeoJSON or PNG, or the full mark history as a text file: one line per change, with time, action, mark, position and the name of whoever made it, including removed marks.',
         ],
       },
       {
@@ -520,8 +528,9 @@ const en = {
       'Incident metadata and event history (marks) are stored in the product PostgreSQL database when you create or open a room.',
       'The incident list on home (and the list API) is public: for each room you see title, creation date (Europe/Rome), optional creator, and whether it is password-protected; map center and zoom for protected rooms are not exposed in the list. Opening or viewing marks still requires the link and, if set, the password.',
       'To prevent abuse, the API keeps visitors’ IP addresses in memory for about a day to count requests; they are not saved in the database.',
+      'Some alerts reach the service operator through Discord, an external service: requests for a new password and suspicious sign-ups (full name and email), and unusually fast creation of accounts (full name and email), incidents or marks (author name, incident title and link). They never contain passwords or IP addresses.',
       'Incidents do not expire: they stay until the incident or its account is deleted.',
-      'Creating an incident requires an account; opening one and drawing does not. For an account we store your full name, email, password hash, and creation and last sign-in dates. Your full name is public: it appears on the incidents you create and the marks you add. The email is not public and is not used to send messages; the service operator can see the email, name and incidents of accounts.',
+      'Creating an incident requires an account; opening one and drawing does not. For an account we store your full name, email, password hash, and creation and last sign-in dates. Your full name is public: it appears on the incidents you create and the marks you add. The email is not public and is used to write to you only if you ask for a new password; the service operator can see the email, name and incidents of accounts.',
       'The service operator can also rename an incident, connect it to another account, and replace or remove its password. They cannot read the existing password, but replacing it lets them open the incident.',
       'You can delete the account from its settings: all its incidents are deleted too. Marks you added to other people’s incidents stay, with the name you had.',
       'The app includes no analytics SDK by default.',
@@ -577,6 +586,11 @@ const en = {
         why: 'Stay signed in to the account',
       },
       {
+        data: 'Alerts to the operator: name, email, or incident title and link',
+        where: 'Discord',
+        why: 'Answer password requests and notice abuse',
+      },
+      {
         data: 'Visitor IP address',
         where: 'API memory only',
         why: 'Limit abuse',
@@ -611,7 +625,7 @@ const en = {
     ],
     shareTitle: 'Sharing and export',
     shareBody:
-      'GeoJSON / PNG export and shared links leave the app under the rules of whatever tools you save or forward them to (chat, email, files).',
+      'GeoJSON / PNG / TXT exports and shared links leave the app under the rules of whatever tools you save or forward them to (chat, email, files). The mark history contains every change, including removed marks, with its time, position, notes and the name of whoever made it.',
     contactTitle: 'Contact',
   },
   terms: {
