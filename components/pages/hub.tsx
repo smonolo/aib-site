@@ -17,11 +17,11 @@ import { ButtonLink } from '@/components/ui/button-link'
 import { products, SITAC_APP_URL } from '@/lib/site'
 import {
   bodyClass,
-  cellClass,
-  cellGridClass,
   closingSectionClass,
   h2Class,
   pageLeadClass,
+  plateCellClass,
+  plateGridClass,
   sectionClass,
   sectionTitleClass,
   shellClass,
@@ -106,7 +106,7 @@ function HubContent({ locale }: { locale: AibLocale }) {
         className="relative isolate overflow-clip bg-aib-canvas-inverse text-white"
         aria-labelledby="hub-hero-heading"
       >
-        <Contours className="bottom-auto -z-1 hidden h-[36rem] mask-[radial-gradient(ellipse_60%_55%_at_12%_0%,black_35%,transparent),url(/brand/contours.svg)] mask-intersect text-aib-track-active/70 lg:block" />
+        <Contours className="bottom-auto -z-1 hidden h-[36rem] mask-[radial-gradient(ellipse_60%_55%_at_12%_0%,black_35%,transparent),url(/brand/contours.svg)] mask-intersect text-aib-track-active/35 lg:block" />
         <div
           className={cn(
             shellClass,
@@ -231,11 +231,11 @@ function HubContent({ locale }: { locale: AibLocale }) {
             {copy.principlesTitle}
           </h2>
           <p className={cn('mt-4', pageLeadClass)}>{copy.principlesLead}</p>
-          <ul className={cn(cellGridClass, 'mt-8 sm:mt-10 md:grid-cols-3')}>
+          <ul className={cn(plateGridClass, 'mt-8 sm:mt-10 md:grid-cols-3')}>
             {copy.principles.map((item, index) => (
-              <li key={item.title} className={cn(cellClass, 'group')}>
+              <li key={item.title} className={plateCellClass}>
                 <SurveyPlate drawing={PRINCIPLE_PLATES[index]} />
-                <div className="space-y-2 p-5 sm:p-6">
+                <div className="space-y-2 px-5 pb-6 sm:px-6">
                   <h3 className={h2Class}>{item.title}</h3>
                   <p className={bodyClass}>{item.body}</p>
                 </div>

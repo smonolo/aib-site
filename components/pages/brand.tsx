@@ -32,6 +32,8 @@ import {
   listClass,
   pageLeadClass,
   pageTitleClass,
+  plateCellClass,
+  plateGridClass,
   raisedSectionClass,
   sectionClass,
   sectionTitleClass,
@@ -337,11 +339,11 @@ function BrandContent({ locale }: { locale: AibLocale }) {
           title={copy.drawingsTitle}
           lead={copy.drawingsLead}
         />
-        <ul className={cn(cellGridClass, 'sm:grid-cols-2 md:grid-cols-3')}>
+        <ul className={cn(plateGridClass, 'sm:grid-cols-2 md:grid-cols-3')}>
           {drawingIds.map(id => (
-            <li key={id} className={cn(cellClass, 'group')}>
+            <li key={id} className={plateCellClass}>
               <SurveyPlate drawing={id} />
-              <div className="p-5">
+              <div className="px-5 pb-5">
                 <h3 className={h3Class}>{copy.drawings[id].title}</h3>
                 <p className={bodyClass}>{copy.drawings[id].body}</p>
               </div>
@@ -349,7 +351,7 @@ function BrandContent({ locale }: { locale: AibLocale }) {
           ))}
           <li
             className={cn(
-              cellClass,
+              plateCellClass,
               'flex flex-col justify-center gap-4 p-5 sm:p-6 md:col-span-2 md:p-10'
             )}
           >

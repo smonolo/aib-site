@@ -1,4 +1,7 @@
+'use client'
+
 import { dialTicks } from '@/lib/brand/drawings'
+import { useScrollMotion, type ScrollProgress } from '@/lib/use-scroll-motion'
 import { cn } from '@/lib/utils'
 
 const DEMO_HEADING = 312
@@ -29,7 +32,14 @@ const tapeTicks = tapeDegrees
   .map(({ x, heading }) => `M${x} 0v${heading % 15 === 0 ? 12 : 6}`)
   .join('')
 
+const tapeBearing = ({ screen }: ScrollProgress) =>
+  `translateX(${screen * -30}rem)`
+
+const roseBearing = ({ screen }: ScrollProgress) => `rotate(${screen * -90}deg)`
+
 export function CompassTape({ className }: { className?: string }) {
+  const tapeRef = useScrollMotion<SVGSVGElement>(tapeBearing)
+
   return (
     <div
       aria-hidden
@@ -39,10 +49,11 @@ export function CompassTape({ className }: { className?: string }) {
       )}
     >
       <svg
+        ref={tapeRef}
         width={TAPE_WIDTH}
         height={TAPE_HEIGHT}
         viewBox={`0 0 ${TAPE_WIDTH} ${TAPE_HEIGHT}`}
-        className="absolute left-1/2 max-w-none -translate-x-1/2 motion-safe:animate-bearing"
+        className="absolute left-1/2 max-w-none -translate-x-1/2"
       >
         <path d={tapeTicks} stroke="currentColor" strokeOpacity={0.6} />
         {tapeDegrees
@@ -72,6 +83,8 @@ const roseMinorTicks = dialTicks(400, 400, 372, 382, 3)
 const roseMajorTicks = dialTicks(400, 400, 362, 382, 15)
 
 export function CompassRose({ className }: { className?: string }) {
+  const roseRef = useScrollMotion<SVGGElement>(roseBearing)
+
   return (
     <svg
       aria-hidden
@@ -89,7 +102,7 @@ export function CompassRose({ className }: { className?: string }) {
         d="M400 60V0M400 740V800M60 400H0M740 400H800"
         strokeDasharray="4 4"
       />
-      <g className="origin-center motion-safe:animate-rose">
+      <g ref={roseRef} className="origin-center">
         <circle cx={400} cy={400} r={382} />
         <path d={roseMinorTicks} />
         <path d={roseMajorTicks} strokeWidth={2} />

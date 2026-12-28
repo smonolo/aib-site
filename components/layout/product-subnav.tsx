@@ -57,13 +57,13 @@ export function ProductSubnav({
                 href={item.href}
                 aria-current={item.active ? 'page' : undefined}
                 className={cn(
-                  'relative inline-flex items-center rounded-aib-sm px-3 text-[0.875rem] font-semibold whitespace-nowrap transition-colors motion-reduce:transition-none',
+                  'relative inline-flex items-center rounded-aib-sm px-3 text-[0.875rem] font-semibold whitespace-nowrap transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:transition-transform after:duration-200 motion-reduce:transition-none motion-reduce:after:transition-none',
                   touchTargetClass,
                   focusRingClass,
                   'min-h-13 focus-visible:ring-inset',
                   item.active
-                    ? 'text-aib-fg after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-aib-fg dark:text-aib-fg-inverse dark:after:bg-aib-fg-inverse'
-                    : 'text-aib-muted hover:text-aib-fg dark:text-aib-muted-dark dark:hover:text-aib-fg-inverse'
+                    ? 'text-aib-fg after:bg-aib-fg dark:text-aib-fg-inverse dark:after:bg-aib-fg-inverse'
+                    : 'text-aib-muted after:scale-x-0 after:bg-aib-border-strong hover:text-aib-fg hover:after:scale-x-100 dark:text-aib-muted-dark dark:after:bg-aib-border-strong-dark dark:hover:text-aib-fg-inverse'
                 )}
               >
                 {item.label}

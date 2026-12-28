@@ -15,7 +15,7 @@ export function ProductShell({
 }) {
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-x-clip">
-      <Contours className="bottom-auto -z-1 h-[44rem] mask-[linear-gradient(to_bottom,black_20%,transparent),url(/brand/contours.svg)] mask-intersect text-aib-border-strong/70 dark:text-aib-surface-muted-dark" />
+      <Contours className="bottom-auto -z-1 h-[44rem] mask-[linear-gradient(to_bottom,black_20%,transparent),url(/brand/contours.svg)] mask-intersect text-aib-border-strong/35 dark:text-aib-surface-muted-dark/50" />
       <SkipLink />
       <SiteHeader ruler={!subnav} />
       {subnav ? (

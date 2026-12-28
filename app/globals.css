@@ -17,34 +17,6 @@
 
   --animate-shutter: shutter 255ms linear forwards;
 
-  --animate-bearing: bearing linear both;
-  --animate-rose: rose linear both;
-  --animate-progress: progress linear both;
-
-  @keyframes progress {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(calc(100% - 3px));
-    }
-  }
-
-  @keyframes bearing {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-30rem);
-    }
-  }
-
-  @keyframes rose {
-    to {
-      transform: rotate(-90deg);
-    }
-  }
-
   @keyframes shutter {
     0%,
     100% {
@@ -222,20 +194,6 @@
       scroll-behavior: auto !important;
     }
   }
-}
-
-@utility animate-bearing {
-  animation-timeline: scroll(root);
-  animation-range: 0 100vh;
-}
-
-@utility animate-rose {
-  animation-timeline: scroll(root);
-  animation-range: 0 100vh;
-}
-
-@utility animate-progress {
-  animation-timeline: scroll(root);
 }
 
 @layer components {

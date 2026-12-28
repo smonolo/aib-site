@@ -1,6 +1,6 @@
 import { SurveyPlate } from '@/components/brand/drawing'
 import type { DrawingId } from '@/lib/brand/drawings'
-import { cellGridClass, cellClass } from '@/lib/styles'
+import { plateCellClass, plateGridClass } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 
 export function FeatureList({
@@ -14,12 +14,16 @@ export function FeatureList({
 }) {
   return (
     <ul
-      className={cn(cellGridClass, 'sm:grid-cols-2', dense && 'md:grid-cols-3')}
+      className={cn(
+        plateGridClass,
+        'sm:grid-cols-2',
+        dense && 'md:grid-cols-3'
+      )}
     >
       {items.map((item, index) => (
-        <li key={item.title} className={cn(cellClass, 'group')}>
+        <li key={item.title} className={plateCellClass}>
           <SurveyPlate drawing={plates[index]} />
-          <div className="p-5 sm:p-6">
+          <div className="px-5 pb-6 sm:px-6">
             <h3 className="text-[1.0625rem] font-semibold text-aib-fg dark:text-aib-fg-inverse">
               {item.title}
             </h3>

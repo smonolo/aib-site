@@ -41,7 +41,7 @@ export function SymbolGrid({ locale }: { locale: AibLocale }) {
               />
               <TacticalBadge
                 symbol={symbol}
-                className="size-14 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 motion-reduce:transition-none"
+                className="size-14 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-active:scale-95 motion-reduce:transition-none"
               />
               {symbols[symbol]}
             </button>

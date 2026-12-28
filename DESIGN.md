@@ -57,7 +57,7 @@ Headings are sentence case. Class strings live in `lib/styles.ts`. The stamp dra
 - The hub hero and the footer are dark in both themes. The footer closes every page.
 - Camera and SITAC get equal weight wherever they appear together, Camera first.
 - Sections have 72px of vertical padding on phones and 112px from `sm`. On the hub and product homes they alternate between `aib-canvas` and `aib-surface`; use `sectionClass` and `raisedSectionClass`. Documents stay on one tone.
-- Lists of facts use hairline rows, not cards. Features, symbols and principles use connected hairline cells (`cellGridClass`, `cellClass`) that meet the sheet frame. Panels are for things you look at or operate.
+- Lists of facts use hairline rows, not cards. Symbols use connected hairline cells (`cellGridClass`, `cellClass`) that meet the sheet frame. Features and principles use `plateGridClass` and `plateCellClass`: connected from `md`, separate boxes below it. Never put a line between a drawing and its own text, or it is unclear which text the drawing belongs to. Panels are for things you look at or operate.
 - From `xl`, maps and photos may break out of the column (`wideMediaClass`), and one photo or map per page may run edge to edge. Text and captions stay in the column.
 
 ## Signature pieces
@@ -81,7 +81,7 @@ Headings are sentence case. Class strings live in `lib/styles.ts`. The stamp dra
 | `Ridge`         | The terrain profile above the footer, with a survey point on the summit                       |
 | `StampReader`   | The stamp explained; pointing at a row highlights its line on the photo                       |
 
-`Relief`, `Contours`, `SheetFrame`, `Ruler`, `CompassTape`, `CompassRose`, `SurveyPlate` and `Ridge` are decoration: hide them from assistive technology and keep them behind the content. Only faint terrain may pass behind text; stronger lines fade out before they reach it. The other pieces are content and need accessible names and keyboard access.
+`Relief`, `Contours`, `SheetFrame`, `Ruler`, `CompassTape`, `CompassRose`, `SurveyPlate` and `Ridge` are decoration: hide them from assistive technology and keep them behind the content. Only faint terrain may pass behind text, headings and the footer included, at about half the strength used elsewhere; stronger lines fade out before they reach it. The other pieces are content and need accessible names and keyboard access.
 
 ## Imagery
 
@@ -96,8 +96,11 @@ Headings are sentence case. Class strings live in `lib/styles.ts`. The stamp dra
 
 Interactions explain the product: each one lets people try or read something real from the apps, and stays simple. Check behaviour and wording against `../aib-camera` and `../aib-sitac` before adding one.
 
-Motion only follows a user's action, scrolling and pointing included. Every transition has a `motion-reduce` fallback. The compass turns with a CSS scroll timeline and stays still where that is unsupported.
+Motion only follows a user's action, scrolling and pointing included. Every transition has a `motion-reduce` fallback.
 
+- The ruler mark and the compasses follow the scroll position through `useScrollMotion`. Do not use CSS scroll timelines: some mobile browsers lack them, and the instruments stand still.
+- `Arrival` plays once, when a piece below the first screen is scrolled into view: a drawing is plotted and its red mark settles, the stamp prints line by line, the ridge gets its survey point. Without JavaScript or with reduced motion everything is already in place. Never use it on text people need to read.
+- Buttons give slightly when pressed. The arrow on outgoing and download links moves the way it points.
 - The incident replay is a page control, outside the map panel, because the app has no play button. It starts only on request and can be paused.
 - Demo controls behave like the app: same timing, colours and labels. Keep the screen's inactive parts out of the accessibility tree.
 - The phone is drawn in iPhone points: `PhoneFrame` sets `--pt` and rescales `--spacing`, so inside it `size-10` is 40pt. The screen is 402 × 874pt with a thin black bezel; do not add grey rings around it. The tab bar is the floating iOS capsule, icons only, like the app's native tabs.

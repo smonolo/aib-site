@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center gap-2 border border-transparent text-[0.875rem] font-semibold whitespace-nowrap transition-colors outline-none motion-reduce:transition-none select-none focus-visible:ring-2 focus-visible:ring-aib-fg dark:focus-visible:ring-aib-fg-inverse focus-visible:ring-offset-2 focus-visible:ring-offset-aib-canvas disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 dark:focus-visible:ring-offset-aib-canvas-inverse [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[18px]",
+  "group/button inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center gap-2 border border-transparent text-[0.875rem] font-semibold whitespace-nowrap transition-[color,background-color,opacity,scale] duration-150 outline-none active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 select-none focus-visible:ring-2 focus-visible:ring-aib-fg dark:focus-visible:ring-aib-fg-inverse focus-visible:ring-offset-2 focus-visible:ring-offset-aib-canvas disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 dark:focus-visible:ring-offset-aib-canvas-inverse [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[18px]",
   {
     variants: {
       variant: {

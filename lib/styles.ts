@@ -11,6 +11,12 @@ export const cellGridClass =
 export const cellClass =
   'border-r border-b border-aib-border-strong dark:border-aib-border-dark'
 
+export const plateGridClass =
+  'grid gap-5 border-aib-border-strong md:gap-0 md:border-t md:border-l xl:-mx-22 dark:border-aib-border-dark'
+
+export const plateCellClass =
+  'group border border-aib-border-strong md:border-t-0 md:border-l-0 dark:border-aib-border-dark'
+
 export const wideMediaClass = 'xl:-mx-22'
 
 export const closingSectionClass = 'pb-32 sm:pb-52'

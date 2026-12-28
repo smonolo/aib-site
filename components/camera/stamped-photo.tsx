@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
+import { Arrival } from '@/components/brand/arrival'
 import { Stamp } from '@/components/camera/stamp'
 import type { AibLocale } from '@/lib/locale'
 import { photos, type PhotoId } from '@/lib/photos'
@@ -30,7 +31,7 @@ export function StampedPhoto({
   const photoCopy = uiCopy(locale).photos
 
   return (
-    <div className={cn('@container relative overflow-hidden', className)}>
+    <Arrival className={cn('@container relative overflow-hidden', className)}>
       <Image
         src={photos[photo].src}
         alt={`${photoCopy.alt[photo]} ${photoCopy.stampAlt}`}
@@ -50,6 +51,6 @@ export function StampedPhoto({
           stampClassName
         )}
       />
-    </div>
+    </Arrival>
   )
 }

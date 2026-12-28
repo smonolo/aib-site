@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 
 const footerLinkClass = cn(
   focusRingClass,
-  'inline-flex min-h-11 min-w-11 touch-manipulation items-center rounded-aib-sm text-[0.9375rem] text-aib-muted transition-colors hover:text-aib-fg motion-reduce:transition-none sm:pointer-fine:min-h-9 dark:text-aib-muted-dark dark:hover:text-aib-fg-inverse'
+  'inline-flex min-h-11 min-w-11 touch-manipulation items-center rounded-aib-sm text-[0.9375rem] text-aib-muted transition-colors hover:text-aib-fg motion-reduce:transition-none sm:pointer-fine:min-h-9 dark:text-aib-border-strong dark:hover:text-aib-fg-inverse'
 )
 
 const legalLinkClass = cn(footerLinkClass, 'text-[0.8125rem]')
@@ -56,7 +56,7 @@ export function SiteFooter() {
   return (
     <footer className="dark relative isolate mt-auto bg-aib-canvas-inverse pb-[env(safe-area-inset-bottom)] text-aib-fg-inverse">
       <Ridge />
-      <Contours className="-z-1 mask-[linear-gradient(to_bottom,transparent,black_35%),url(/brand/contours.svg)] mask-intersect text-aib-surface-muted-dark" />
+      <Contours className="-z-1 mask-[linear-gradient(to_bottom,transparent,black_35%),url(/brand/contours.svg)] mask-intersect text-aib-surface-muted-dark/50" />
       <div
         className={cn(
           shellClass,
@@ -65,7 +65,7 @@ export function SiteFooter() {
       >
         <div className="col-span-2 md:col-span-1">
           <AibLogo className="text-[2.25rem]" />
-          <p className="mt-4 max-w-72 text-[0.9375rem] leading-relaxed text-aib-muted dark:text-aib-muted-dark">
+          <p className="mt-4 max-w-72 text-[0.9375rem] leading-relaxed text-aib-muted dark:text-aib-border-strong">
             {copy.footerAbout}
           </p>
           <address className="mt-3 not-italic">
@@ -161,7 +161,7 @@ export function SiteFooter() {
       <div
         className={cn(
           shellClass,
-          'flex flex-col gap-1 pb-8 text-[0.8125rem] text-aib-muted md:flex-row md:items-center md:justify-between dark:text-aib-muted-dark'
+          'flex flex-col gap-1 pb-8 text-[0.8125rem] text-aib-muted md:flex-row md:items-center md:justify-between dark:text-aib-border-strong'
         )}
       >
         <p>

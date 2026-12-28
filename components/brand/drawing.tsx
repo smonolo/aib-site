@@ -1,3 +1,4 @@
+import { Arrival } from '@/components/brand/arrival'
 import { Contours } from '@/components/brand/contours'
 import {
   drawings,
@@ -34,7 +35,10 @@ export function Drawing({
       strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={cn('text-aib-fg dark:text-aib-fg-inverse', className)}
+      className={cn(
+        'text-aib-fg transition-[clip-path] duration-1000 ease-out [clip-path:inset(0)] group-data-pending/arrival:[clip-path:inset(0_100%_0_0)] motion-reduce:transition-none dark:text-aib-fg-inverse',
+        className
+      )}
     >
       {strokes.map(({ d, tone, dashed, move }) => (
         <path
@@ -45,7 +49,7 @@ export function Drawing({
           className={cn(
             TONES[tone],
             move &&
-              'transition-transform duration-500 ease-out group-hover:transform-(--move) motion-reduce:transition-none',
+              'transition-transform duration-500 ease-out group-hover:transform-(--move) group-data-pending/arrival:transform-(--move) motion-reduce:transition-none',
             move &&
               (drawing === 'compass'
                 ? 'origin-[160px_80px]'
@@ -62,14 +66,14 @@ export function Drawing({
 export function SurveyPlate({ drawing }: { drawing: DrawingId }) {
   const column = drawingIds.indexOf(drawing)
   return (
-    <div className="relative isolate overflow-hidden border-b border-aib-border-strong px-4 py-6 dark:border-aib-border-dark">
+    <Arrival className="relative isolate overflow-hidden px-4 pt-6 pb-4">
       <Contours
-        className="-z-1 mask-size-[60rem] text-aib-border-strong dark:text-aib-surface-muted-dark"
+        className="-z-1 mask-[linear-gradient(to_bottom,black_45%,transparent),url(/brand/contours.svg)] mask-intersect mask-size-[100%_100%,60rem] text-aib-border-strong dark:text-aib-surface-muted-dark"
         style={{
-          maskPosition: `${(column * 37) % 100}% ${(column * 61) % 100}%`,
+          maskPosition: `0 0, ${(column * 37) % 100}% ${(column * 61) % 100}%`,
         }}
       />
       <Drawing drawing={drawing} className="mx-auto w-full max-w-80" />
-    </div>
+    </Arrival>
   )
 }

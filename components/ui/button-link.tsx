@@ -16,6 +16,9 @@ type Props = Omit<ComponentProps<typeof Link>, 'href'> &
     download?: string | boolean
   }
 
+const iconMotionClass =
+  'transition-transform duration-200 motion-reduce:transition-none'
+
 function labelFromChildren(children: ReactNode): string | null {
   if (typeof children === 'string') return children
   if (typeof children === 'number') return String(children)
@@ -63,9 +66,25 @@ export function ButtonLink({
       >
         {children}
         {download ? (
-          <AppIcon name="download" size={18} strokeWidth={1.75} />
+          <AppIcon
+            name="download"
+            size={18}
+            strokeWidth={1.75}
+            className={cn(
+              iconMotionClass,
+              'group-hover/button:translate-y-0.5'
+            )}
+          />
         ) : opensExternal ? (
-          <AppIcon name="external" size={16} strokeWidth={2} />
+          <AppIcon
+            name="external"
+            size={16}
+            strokeWidth={2}
+            className={cn(
+              iconMotionClass,
+              'group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5'
+            )}
+          />
         ) : null}
       </a>
     )
