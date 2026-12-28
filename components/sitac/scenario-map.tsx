@@ -1,7 +1,7 @@
-import type { ComponentProps } from 'react'
 import { ArrowRightIcon } from '@solar-icons/react/linear/arrow-right'
 import { TextFieldIcon } from '@solar-icons/react/linear/text-field'
 import { WidgetIcon } from '@solar-icons/react/linear/widget'
+import { ArrowHead, linePath, MapMark } from '@/components/sitac/map-mark'
 import { TacticalBadge } from '@/components/sitac/tactical-badge'
 import { DEMO_ROAD, TerrainMap } from '@/components/sitac/terrain-map'
 import type { AibLocale } from '@/lib/locale'
@@ -12,7 +12,6 @@ import {
   scenarioArrows,
   scenarioLabels,
   scenarioSymbols,
-  type ScenarioPoint,
 } from '@/lib/sitac/demo-scenario'
 import { tacticalSymbols, type TacticalSymbolId } from '@/lib/sitac/symbols'
 import { cn } from '@/lib/utils'
@@ -34,30 +33,6 @@ const strokeOf = (symbol?: TacticalSymbolId) =>
 
 const windClass = (symbol?: TacticalSymbolId) =>
   symbol === 'wind' ? 'dark:brightness-175' : undefined
-
-function arrowBearing(points: readonly ScenarioPoint[]) {
-  const [from, to] = points.slice(-2)
-  const degrees =
-    (Math.atan2(to[1] - from[1], to[0] - from[0]) * 180) / Math.PI + 90
-  return `${degrees.toFixed(1)}deg`
-}
-
-function Mark({
-  at: [x, y],
-  className,
-  ...props
-}: { at: ScenarioPoint } & ComponentProps<'span'>) {
-  return (
-    <span
-      className={cn('absolute flex -translate-1/2', className)}
-      style={{
-        left: `${(x / DEMO_MAP.width) * 100}%`,
-        top: `${(y / DEMO_MAP.height) * 100}%`,
-      }}
-      {...props}
-    />
-  )
-}
 
 function AnnotationBadge({
   kind,
@@ -96,7 +71,7 @@ function ScenarioMarks({
         {scenarioAreas.map(({ symbol, points }) => (
           <path
             key={points.join()}
-            d={`M${points.join('L')}Z`}
+            d={`${linePath(points)}Z`}
             fill={strokeOf(symbol)}
             fillOpacity={symbol ? 0.45 : 0.15}
             stroke={strokeOf(symbol)}
@@ -115,7 +90,7 @@ function ScenarioMarks({
         {scenarioArrows.map(({ symbol, points }) => (
           <path
             key={points.join()}
-            d={`M${points.join('L')}`}
+            d={linePath(points)}
             stroke={strokeOf(symbol)}
             vectorEffect="non-scaling-stroke"
             className={cn(lineClass, windClass(symbol))}
@@ -123,41 +98,37 @@ function ScenarioMarks({
         ))}
       </svg>
       {scenarioArrows.map(({ symbol, points }) => (
-        <Mark
+        <ArrowHead
           key={points.join()}
-          at={points[points.length - 1]}
-          className="text-aib-fg dark:text-aib-fg-inverse"
-        >
-          <svg
-            viewBox="0 0 64 64"
-            className={cn('size-3 sm:size-3.5 lg:size-5', windClass(symbol))}
-            style={{ rotate: arrowBearing(points) }}
-          >
-            <path d="M32 10L54 50L32 42L10 50Z" fill={strokeOf(symbol)} />
-          </svg>
-        </Mark>
+          points={points}
+          color={strokeOf(symbol)}
+          className={cn(
+            'size-3 text-aib-fg sm:size-3.5 lg:size-5 dark:text-aib-fg-inverse',
+            windClass(symbol)
+          )}
+        />
       ))}
       {[...scenarioAreas, ...scenarioArrows].map(({ kind, symbol, badge }) => (
-        <Mark key={badge.join()} at={badge}>
+        <MapMark key={badge.join()} at={badge}>
           {symbol ? (
             <TacticalBadge symbol={symbol} className={drawingBadgeClass} />
           ) : (
             <AnnotationBadge kind={kind} className={drawingBadgeClass} />
           )}
-        </Mark>
+        </MapMark>
       ))}
       {scenarioSymbols.map(({ symbol, at }) => (
-        <Mark key={at.join()} at={at}>
+        <MapMark key={at.join()} at={at}>
           <TacticalBadge symbol={symbol} className={pointBadgeClass} />
-        </Mark>
+        </MapMark>
       ))}
       {scenarioLabels.map(({ id, at, onPhones }) => (
-        <Mark key={id} at={at} className={cn(!onPhones && 'max-md:hidden')}>
+        <MapMark key={id} at={at} className={cn(!onPhones && 'max-md:hidden')}>
           <AnnotationBadge kind="text" className={textBadgeClass} />
           <span className="absolute top-full left-1/2 mt-0.5 -translate-x-1/2 text-[0.6875rem] font-medium whitespace-nowrap text-aib-fg [-webkit-text-stroke:3px_var(--color-aib-land)] [paint-order:stroke_fill] lg:text-[0.875rem] dark:text-aib-fg-inverse dark:[-webkit-text-stroke-color:var(--color-aib-canvas-inverse)]">
             {labels[id]}
           </span>
-        </Mark>
+        </MapMark>
       ))}
     </>
   )

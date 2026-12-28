@@ -1,5 +1,7 @@
 import type { TacticalSymbolId } from '@/lib/sitac/symbols'
 
+export type MapPoint = readonly [x: number, y: number]
+
 type DemoEvent = {
   symbol: TacticalSymbolId
   time: string
@@ -39,4 +41,36 @@ export const demoEvents: readonly DemoEvent[] = [
   { symbol: 'squad', time: '14:46', x: 545, y: 535 },
   { symbol: 'road_closed', time: '14:52', x: 790, y: 598 },
   { symbol: 'burned_area', time: '15:20', x: 890, y: 370 },
+]
+
+export const demoBurnedArea: readonly MapPoint[] = [
+  [733, 379],
+  [750, 268],
+  [850, 215],
+  [978, 272],
+  [1048, 352],
+  [1034, 484],
+  [928, 526],
+  [798, 466],
+]
+
+export const demoArrows: readonly {
+  symbol: TacticalSymbolId
+  points: readonly MapPoint[]
+}[] = [
+  {
+    symbol: 'active_front',
+    points: [
+      [722, 338],
+      [645, 405],
+      [565, 440],
+    ],
+  },
+  {
+    symbol: 'wind',
+    points: [
+      [1085, 82],
+      [935, 178],
+    ],
+  },
 ]

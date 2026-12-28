@@ -1,13 +1,12 @@
 import type { SitacCopy } from '@/lib/sitac/copy'
+import type { MapPoint } from '@/lib/sitac/demo-incident'
 import type { TacticalSymbolId } from '@/lib/sitac/symbols'
-
-export type ScenarioPoint = readonly [x: number, y: number]
 
 type ScenarioDrawing = {
   kind: 'shape' | 'arrow'
   symbol?: TacticalSymbolId
-  points: readonly ScenarioPoint[]
-  badge: ScenarioPoint
+  points: readonly MapPoint[]
+  badge: MapPoint
 }
 
 export const scenarioAreas: readonly ScenarioDrawing[] = [
@@ -78,7 +77,7 @@ export const scenarioArrows: readonly ScenarioDrawing[] = [
 
 export const scenarioSymbols: readonly {
   symbol: TacticalSymbolId
-  at: ScenarioPoint
+  at: MapPoint
 }[] = [
   { symbol: 'hotspot', at: [505, 662] },
   { symbol: 'road_closed', at: [672, 629] },
@@ -93,7 +92,7 @@ export const scenarioSymbols: readonly {
 
 export const scenarioLabels: readonly {
   id: keyof SitacCopy['scenario']['labels']
-  at: ScenarioPoint
+  at: MapPoint
   onPhones?: boolean
 }[] = [
   { id: 'eastSector', at: [925, 400] },

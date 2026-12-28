@@ -89,6 +89,7 @@ Headings are sentence case. Class strings live in `lib/styles.ts`. The stamp dra
 - Photos only appear as something the camera shot, stamped or inside the phone, or once per page as context. The hub hero uses the terrain relief, never a photo.
 - Show the product or what it produces. Use real photos of real fires, never AI-generated ones, with no identifiable people.
 - Photos live in `public/photos` and `lib/photos.ts`, with author, source and licence. Only use photos whose licence allows it, and show `PhotoCredit` near each one.
+- Marks on sample maps are drawn as the app draws them: straight segments between tapped points, a solid arrowhead, the badge in the middle. The app has no freehand tool, so never imitate one.
 - Sample data on stamps and maps carries the visible note from `uiCopy().demo.note`.
 - Never show institutional logos, uniforms or vehicles in a way that suggests endorsement.
 
