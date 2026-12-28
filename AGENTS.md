@@ -10,11 +10,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # AGENTS.md: OpenAIB site
 
-Marketing site for OpenAIB, the brand behind AIB Camera and AIB SITAC, at **aib.smnl.dev**. Product apps live in sibling repos (`../aib-camera`, `../aib-sitac`).
+Marketing site for OpenAIB, the brand behind AIB Camera and AIB SITAC, at **openaib.io**. Product apps live in sibling repos (`../aib-camera`, `../aib-sitac`).
 
 ## Product constraints
 
-- **Names.** The brand is **OpenAIB**; the products are **AIB Camera** and **AIB SITAC**, part of OpenAIB. “AIB” alone means only antincendio boschivo. The domain is still aib.smnl.dev.
+- **Names.** The brand is **OpenAIB**; the products are **AIB Camera** and **AIB SITAC**, part of OpenAIB. “AIB” alone means only antincendio boschivo. The domain is openaib.io; aib.smnl.dev is the old address and only redirects. The contact email and developer site stay on smnl.dev.
 - **Public audience.** Never imply membership, affiliation, or restricted access.
 - **Test status.** AIB Camera is public on iOS and coming soon on Android (in testing there); AIB SITAC is a test version. Keep the notices described in [DESIGN.md](./DESIGN.md).
 - **Unofficial.** No Protezione Civile / VVF / Regione logos or endorsement language.
@@ -30,7 +30,7 @@ Marketing site for OpenAIB, the brand behind AIB Camera and AIB SITAC, at **aib.
 - shadcn primitives in `components/ui/*` restyled to AIB tokens.
 - Marketing copy for Camera: `lib/camera/copy.ts` + `content/camera/` (+ bodies). SITAC: `lib/sitac/copy.ts`.
 - Page metadata goes through `pageMetadata` in `lib/metadata.ts`; share images live in `public/og/`.
-- Canonical host: `https://aib.smnl.dev` (`lib/site.ts`). Old `smnl.dev/aib-*` paths redirect from the personal site.
+- Canonical host: `https://openaib.io` (`lib/site.ts`). Old `smnl.dev/aib-*` paths redirect from the personal site.
 
 ## Commands
 

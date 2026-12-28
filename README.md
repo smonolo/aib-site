@@ -1,14 +1,14 @@
 # OpenAIB site
 
-Home of **OpenAIB**, the brand behind AIB Camera and AIB SITAC: [aib.smnl.dev](https://aib.smnl.dev).
+Home of **OpenAIB**, the brand behind AIB Camera and AIB SITAC: [openaib.io](https://openaib.io).
 
-| Path       | Product                                                                                           |
-| ---------- | ------------------------------------------------------------------------------------------------- |
-| `/`        | Hub                                                                                               |
-| `/camera`  | [AIB Camera](https://aib.smnl.dev/camera)                                                         |
-| `/sitac`   | [AIB SITAC](https://aib.smnl.dev/sitac) · app at [sitac.aib.smnl.dev](https://sitac.aib.smnl.dev) |
-| `/brand`   | Brand specifications                                                                              |
-| `/cookies` | Site privacy and cookies                                                                          |
+| Path       | Product                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------------- |
+| `/`        | Hub                                                                                         |
+| `/camera`  | [AIB Camera](https://openaib.io/camera)                                                     |
+| `/sitac`   | [AIB SITAC](https://openaib.io/sitac) · app at [sitac.openaib.io](https://sitac.openaib.io) |
+| `/brand`   | Brand specifications                                                                        |
+| `/cookies` | Site privacy and cookies                                                                    |
 
 Italian is the primary language; the English version of each page is under `/en`.
 

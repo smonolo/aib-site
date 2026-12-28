@@ -6,4 +6,4 @@ Fixes are applied to the latest version only.
 
 ## Scope
 
-The website at [aib.smnl.dev](https://aib.smnl.dev). It has no accounts or database.
+The website at [openaib.io](https://openaib.io). It has no accounts or database.

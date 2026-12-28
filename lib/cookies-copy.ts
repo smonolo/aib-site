@@ -6,10 +6,10 @@ const analyticsCookies = GA_COOKIES.join(', ')
 const it = {
   title: 'Privacy e cookie del sito',
   description:
-    'Quali dati usa il sito aib.smnl.dev, quali cookie statistici chiede di attivare e come cambiare scelta.',
+    'Quali dati usa il sito openaib.io, quali cookie statistici chiede di attivare e come cambiare scelta.',
   updated: 'Ultimo aggiornamento: 24 dicembre 2026',
   intro:
-    'Questa pagina riguarda solo il sito aib.smnl.dev. Le app hanno le loro informative:',
+    'Questa pagina riguarda solo il sito openaib.io. Le app hanno le loro informative:',
   introAnd: 'e',
   summaryTitle: 'In sintesi',
   summary: [
@@ -52,10 +52,10 @@ const it = {
 const en: typeof it = {
   title: 'Site privacy and cookies',
   description:
-    'What data the aib.smnl.dev site uses, which analytics cookies it asks to enable, and how to change your choice.',
+    'What data the openaib.io site uses, which analytics cookies it asks to enable, and how to change your choice.',
   updated: 'Last updated: 24 December 2026',
   intro:
-    'This page is only about the aib.smnl.dev site. The apps have their own policies:',
+    'This page is only about the openaib.io site. The apps have their own policies:',
   introAnd: 'and',
   summaryTitle: 'In short',
   summary: [

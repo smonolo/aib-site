@@ -7,10 +7,10 @@
     <tr><td><strong>Document version</strong></td><td>{{date}}</td></tr>
     <tr><td><strong>Reference app version</strong></td><td>{{version}}</td></tr>
     <tr><td><strong>Language</strong></td><td>English</td></tr>
-    <tr><td><strong>Site</strong></td><td><a href="https://aib.smnl.dev/en/camera">aib.smnl.dev/en/camera</a></td></tr>
-    <tr><td><strong>Privacy</strong></td><td><a href="https://aib.smnl.dev/en/camera/privacy">aib.smnl.dev/en/camera/privacy</a></td></tr>
-    <tr><td><strong>Terms</strong></td><td><a href="https://aib.smnl.dev/en/camera/terms">aib.smnl.dev/en/camera/terms</a></td></tr>
-    <tr><td><strong>PDF</strong></td><td><a href="https://aib.smnl.dev/docs/aib-camera-field-guide.pdf">aib.smnl.dev/docs/aib-camera-field-guide.pdf</a></td></tr>
+    <tr><td><strong>Site</strong></td><td><a href="https://openaib.io/en/camera">openaib.io/en/camera</a></td></tr>
+    <tr><td><strong>Privacy</strong></td><td><a href="https://openaib.io/en/camera/privacy">openaib.io/en/camera/privacy</a></td></tr>
+    <tr><td><strong>Terms</strong></td><td><a href="https://openaib.io/en/camera/terms">openaib.io/en/camera/terms</a></td></tr>
+    <tr><td><strong>PDF</strong></td><td><a href="https://openaib.io/docs/aib-camera-field-guide.pdf">openaib.io/docs/aib-camera-field-guide.pdf</a></td></tr>
   </tbody>
 </table>
 
@@ -46,7 +46,7 @@ It is for **anyone** who uses the app: citizens, volunteers, or others, to docum
 
 ## 2. What AIB Camera is
 
-AIB Camera is an **independent, unofficial** mobile app for field photography in wildfire response and similar situations. It is part of [OpenAIB](https://aib.smnl.dev/en), together with the tactical map [AIB SITAC](https://aib.smnl.dev/en/sitac). It is **open to anyone**: not limited to a specific organization or only to professional operators. It lets you:
+AIB Camera is an **independent, unofficial** mobile app for field photography in wildfire response and similar situations. It is part of [OpenAIB](https://openaib.io/en), together with the tactical map [AIB SITAC](https://openaib.io/en/sitac). It is **open to anyone**: not limited to a specific organization or only to professional operators. It lets you:
 
 - take photos with the rear camera;
 - print on the JPEG (visual stamp) date, time, position, and, when available, place and other context;
@@ -105,7 +105,7 @@ The app is **not** built, endorsed, or affiliated with Civil Protection, the Fir
 - App theme: **System** (default, synced with the OS theme), **Light**, or **Dark**, selectable in **Settings** and stored on the device.
 - Stamp timezone: always **Europe/Rome**, independent of the phone timezone.
 
-The app is **available for iPhone on the [App Store](https://apps.apple.com/app/id6824997033)** and **coming soon to Android**, where it is in testing. It does not replace calling 112. Up-to-date availability and distribution: [aib.smnl.dev/en/camera](https://aib.smnl.dev/en/camera). For organized rollouts (many devices, dedicated builds), contact the developer (see § 17).
+The app is **available for iPhone on the [App Store](https://apps.apple.com/app/id6824997033)** and **coming soon to Android**, where it is in testing. It does not replace calling 112. Up-to-date availability and distribution: [openaib.io/en/camera](https://openaib.io/en/camera). For organized rollouts (many devices, dedicated builds), contact the developer (see § 17).
 
 ---
 
@@ -340,7 +340,7 @@ Anyone using the app should keep these points in mind:
 3. **Date and time on the stamp** always use Europe/Rome; check that the phone clock is set correctly.
 4. **“AIB Camera” album** is a convenience copy: the reliable copy on the device is the **in-app gallery**.
 5. **Privacy:** photos, settings, and log stay on the device; there is no developer-managed cloud sync. Sharing with third parties is the user’s choice.
-6. **Updates:** this guide refers to app version **{{version}}**; for later releases check for differences on [aib.smnl.dev/en/camera](https://aib.smnl.dev/en/camera).
+6. **Updates:** this guide refers to app version **{{version}}**; for later releases check for differences on [openaib.io/en/camera](https://openaib.io/en/camera).
 
 ---
 
@@ -362,10 +362,10 @@ Anyone using the app should keep these points in mind:
 <table class="doc-meta">
   <tbody>
     <tr><td><strong>App questions</strong></td><td><a href="mailto:stefano@smnl.dev">stefano@smnl.dev</a></td></tr>
-    <tr><td><strong>Privacy policy</strong></td><td><a href="https://aib.smnl.dev/en/camera/privacy">aib.smnl.dev/en/camera/privacy</a></td></tr>
-    <tr><td><strong>Terms of use</strong></td><td><a href="https://aib.smnl.dev/en/camera/terms">aib.smnl.dev/en/camera/terms</a></td></tr>
-    <tr><td><strong>This guide (web)</strong></td><td><a href="https://aib.smnl.dev/en/camera/guide">aib.smnl.dev/en/camera/guide</a></td></tr>
-    <tr><td><strong>This guide (PDF)</strong></td><td><a href="https://aib.smnl.dev/docs/aib-camera-field-guide.pdf">aib.smnl.dev/docs/aib-camera-field-guide.pdf</a></td></tr>
+    <tr><td><strong>Privacy policy</strong></td><td><a href="https://openaib.io/en/camera/privacy">openaib.io/en/camera/privacy</a></td></tr>
+    <tr><td><strong>Terms of use</strong></td><td><a href="https://openaib.io/en/camera/terms">openaib.io/en/camera/terms</a></td></tr>
+    <tr><td><strong>This guide (web)</strong></td><td><a href="https://openaib.io/en/camera/guide">openaib.io/en/camera/guide</a></td></tr>
+    <tr><td><strong>This guide (PDF)</strong></td><td><a href="https://openaib.io/docs/aib-camera-field-guide.pdf">openaib.io/docs/aib-camera-field-guide.pdf</a></td></tr>
   </tbody>
 </table>
 

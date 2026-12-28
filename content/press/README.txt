@@ -19,11 +19,11 @@ Independent tools for wildfire response: a camera that stamps place and time,
 and a tactical map you update together.
 
 LINKS
-Site         https://aib.smnl.dev/en
-AIB Camera   https://aib.smnl.dev/en/camera
+Site         https://openaib.io/en
+AIB Camera   https://openaib.io/en/camera
 App Store    https://apps.apple.com/app/id6824997033
-AIB SITAC    https://aib.smnl.dev/en/sitac
-Brand rules  https://aib.smnl.dev/en/brand
+AIB SITAC    https://openaib.io/en/sitac
+Brand rules  https://openaib.io/en/brand
 Contact      stefano@smnl.dev
 
 CONTENTS

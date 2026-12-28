@@ -186,7 +186,7 @@ const it: UiCopy = {
     settings: 'Preferenze cookie',
     policyLink: 'Privacy e cookie del sito',
     appPolicyNote:
-      'Questa informativa riguarda l’app. Per il sito aib.smnl.dev vedi',
+      'Questa informativa riguarda l’app. Per il sito openaib.io vedi',
   },
   notFound: {
     title: 'Pagina non trovata',
@@ -322,8 +322,7 @@ const en: UiCopy = {
     reject: 'Reject',
     settings: 'Cookie preferences',
     policyLink: 'Site privacy and cookies',
-    appPolicyNote:
-      'This policy is about the app. For the aib.smnl.dev site, see',
+    appPolicyNote: 'This policy is about the app. For the openaib.io site, see',
   },
   notFound: {
     title: 'Page not found',

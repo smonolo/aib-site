@@ -19,11 +19,11 @@ Strumenti indipendenti per l'antincendio boschivo: una fotocamera che timbra
 posizione e ora, e una mappa tattica da aggiornare insieme.
 
 LINK
-Sito                 https://aib.smnl.dev
-AIB Camera           https://aib.smnl.dev/camera
+Sito                 https://openaib.io
+AIB Camera           https://openaib.io/camera
 App Store            https://apps.apple.com/it/app/aib-camera/id6824997033
-AIB SITAC            https://aib.smnl.dev/sitac
-Regole del marchio   https://aib.smnl.dev/brand
+AIB SITAC            https://openaib.io/sitac
+Regole del marchio   https://openaib.io/brand
 Contatti             stefano@smnl.dev
 
 CONTENUTO

@@ -1,7 +1,7 @@
-export const SITE_ORIGIN = 'https://aib.smnl.dev'
+export const SITE_ORIGIN = 'https://openaib.io'
 export const DEVELOPER_ORIGIN = 'https://smnl.dev'
 export const CONTACT_EMAIL = 'stefano@smnl.dev'
-export const SITAC_APP_URL = 'https://sitac.aib.smnl.dev'
+export const SITAC_APP_URL = 'https://sitac.openaib.io'
 export const GITHUB_ORG = 'https://github.com/smonolo'
 export const GA_MEASUREMENT_ID = 'G-ZCXPTR0N5H'
 export const GA_COOKIES = ['_ga', `_ga_${GA_MEASUREMENT_ID.slice(2)}`]
