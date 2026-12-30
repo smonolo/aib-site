@@ -249,7 +249,7 @@ const it: AibCopy = {
       'Come usare AIB Camera sul campo: permessi, scatto, timbro con coordinate, galleria, registro scatti e limiti. Da leggere online o scaricare in PDF.',
     heading: 'Guida operativa',
     leadHtml:
-      'Come funziona AIB Camera sul campo: permessi, scatto, timbro, galleria e registro scatti. Versione di riferimento <strong>1.4.1</strong>.',
+      'Come funziona AIB Camera sul campo: permessi, scatto, timbro, galleria e registro scatti. Versione di riferimento <strong>1.4.2</strong>.',
     downloadPdf: 'Scarica PDF',
     openPdf: 'Apri PDF',
     pdfHref: '/docs/aib-camera-guida-operativa.pdf',
@@ -261,7 +261,7 @@ const it: AibCopy = {
       'Registro delle versioni di AIB Camera: cosa è cambiato in ogni versione, dalla 1.0.0 alla versione corrente.',
     heading: 'Novità',
     leadHtml:
-      'Cosa è cambiato in ogni versione. Quella corrente è la <strong>1.4.1</strong>, su App Store per iPhone e presto su Android.',
+      'Cosa è cambiato in ogni versione. Quella corrente è la <strong>1.4.2</strong>, su App Store per iPhone e presto su Android.',
   },
   privacy: {
     title: 'Informativa privacy: AIB Camera',
@@ -433,7 +433,7 @@ const it: AibCopy = {
       'Come usare AIB Camera su iPhone con VoiceOver, testo più grande e tema scuro, le alternative ai gesti e i limiti noti.',
     heading: 'Accessibilità di AIB Camera',
     updated:
-      'Ultimo aggiornamento: 26 dicembre 2026 · Versione 1.4.1 per iPhone',
+      'Ultimo aggiornamento: 30 dicembre 2026 · Versione 1.4.2 per iPhone',
     intro:
       'AIB Camera deve permettere a chiunque di scattare e condividere una foto con luogo e ora. Qui trovi cosa offre oggi l’app e dove deve ancora migliorare.',
     supportTitle: 'Cosa offre l’app',
@@ -599,7 +599,7 @@ const en: AibCopy = {
       'How to use AIB Camera in the field: permissions, capture, coordinate stamp, gallery, capture log and limits. Read it online or download the PDF.',
     heading: 'Field guide',
     leadHtml:
-      'How AIB Camera works in the field: permissions, capture, stamp, gallery, and capture log. Reference version <strong>1.4.1</strong>.',
+      'How AIB Camera works in the field: permissions, capture, stamp, gallery, and capture log. Reference version <strong>1.4.2</strong>.',
     downloadPdf: 'Download PDF',
     openPdf: 'Open PDF',
     pdfHref: '/docs/aib-camera-field-guide.pdf',
@@ -611,7 +611,7 @@ const en: AibCopy = {
       'AIB Camera release notes: what changed in each version, from 1.0.0 to the current release.',
     heading: 'Changelog',
     leadHtml:
-      'What changed in each version. The current one is <strong>1.4.1</strong>, on the App Store for iPhone and coming soon to Android.',
+      'What changed in each version. The current one is <strong>1.4.2</strong>, on the App Store for iPhone and coming soon to Android.',
   },
   privacy: {
     title: 'Privacy policy: AIB Camera',
@@ -778,7 +778,7 @@ const en: AibCopy = {
     description:
       'Using AIB Camera on iPhone with VoiceOver, larger text and the dark theme, plus alternatives to gestures and known limits.',
     heading: 'AIB Camera accessibility',
-    updated: 'Last updated: 26 December 2026 · Version 1.4.1 for iPhone',
+    updated: 'Last updated: 30 December 2026 · Version 1.4.2 for iPhone',
     intro:
       'AIB Camera should let anyone take and share a photo with its place and time. This page explains what the app offers today and where it still needs to improve.',
     supportTitle: 'What the app offers',

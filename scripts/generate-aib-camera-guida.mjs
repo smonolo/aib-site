@@ -33,9 +33,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'public/docs')
 const assetDir = join(root, 'content/camera/bodies')
 
-const DOC_VERSION_IT = '25 dicembre 2026'
-const DOC_VERSION_EN = '25 December 2026'
-const APP_VERSION = '1.4.1'
+const DOC_VERSION_IT = '30 dicembre 2026'
+const DOC_VERSION_EN = '30 December 2026'
+const APP_VERSION = '1.4.2'
 
 const docs = [
   {

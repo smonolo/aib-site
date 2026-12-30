@@ -2,6 +2,10 @@
 
 # Changelog: AIB Camera
 
+## 1.4.2 (28 December 2026)
+
+- **New address:** the field guide, privacy policy, terms and the OpenAIB link in Settings now open on [openaib.io](https://openaib.io/en). Old links keep working.
+
 ## 1.4.1 (25 December 2026)
 
 - **New icon:** AIB Camera is now part of **OpenAIB**, together with AIB SITAC. The app icon and launch screen change; photos, settings and the «AIB Camera» album stay as they were.

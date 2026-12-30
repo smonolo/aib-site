@@ -2,6 +2,10 @@
 
 # Novità: AIB Camera
 
+## 1.4.2 (28 dicembre 2026)
+
+- **Nuovo indirizzo:** guida operativa, privacy, termini e link a OpenAIB nelle Impostazioni si aprono ora su [openaib.io](https://openaib.io). I vecchi link continuano a funzionare.
+
 ## 1.4.1 (25 dicembre 2026)
 
 - **Nuova icona:** AIB Camera ora fa parte di **OpenAIB**, insieme ad AIB SITAC. Cambiano l’icona dell’app e la schermata di avvio; foto, impostazioni e album «AIB Camera» restano come prima.
