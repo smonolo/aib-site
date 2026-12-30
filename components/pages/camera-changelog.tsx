@@ -31,7 +31,7 @@ export function CameraChangelogPage({ locale }: { locale: AibLocale }) {
       </header>
 
       <article
-        className="aib-prose max-w-3xl"
+        className="aib-changelog"
         dangerouslySetInnerHTML={{ __html: changelogHtml }}
       />
     </div>

@@ -1,322 +1,368 @@
-<h1>Changelog: AIB Camera</h1>
-<h2>1.4.2 (28 December 2026)</h2>
-<ul>
-  <li>
-    <strong>New address:</strong> the field guide, privacy policy, terms and the
-    OpenAIB link in Settings now open on
-    <a href="https://openaib.io/en">openaib.io</a>. Old links keep working.
-  </li>
-</ul>
-<h2>1.4.1 (25 December 2026)</h2>
-<ul>
-  <li>
-    <strong>New icon:</strong> AIB Camera is now part of
-    <strong>OpenAIB</strong>, together with AIB SITAC. The app icon and launch
-    screen change; photos, settings and the «AIB Camera» album stay as they
-    were.
-  </li>
-  <li><strong>Settings:</strong> new link to the OpenAIB site.</li>
-</ul>
-<h2>1.4.0 (23 December 2026)</h2>
-<ul>
-  <li>
-    <strong>First-launch permissions:</strong> prompts are now
-    <strong>sequenced</strong> (Camera → Location → Photos) instead of
-    overlapping, so the system Photos dialog appears reliably without blocking
-    the camera preview.
-  </li>
-  <li>
-    <strong>Consistent Photos access:</strong> uses a single read/write
-    permission request aligned with <strong>Settings</strong>, so saving to the
-    «AIB Camera» album, deleting copies, and the status shown in Settings always
-    agree.
-  </li>
-  <li>
-    <strong>Non-blocking notice:</strong> if Photos permission is denied, the
-    camera shows a one-time notice per session letting you know the photo is
-    saved in the app only and that enabling Photos in Settings syncs a copy to
-    your phone gallery.
-  </li>
-  <li>
-    <strong>Map, Android crash fixed:</strong> the app could close when you
-    opened the Map tab with a position already available, because the stamp was
-    drawn at zero size on the first frame.
-  </li>
-  <li>
-    <strong>Another Android crash fixed:</strong> after changing the phone’s
-    text size or language with the app open, opening Aim or Stamp settings could
-    close the app.
-  </li>
-  <li>
-    <strong>Complete delete:</strong> deleting a photo in the app also deletes
-    its gallery copy, and the first photo is no longer duplicated. If you
-    decline the phone’s confirmation, the photo stays in both.
-  </li>
-  <li>
-    <strong>Offline map:</strong> the map is now built into the app. Your
-    position and pins show without a network, with a notice if the background is
-    missing; if the map can’t start, a <strong>Reload map</strong> button
-    appears.
-  </li>
-  <li>
-    <strong>Easier to read:</strong> the map stamp has a light background,
-    credits are always visible, and a button recenters the map after you pan.
-  </li>
-  <li>
-    <strong>Position:</strong> the app uses high-accuracy GPS, picks up by
-    itself when you grant permission later, and no longer reuses positions older
-    than 5 minutes.
-  </li>
-  <li>
-    <strong>Aimed target:</strong> locking is immediate even offline,
-    <strong>Lock target</strong> explains when GPS or compass is missing, and an
-    invalid drag puts the pin back.
-  </li>
-  <li>
-    <strong>Faster shutter:</strong> the photo is taken right away, without
-    waiting for a position. If the camera is busy you get a message with
-    <strong>Try again</strong>; if stamping fails, the app tells you.
-  </li>
-  <li>
-    <strong>Gallery and capture log:</strong> safer saving if the app closes
-    suddenly or you shoot in quick succession; on iOS, photos stay visible after
-    an app update.
-  </li>
-  <li>
-    <strong>Status bar (iPhone):</strong> the clock and battery stay readable
-    when the app theme differs from the phone’s.
-  </li>
-  <li>
-    <strong>Weather credit:</strong> Settings now links to Open-Meteo, which
-    provides the wind data.
-  </li>
-  <li>
-    <strong>Battery and memory:</strong> the camera and map are released while
-    you use another tab.
-  </li>
-</ul>
-<h2>1.3.1 (16 December 2026)</h2>
-<ul>
-  <li>
-    <strong>Navigation bar:</strong> on <strong>iOS</strong>, switches to
-    <code>NativeTabs</code> for native Apple <strong>Liquid Glass</strong> with
-    Solar icons (icons only); on <strong>Android</strong>, a standard
-    non-floating docked bottom bar with a pill active indicator and Solar icons;
-    unified spacing between the camera viewfinder, shutter button, and navbar on
-    both platforms.
-  </li>
-  <li>
-    <strong>Map:</strong> non-scrolling flex layout so panning the map or
-    dragging the aimed pin never scrolls the page;
-    <strong>OpenTopoMap</strong> tiles always stay in light theme (with matching
-    high-contrast stamp overlay) even when the app is in dark theme.
-  </li>
-  <li>
-    <strong>Camera (Android):</strong> disabled <code>expo-camera</code>’s
-    native full-screen white shutter flash on capture, keeping only the clean
-    viewfinder shutter feedback.
-  </li>
-  <li>
-    <strong>Older &amp; low-power hardware reliability:</strong> safe
-    downscaling of oversized high-resolution photos under GPU texture limits
-    during Skia stamping with a CPU raster fallback; automatic Map WebView
-    recovery when the OS kills the renderer process; automatic cleanup of
-    temporary cache JPEGs after capture; no repeated Photos permission prompts
-    when permanently denied; document-file JSON storage for captures and the
-    audit log (avoiding Android’s 2 MB SQLite row limit); native base64 writes
-    for map snapshots.
-  </li>
-</ul>
-<h2>1.3.0 (9 December 2026)</h2>
-<ul>
-  <li>
-    <strong>In-app theme:</strong> <strong>Theme</strong> selector in Settings
-    (<strong>System</strong>, <strong>Light</strong>, or <strong>Dark</strong>),
-    stored on device and synced with the OS theme when set to System.
-  </li>
-  <li>
-    <strong>Camera / zoom:</strong> compact zoom menu next to the shutter (shows
-    the live factor above 2×); on <strong>Android</strong>, 1× / 2× / 4× chips
-    use <code>expo-camera</code>’s linear mapping (<code>zoom</code> 0–1 × an
-    assumed ~8× device max) so 2× and 4× no longer look like 1× / ~2×; on
-    <strong>iOS</strong>, mapping aligned to <code>expo-camera</code>’s
-    exponential curve and zoom logic extracted into <code>useCameraZoom</code>.
-  </li>
-  <li>
-    <strong>Map:</strong> <strong>OpenTopoMap</strong> tiles with Retina/HiDPI
-    support (<code>detectRetina</code>), safe over-zoom beyond native zoom 17,
-    simplified Leaflet/WebView with a larger keep-buffer, load-after-zoom,
-    retry, and safe offline fallback; fewer GPS injects while panning; button
-    label <strong>Maps</strong> (was “Open in Maps”); map “Save as photo” stamps
-    the save time instead of a stale GPS tick.
-  </li>
-  <li>
-    <strong>Tab bar:</strong> frosted glass capsule adapted for both light and
-    dark themes; on Android below API 31, opaque wash only (no unstable native
-    blur).
-  </li>
-  <li>
-    <strong>Photos gallery:</strong> within each day, captures sort newest →
-    oldest (latest shot top-left), matching the viewer.
-  </li>
-  <li>
-    <strong>Stability / memory:</strong> explicit disposal of native Skia
-    objects after each photo stamp and clean map WebView recovery on low-memory
-    devices.
-  </li>
-</ul>
-<h2>1.2.2 (8 November 2026)</h2>
-<ul>
-  <li>
-    <strong>Current wind</strong> on the stamp (Camera and Map): speed and
-    direction from Open-Meteo for the effective point (Me or Aimed).
-  </li>
-  <li>
-    <strong>Wind</strong> toggle in Stamp settings; local cache; omitted
-    offline; shutter never waits on the network request.
-  </li>
-  <li>
-    Altitude on the stamp without the “a.s.l.” / «s.l.m.» suffix (meters only).
-  </li>
-  <li>
-    Place on the stamp: wider wrap (typically at most <strong>2 lines</strong>).
-  </li>
-  <li>
-    Aim sheet label: <strong>Distance</strong> (no “(m)”; the
-    <code>m</code> suffix stays on the field).
-  </li>
-  <li>
-    Aimed target: removed the <strong>50 km</strong> distance cap (typed
-    distance and map drag).
-  </li>
-</ul>
-<h2>1.2.1 (7 November 2026)</h2>
-<ul>
-  <li>
-    <strong>Unified map</strong>: Leaflet + OpenStreetMap HOT on
-    <strong>iOS and Android</strong> (no Apple Maps / Google Maps SDK; no API
-    key). Dark mode no longer uses CARTO (their tiles require a key since 2026).
-  </li>
-  <li>
-    Taller map with the same <strong>live stamp</strong> overlay as Camera
-    (replacing the separate info card).
-  </li>
-  <li>
-    Map actions: <strong>Copy</strong>, <strong>Open in Maps</strong>,
-    <strong>Save as photo</strong> (map + pins + stamp into the in-app gallery,
-    same path as a camera shot).
-  </li>
-  <li>
-    Gallery: <strong>3 columns</strong> in portrait, <strong>5</strong> in
-    landscape.
-  </li>
-  <li>
-    <strong>Photos</strong> permission requested early after Camera (like
-    Location), to sync the «AIB Camera» album.
-  </li>
-  <li>
-    Light theme: clearer camera chrome and tab selection; zoom chip black
-    (light) / white (dark).
-  </li>
-  <li>
-    <strong>Android zoom</strong>: correct mapping to the device max zoom; 1× /
-    2× / 4× chips and more reliable pinch.
-  </li>
-  <li>
-    <strong>Aimed target</strong>: distance presets
-    <strong>1 / 2 / 5 / 10 km</strong>; custom meters field with an
-    <strong>m</strong> suffix; larger pin touch target for dragging.
-  </li>
-  <li>
-    <strong>Coordinate format</strong> in stamp settings (N/E, decimal, DMS),
-    alongside date format.
-  </li>
-</ul>
-<h2>1.2.0 (5 November 2026)</h2>
-<ul>
-  <li>
-    <strong>Map tab</strong>: live map of the effective point (Me or Aimed),
-    with stamp-parity location lines, copy/share, and open in the system Maps
-    app.
-  </li>
-  <li>
-    Aimed red pin is <strong>draggable</strong> on the map; on drop, meters and
-    bearing update from live GPS.
-  </li>
-  <li>Same <strong>Aim</strong> sheet from Camera and Map.</li>
-  <li>
-    <strong>Photo viewer</strong> with swipe between shots and a bottom
-    filmstrip (share/delete the current shot).
-  </li>
-</ul>
-<h2>1.1.0 (3 November 2026)</h2>
-<ul>
-  <li><strong>Device rotation</strong> support (portrait and landscape).</li>
-  <li>
-    Adaptive letterbox viewfinder: in landscape, controls move to the
-    <strong>side rails</strong>.
-  </li>
-  <li>
-    Compass heading on the stamp is <strong>corrected</strong> for screen
-    orientation so it tracks the camera in landscape.
-  </li>
-  <li>
-    Fix for the <code>expo-screen-orientation</code> dependency in native
-    builds.
-  </li>
-</ul>
-<h2>1.0.2 (3 November 2026)</h2>
-<ul>
-  <li>
-    Shared floating <strong>glass tab bar</strong> on iOS and Android
-    (<code>expo-blur</code>), replacing iOS-only native liquid glass.
-  </li>
-  <li><strong>Solar Linear</strong> icons unified on both platforms.</li>
-  <li>Updated Android adaptive icon.</li>
-</ul>
-<h2>1.0.1 (29 October 2026)</h2>
-<ul>
-  <li>
-    <strong>Aimed target</strong>: distance (presets or custom meters) + GPS +
-    compass to estimate coordinates of what you point at; stamp label “Aimed
-    target (estimated)”.
-  </li>
-  <li>
-    <strong>English</strong> UI selectable in Settings (Italian remains the
-    default).
-  </li>
-  <li><strong>Terms of use</strong> published on the site.</li>
-  <li>Share <strong>multiple images</strong> from the gallery.</li>
-  <li>
-    GPS/compass/place improvements: heading accuracy gate, circular smoothing,
-    stickier place labels.
-  </li>
-  <li>
-    PolyForm Noncommercial license, privacy/store URLs, and local build/submit
-    flow.
-  </li>
-</ul>
-<h2>1.0.0 (23 October 2026)</h2>
-<p>First public release.</p>
-<ul>
-  <li>
-    Field camera with letterboxed viewfinder and
-    <strong>live stamp</strong> (date/time Europe/Rome, GPS, altitude, heading,
-    place, custom text).
-  </li>
-  <li>
-    Stamp <strong>burned into</strong> the JPEG (Skia) and best-effort EXIF
-    (capture ID, GPS, JSON UserComment).
-  </li>
-  <li>
-    <strong>In-app gallery</strong> as source of truth; optional Photos album
-    “AIB Camera”.
-  </li>
-  <li>
-    On-device <strong>capture log</strong> (UUID) with CSV export; install ID in
-    Settings.
-  </li>
-  <li>Stamp field toggles in Settings; pinch-to-zoom on the viewfinder.</li>
-  <li>Offline-first, no account or cloud sync; shutter works without GPS.</li>
-  <li>Expo SDK 58, brand icon and splash.</li>
-</ul>
+<section>
+  <header>
+    <h2>1.4.2</h2>
+    <p>28 December 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>New address</h3>
+      <p>
+        The guide, privacy policy, terms and OpenAIB link now open on
+        <a href="https://openaib.io/en">openaib.io</a>. Old links keep working.
+      </p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.4.1</h2>
+    <p>25 December 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>New icon</h3>
+      <p>
+        AIB Camera is now part of OpenAIB, together with AIB SITAC. The icon and
+        launch screen change; photos and settings stay as they were.
+      </p>
+    </li>
+    <li>
+      <h3>Settings</h3>
+      <p>New link to the OpenAIB site.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.4.0</h2>
+    <p>23 December 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Offline map</h3>
+      <p>
+        The map is built into the app: your position and pins show even without
+        a network. The stamp is easier to read and a button recenters the map.
+      </p>
+    </li>
+    <li>
+      <h3>Faster shutter</h3>
+      <p>
+        The photo is taken right away, without waiting for a position. A notice
+        tells you if the camera is busy or stamping fails.
+      </p>
+    </li>
+    <li>
+      <h3>Position</h3>
+      <p>
+        The app uses high-accuracy GPS and does not reuse positions older than 5
+        minutes.
+      </p>
+    </li>
+    <li>
+      <h3>Aimed target</h3>
+      <p>
+        Locking is immediate even offline. If GPS or compass is missing, the app
+        explains it.
+      </p>
+    </li>
+    <li>
+      <h3>Permissions</h3>
+      <p>
+        Camera, location and photos are requested one at a time. Without Photos
+        access, a notice reminds you that the shot stays saved in the app.
+      </p>
+    </li>
+    <li>
+      <h3>Complete delete</h3>
+      <p>
+        Deleting a photo also deletes its gallery copy. If you decline the
+        phone’s confirmation, it stays in both.
+      </p>
+    </li>
+    <li>
+      <h3>Gallery and log</h3>
+      <p>
+        Safer saving if the app closes suddenly or you shoot in quick
+        succession. On iPhone, photos stay visible after an update.
+      </p>
+    </li>
+    <li>
+      <h3>Stability</h3>
+      <p>
+        Fixed two sudden closures on Android. The camera and map stop while you
+        use another tab.
+      </p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.3.1</h2>
+    <p>16 December 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Navigation bar</h3>
+      <p>
+        It follows each system’s style: Liquid Glass on iPhone, a bar docked at
+        the bottom on Android.
+      </p>
+    </li>
+    <li>
+      <h3>Map</h3>
+      <p>
+        Dragging the map or the pin no longer scrolls the page. The background
+        stays light even in the dark theme.
+      </p>
+    </li>
+    <li>
+      <h3>Camera</h3>
+      <p>On Android the screen no longer flashes white when you shoot.</p>
+    </li>
+    <li>
+      <h3>Stability</h3>
+      <p>
+        More reliable on older or low-memory phones, even with very
+        high-resolution photos.
+      </p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.3.0</h2>
+    <p>9 December 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Theme</h3>
+      <p>Choose System, Light or Dark in Settings.</p>
+    </li>
+    <li>
+      <h3>Zoom</h3>
+      <p>
+        Compact menu next to the shutter. On Android, 2× and 4× now magnify
+        correctly.
+      </p>
+    </li>
+    <li>
+      <h3>Map</h3>
+      <p>
+        New, sharper OpenTopoMap background. “Save as photo” stamps the time of
+        saving.
+      </p>
+    </li>
+    <li>
+      <h3>Gallery</h3>
+      <p>Within each day, the latest shots come first.</p>
+    </li>
+    <li>
+      <h3>Stability</h3>
+      <p>The map recovers by itself on low-memory phones.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.2.2</h2>
+    <p>8 November 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Wind</h3>
+      <p>
+        The stamp shows current speed and direction, from Open-Meteo. You can
+        turn it off in the stamp settings, and it is left out offline.
+      </p>
+    </li>
+    <li>
+      <h3>Stamp</h3>
+      <p>
+        Altitude in plain meters and a more compact place name, usually two
+        lines at most.
+      </p>
+    </li>
+    <li>
+      <h3>Aimed target</h3>
+      <p>Removed the 50 km distance limit.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.2.1</h2>
+    <p>7 November 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Map</h3>
+      <p>
+        The same OpenStreetMap map on iPhone and Android, taller and with the
+        stamp overlaid.
+      </p>
+    </li>
+    <li>
+      <h3>Map actions</h3>
+      <p>
+        Copy the position, open it in the phone’s maps or save the map as a
+        photo.
+      </p>
+    </li>
+    <li>
+      <h3>Aimed target</h3>
+      <p>
+        Quick distances of 1, 2, 5 and 10 km, or any value in meters. The pin is
+        easier to drag.
+      </p>
+    </li>
+    <li>
+      <h3>Coordinates</h3>
+      <p>
+        Choose the format on the stamp: N/E, decimal or degrees, minutes and
+        seconds.
+      </p>
+    </li>
+    <li>
+      <h3>Gallery</h3>
+      <p>Three columns in portrait, five in landscape.</p>
+    </li>
+    <li>
+      <h3>Permissions</h3>
+      <p>
+        Photos access is requested right after the camera, to sync the “AIB
+        Camera” album.
+      </p>
+    </li>
+    <li>
+      <h3>Zoom</h3>
+      <p>More reliable zoom levels and pinch on Android.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.2.0</h2>
+    <p>5 November 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Map</h3>
+      <p>
+        New tab with your position or the aimed target, to copy, share or open
+        in the phone’s maps.
+      </p>
+    </li>
+    <li>
+      <h3>Aimed target</h3>
+      <p>Drag the red pin on the map to update distance and direction.</p>
+    </li>
+    <li>
+      <h3>Photo viewer</h3>
+      <p>Swipe between shots, share them or delete them.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.1.0</h2>
+    <p>3 November 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Rotation</h3>
+      <p>
+        The app works in portrait and landscape, with the controls beside the
+        viewfinder.
+      </p>
+    </li>
+    <li>
+      <h3>Compass</h3>
+      <p>The direction on the stamp follows the camera in landscape too.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.0.2</h2>
+    <p>3 November 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Interface</h3>
+      <p>The same navigation bar and icons on iPhone and Android.</p>
+    </li>
+    <li>
+      <h3>Icon</h3>
+      <p>Updated app icon on Android.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.0.1</h2>
+    <p>29 October 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Aimed target</h3>
+      <p>
+        Estimates the coordinates of what you point at from distance, GPS and
+        compass. The stamp marks it as estimated.
+      </p>
+    </li>
+    <li>
+      <h3>English</h3>
+      <p>The interface is also available in English, from Settings.</p>
+    </li>
+    <li>
+      <h3>Sharing</h3>
+      <p>Share several photos at once from the gallery.</p>
+    </li>
+    <li>
+      <h3>Position</h3>
+      <p>Steadier direction and place names.</p>
+    </li>
+    <li>
+      <h3>Terms</h3>
+      <p>The terms of use are published on the site.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.0.0</h2>
+    <p>23 October 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>First release</h3>
+      <p>
+        A field camera that works without an account, and even without a network
+        or GPS.
+      </p>
+    </li>
+    <li>
+      <h3>Stamp</h3>
+      <p>
+        Date, time, coordinates, altitude, direction, place and custom text,
+        shown in the viewfinder and printed on the photo. Choose the fields in
+        Settings.
+      </p>
+    </li>
+    <li>
+      <h3>Gallery</h3>
+      <p>
+        Photos stay in the app, with an optional copy in the “AIB Camera” album.
+      </p>
+    </li>
+    <li>
+      <h3>Capture log</h3>
+      <p>A list of shots on the phone, exportable as CSV.</p>
+    </li>
+    <li>
+      <h3>Zoom</h3>
+      <p>Pinch on the viewfinder to adjust it.</p>
+    </li>
+  </ul>
+</section>

@@ -1,335 +1,370 @@
-<h1>Novità: AIB Camera</h1>
-<h2>1.4.2 (28 dicembre 2026)</h2>
-<ul>
-  <li>
-    <strong>Nuovo indirizzo:</strong> guida operativa, privacy, termini e link a
-    OpenAIB nelle Impostazioni si aprono ora su
-    <a href="https://openaib.io">openaib.io</a>. I vecchi link continuano a
-    funzionare.
-  </li>
-</ul>
-<h2>1.4.1 (25 dicembre 2026)</h2>
-<ul>
-  <li>
-    <strong>Nuova icona:</strong> AIB Camera ora fa parte di
-    <strong>OpenAIB</strong>, insieme ad AIB SITAC. Cambiano l’icona dell’app e
-    la schermata di avvio; foto, impostazioni e album «AIB Camera» restano come
-    prima.
-  </li>
-  <li><strong>Impostazioni:</strong> nuovo link al sito di OpenAIB.</li>
-</ul>
-<h2>1.4.0 (23 dicembre 2026)</h2>
-<ul>
-  <li>
-    <strong>Permessi al primo avvio:</strong> richieste
-    <strong>in sequenza</strong> (Fotocamera → Posizione → Foto) anziché
-    sovrapposte, così la finestra di sistema per l’accesso a Foto compare in
-    modo affidabile senza bloccare il mirino.
-  </li>
-  <li>
-    <strong>Libreria Foto coerente:</strong> richiesta unica in
-    lettura/scrittura allineata alle <strong>Impostazioni</strong>, così il
-    salvataggio nell’album «AIB Camera», l’eliminazione e lo stato mostrato in
-    Impostazioni corrispondono sempre.
-  </li>
-  <li>
-    <strong>Avviso non bloccante:</strong> se il permesso Foto è negato, lo
-    scatto mostra una sola volta per sessione un avviso discreto che ricorda che
-    la foto resta salvata nell’app e può essere sincronizzata abilitando Foto
-    nelle Impostazioni.
-  </li>
-  <li>
-    <strong>Mappa, risolto il crash su Android:</strong> l’app poteva chiudersi
-    aprendo la scheda Mappa con la posizione già disponibile, perché il timbro
-    veniva disegnato a dimensione zero al primo frame.
-  </li>
-  <li>
-    <strong>Risolta un’altra chiusura su Android:</strong> dopo aver cambiato
-    dimensione del testo o lingua del telefono con l’app aperta, aprire Punta o
-    la configurazione del timbro poteva chiudere l’app.
-  </li>
-  <li>
-    <strong>Eliminazione completa:</strong> eliminando una foto dall’app si
-    elimina anche la copia in galleria, senza più doppioni della prima foto. Se
-    la conferma del telefono viene rifiutata, la foto resta in entrambe.
-  </li>
-  <li>
-    <strong>Mappa offline:</strong> la mappa è ora inclusa nell’app. Posizione e
-    pin compaiono anche senza rete, con un avviso se manca lo sfondo; se la
-    mappa non si avvia compare <strong>Ricarica la mappa</strong>.
-  </li>
-  <li>
-    <strong>Mappa più leggibile:</strong> timbro su fondo chiaro, crediti sempre
-    visibili e pulsante per ricentrare dopo aver spostato la mappa.
-  </li>
-  <li>
-    <strong>Posizione:</strong> l’app usa il GPS ad alta precisione, riparte da
-    sola quando concedi il permesso in un secondo momento e non riusa posizioni
-    più vecchie di 5 minuti.
-  </li>
-  <li>
-    <strong>Punto mirato:</strong> il blocco è immediato anche senza rete, il
-    pulsante <strong>Blocca punto</strong> spiega se mancano GPS o bussola, e un
-    trascinamento non valido riporta il pin al suo posto.
-  </li>
-  <li>
-    <strong>Scatto più rapido:</strong> la foto viene scattata subito, senza
-    attendere la posizione. Se la fotocamera è occupata compare un avviso con
-    <strong>Riprova</strong>; se il timbro non riesce, l’app lo segnala.
-  </li>
-  <li>
-    <strong>Galleria e registro scatti:</strong> salvataggio più sicuro in caso
-    di chiusura improvvisa o di scatti ravvicinati; su iOS le foto restano
-    visibili dopo un aggiornamento dell’app.
-  </li>
-  <li>
-    <strong>Barra di stato (iPhone):</strong> ora e batteria restano leggibili
-    anche quando il tema dell’app è diverso da quello del telefono.
-  </li>
-  <li>
-    <strong>Crediti meteo:</strong> in Impostazioni c’è il link a Open-Meteo,
-    che fornisce i dati del vento.
-  </li>
-  <li>
-    <strong>Batteria e memoria:</strong> fotocamera e mappa vengono rilasciate
-    quando si usa un’altra scheda.
-  </li>
-</ul>
-<h2>1.3.1 (16 dicembre 2026)</h2>
-<ul>
-  <li>
-    <strong>Barra di navigazione:</strong> su <strong>iOS</strong> passa a
-    <code>NativeTabs</code> con <strong>Liquid Glass</strong> nativo e icone
-    Solar (solo icone); su <strong>Android</strong> barra inferiore standard non
-    flottante ancorata al fondo con indicatore a pillola attivo e icone Solar;
-    spaziatura tra mirino, pulsante di scatto e barra allineata su entrambe le
-    piattaforme.
-  </li>
-  <li>
-    <strong>Mappa:</strong> layout flessibile senza scorrimento della pagina,
-    così trascinare la mappa o il pin mirato non fa mai scorrere lo schermo; i
-    tile <strong>OpenTopoMap</strong> restano sempre in tema chiaro (con timbro
-    ad alto contrasto) anche quando il tema dell’app è scuro.
-  </li>
-  <li>
-    <strong>Fotocamera (Android):</strong> disattivato il flash bianco a tutto
-    schermo nativo di <code>expo-camera</code> allo scatto, mantenendo solo il
-    feedback pulito sul mirino.
-  </li>
-  <li>
-    <strong>Stabilità su dispositivi datati o con poca memoria:</strong>
-    ridimensionamento sicuro delle foto ad altissima risoluzione sotto i limiti
-    GPU durante il timbro Skia con fallback CPU raster; ripristino automatico
-    della WebView mappa se il sistema termina il renderer; pulizia automatica
-    dei file JPEG temporanei in cache; nessun nuovo prompt di permesso Foto se
-    negato definitivamente; salvataggio di galleria e registro scatti in file
-    JSON locali (oltre il limite di 2 MB per riga di SQLite su Android);
-    scrittura base64 nativa per lo snapshot mappa.
-  </li>
-</ul>
-<h2>1.3.0 (9 dicembre 2026)</h2>
-<ul>
-  <li>
-    <strong>Tema in-app:</strong> selettore <strong>Tema</strong> in
-    Impostazioni (<strong>Sistema</strong>, <strong>Chiaro</strong> o
-    <strong>Scuro</strong>), salvato sul dispositivo e sincronizzato con il tema
-    del sistema operativo quando impostato su Sistema.
-  </li>
-  <li>
-    <strong>Fotocamera / zoom:</strong> menu zoom compatto accanto allo scatto
-    (mostra il fattore live oltre 2×); su <strong>Android</strong> i chip 1× /
-    2× / 4× usano il mapping lineare di <code>expo-camera</code> (<code
-      >zoom</code
-    >
-    0–1 × rapporto massimo assunto ~8×) così 2× e 4× non risultano più quasi
-    identici a 1× / 2×; su <strong>iOS</strong> mapping allineato alla curva
-    esponenziale di <code>expo-camera</code> e logica zoom estratta in
-    <code>useCameraZoom</code>.
-  </li>
-  <li>
-    <strong>Mappa:</strong> tile <strong>OpenTopoMap</strong> con supporto
-    Retina/HiDPI (<code>detectRetina</code>), over-zoom sicuro oltre il livello
-    nativo 17, implementazione Leaflet/WebView semplificata con buffer più
-    ampio, caricamento a fine zoom, retry e fallback offline sicuro; meno inject
-    GPS durante il pan; pulsante <strong>Mappe</strong> (prima «Apri nelle
-    mappe»); «Salva come foto» sulla mappa stampa l’ora del salvataggio anziché
-    un tick GPS vecchio.
-  </li>
-  <li>
-    <strong>Tab bar:</strong> capsula a vetro semitrasparente adattata a tema
-    chiaro e scuro; su Android sotto API 31 solo wash opaco (niente blur nativo
-    instabile).
-  </li>
-  <li>
-    <strong>Galleria Foto:</strong> dentro ogni giorno gli scatti sono ordinati
-    dal più recente al più vecchio (ultimo scatto in alto a sinistra), allineato
-    al visualizzatore.
-  </li>
-  <li>
-    <strong>Stabilità / memoria:</strong> rilascio esplicito degli oggetti
-    nativi Skia dopo ogni timbro su foto e ripristino pulito della WebView mappa
-    su dispositivi con poca memoria.
-  </li>
-</ul>
-<h2>1.2.2 (8 novembre 2026)</h2>
-<ul>
-  <li>
-    <strong>Vento attuale</strong> sul timbro (Fotocamera e Mappa): velocità e
-    direzione da Open-Meteo per il punto effettivo (Qui o Mirato).
-  </li>
-  <li>
-    Interruttore <strong>Vento</strong> in Configurazione del timbro; cache
-    locale; omesso offline; lo scatto non attende la richiesta di rete.
-  </li>
-  <li>Altitudine sul timbro senza suffisso «s.l.m.» (solo metri).</li>
-  <li>
-    Luogo sul timbro: wrapping più largo (tipicamente al massimo
-    <strong>2 righe</strong>).
-  </li>
-  <li>
-    Etichetta foglio Punta: <strong>Distanza</strong> (senza «(m)»; il suffisso
-    <code>m</code> resta sul campo).
-  </li>
-  <li>
-    Punto mirato: rimosso il limite di <strong>50 km</strong> su distanza
-    (digitazione e trascinamento mappa).
-  </li>
-</ul>
-<h2>1.2.1 (7 novembre 2026)</h2>
-<ul>
-  <li>
-    <strong>Mappa</strong> unificata: Leaflet + OpenStreetMap HOT su
-    <strong>iOS e Android</strong> (niente Apple Maps / Google Maps SDK; nessuna
-    API key). Dark mode senza CARTO (i tile CARTO richiedono una chiave dal
-    2026).
-  </li>
-  <li>
-    Mappa più alta con <strong>timbro live</strong> sopra (come in Fotocamera),
-    al posto della scheda testo separata.
-  </li>
-  <li>
-    Azioni mappa: <strong>Copia</strong>, <strong>Apri nelle mappe</strong>,
-    <strong>Salva come foto</strong> (mappa + pin + timbro nella galleria
-    in-app, come uno scatto).
-  </li>
-  <li>
-    Galleria: <strong>3 colonne</strong> in verticale, <strong>5</strong> in
-    orizzontale.
-  </li>
-  <li>
-    Permesso <strong>Foto</strong> chiesto subito dopo la fotocamera (come la
-    posizione), per sincronizzare l’album «AIB Camera».
-  </li>
-  <li>
-    Tema chiaro: chrome fotocamera e selezione tab bar più leggibili; chip zoom
-    nero (chiaro) / bianco (scuro).
-  </li>
-  <li>
-    <strong>Zoom</strong> Android: mapping corretto sul massimo dello zoom del
-    dispositivo; chip 1× / 2× / 4× e pinch più affidabili.
-  </li>
-  <li>
-    <strong>Punto mirato</strong>: preset distanza
-    <strong>1 / 2 / 5 / 10 km</strong>; campo metri libero con suffisso
-    <strong>m</strong>; area di tocco del pin più ampia per trascinarlo.
-  </li>
-  <li>
-    <strong>Formato coordinate</strong> in Configurazione del timbro (N/E,
-    decimali, GMS), come per il formato data.
-  </li>
-</ul>
-<h2>1.2.0 (5 novembre 2026)</h2>
-<ul>
-  <li>
-    <strong>Scheda Mappa</strong>: mappa del punto effettivo (Qui o Mirato), con
-    linee di posizione allineate al timbro, copia/condivisione e apertura
-    nell’app Mappe di sistema.
-  </li>
-  <li>
-    Pin rosso del punto mirato <strong>trascinabile</strong> sulla mappa: al
-    rilascio aggiorna metri e direzione dal GPS live.
-  </li>
-  <li>Stesso foglio <strong>Punta</strong> da Fotocamera e da Mappa.</li>
-  <li>
-    <strong>Visualizzatore foto</strong> con scorrimento tra gli scatti e
-    filmstrip in basso (condivisione ed eliminazione dello scatto corrente).
-  </li>
-</ul>
-<h2>1.1.0 (3 novembre 2026)</h2>
-<ul>
-  <li>
-    Supporto <strong>rotazione</strong> del dispositivo (portrait e landscape).
-  </li>
-  <li>
-    Mirino con bande nere adattive: in orizzontale i controlli passano alle
-    <strong>rail laterali</strong>.
-  </li>
-  <li>
-    Direzione bussola sul timbro <strong>corretta</strong> in base
-    all’orientamento dello schermo, così segue la fotocamera anche in landscape.
-  </li>
-  <li>
-    Fix della dipendenza <code>expo-screen-orientation</code> per le build
-    native.
-  </li>
-</ul>
-<h2>1.0.2 (3 novembre 2026)</h2>
-<ul>
-  <li>
-    Tab bar flottante <strong>condivisa</strong> su iOS e Android (vetro con
-    <code>expo-blur</code>), al posto del liquid glass nativo solo iOS.
-  </li>
-  <li>
-    Icone <strong>Solar Linear</strong> unificate su entrambe le piattaforme.
-  </li>
-  <li>Icona adaptive Android aggiornata.</li>
-</ul>
-<h2>1.0.1 (29 ottobre 2026)</h2>
-<ul>
-  <li>
-    <strong>Punto mirato</strong>: distanza (preset o metri liberi) + GPS +
-    bussola per stimare le coordinate di ciò a cui punti; etichetta «Punto
-    mirato (stimato)» sul timbro.
-  </li>
-  <li>
-    Interfaccia in <strong>inglese</strong> selezionabile da Impostazioni
-    (default italiano).
-  </li>
-  <li><strong>Termini di utilizzo</strong> pubblicati sul sito.</li>
-  <li>Condivisione di <strong>più immagini</strong> dalla galleria.</li>
-  <li>
-    Migliorie a GPS/bussola/luogo: filtro accuratezza heading, smoothing
-    circolare, etichetta di luogo più stabile.
-  </li>
-  <li>
-    Licenza PolyForm Noncommercial, URL privacy/store e flusso di build/submit
-    locali.
-  </li>
-</ul>
-<h2>1.0.0 (23 ottobre 2026)</h2>
-<p>Prima versione pubblica.</p>
-<ul>
-  <li>
-    Fotocamera di campo con mirino letterbox e
-    <strong>timbro live</strong> (data/ora Europe/Rome, GPS, altitudine,
-    direzione, luogo, testo personalizzato).
-  </li>
-  <li>
-    Timbro <strong>bruciato</strong> sul JPEG (Skia) e scrittura EXIF
-    best-effort (ID scatto, GPS, UserComment JSON).
-  </li>
-  <li>
-    <strong>Galleria in-app</strong> come fonte di verità; album Foto «AIB
-    Camera» opzionale.
-  </li>
-  <li>
-    <strong>Registro scatti</strong> locale (UUID) con esportazione CSV; ID
-    installazione in Impostazioni.
-  </li>
-  <li>Impostazioni per i campi del timbro; pinch-to-zoom sul mirino.</li>
-  <li>
-    Offline-first, senza account né sync cloud; scatto utilizzabile anche senza
-    GPS.
-  </li>
-  <li>Expo SDK 58, icona e splash di brand.</li>
-</ul>
+<section>
+  <header>
+    <h2>1.4.2</h2>
+    <p>28 dicembre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Nuovo indirizzo</h3>
+      <p>
+        Guida, privacy, termini e link a OpenAIB si aprono ora su
+        <a href="https://openaib.io">openaib.io</a>. I vecchi link continuano a
+        funzionare.
+      </p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.4.1</h2>
+    <p>25 dicembre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Nuova icona</h3>
+      <p>
+        AIB Camera fa ora parte di OpenAIB, insieme ad AIB SITAC. Cambiano icona
+        e schermata di avvio; foto e impostazioni restano come prima.
+      </p>
+    </li>
+    <li>
+      <h3>Impostazioni</h3>
+      <p>Nuovo link al sito di OpenAIB.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.4.0</h2>
+    <p>23 dicembre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Mappa offline</h3>
+      <p>
+        La mappa è inclusa nell’app: posizione e pin compaiono anche senza rete.
+        Il timbro è più leggibile e un pulsante ricentra la mappa.
+      </p>
+    </li>
+    <li>
+      <h3>Scatto più rapido</h3>
+      <p>
+        La foto viene scattata subito, senza attendere la posizione. Un avviso
+        segnala se la fotocamera è occupata o se il timbro non riesce.
+      </p>
+    </li>
+    <li>
+      <h3>Posizione</h3>
+      <p>
+        L’app usa il GPS ad alta precisione e non riusa posizioni più vecchie di
+        5 minuti.
+      </p>
+    </li>
+    <li>
+      <h3>Punto mirato</h3>
+      <p>
+        Il blocco è immediato anche senza rete. Se mancano GPS o bussola, l’app
+        lo spiega.
+      </p>
+    </li>
+    <li>
+      <h3>Permessi</h3>
+      <p>
+        Fotocamera, posizione e foto vengono chieste una alla volta. Senza
+        accesso a Foto, un avviso ricorda che lo scatto resta salvato nell’app.
+      </p>
+    </li>
+    <li>
+      <h3>Eliminazione completa</h3>
+      <p>
+        Eliminando una foto si elimina anche la copia in galleria. Se rifiuti la
+        conferma del telefono, resta in entrambe.
+      </p>
+    </li>
+    <li>
+      <h3>Galleria e registro</h3>
+      <p>
+        Salvataggio più sicuro se l’app si chiude all’improvviso o scatti in
+        rapida successione. Su iPhone le foto restano visibili dopo un
+        aggiornamento.
+      </p>
+    </li>
+    <li>
+      <h3>Stabilità</h3>
+      <p>
+        Risolte due chiusure improvvise su Android. Fotocamera e mappa si
+        fermano quando usi un’altra scheda.
+      </p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.3.1</h2>
+    <p>16 dicembre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Barra di navigazione</h3>
+      <p>
+        Segue lo stile di ciascun sistema: Liquid Glass su iPhone, barra
+        ancorata in basso su Android.
+      </p>
+    </li>
+    <li>
+      <h3>Mappa</h3>
+      <p>
+        Trascinare la mappa o il pin non fa più scorrere la pagina. Lo sfondo
+        resta chiaro anche con il tema scuro.
+      </p>
+    </li>
+    <li>
+      <h3>Fotocamera</h3>
+      <p>Su Android lo schermo non lampeggia più di bianco allo scatto.</p>
+    </li>
+    <li>
+      <h3>Stabilità</h3>
+      <p>
+        Più affidabile sui telefoni datati o con poca memoria, anche con foto ad
+        altissima risoluzione.
+      </p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.3.0</h2>
+    <p>9 dicembre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Tema</h3>
+      <p>Scegli tra Sistema, Chiaro e Scuro nelle Impostazioni.</p>
+    </li>
+    <li>
+      <h3>Zoom</h3>
+      <p>
+        Menu compatto accanto allo scatto. Su Android 2× e 4× ingrandiscono ora
+        in modo corretto.
+      </p>
+    </li>
+    <li>
+      <h3>Mappa</h3>
+      <p>
+        Nuovo sfondo OpenTopoMap, più nitido. «Salva come foto» stampa l’ora del
+        salvataggio.
+      </p>
+    </li>
+    <li>
+      <h3>Galleria</h3>
+      <p>In ogni giorno gli scatti più recenti vengono per primi.</p>
+    </li>
+    <li>
+      <h3>Stabilità</h3>
+      <p>La mappa si riprende da sola sui telefoni con poca memoria.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.2.2</h2>
+    <p>8 novembre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Vento</h3>
+      <p>
+        Il timbro riporta velocità e direzione attuali, da Open-Meteo. Si
+        disattiva nella configurazione del timbro e viene omesso senza rete.
+      </p>
+    </li>
+    <li>
+      <h3>Timbro</h3>
+      <p>
+        Altitudine in soli metri e luogo più compatto, di norma su due righe al
+        massimo.
+      </p>
+    </li>
+    <li>
+      <h3>Punto mirato</h3>
+      <p>Rimosso il limite di 50 km sulla distanza.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.2.1</h2>
+    <p>7 novembre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Mappa</h3>
+      <p>
+        Stessa mappa OpenStreetMap su iPhone e Android, più alta e con il timbro
+        in sovrimpressione.
+      </p>
+    </li>
+    <li>
+      <h3>Azioni sulla mappa</h3>
+      <p>
+        Copia la posizione, aprila nelle mappe del telefono o salva la mappa
+        come foto.
+      </p>
+    </li>
+    <li>
+      <h3>Punto mirato</h3>
+      <p>
+        Distanze rapide da 1, 2, 5 e 10 km, o un valore libero in metri. Il pin
+        è più facile da trascinare.
+      </p>
+    </li>
+    <li>
+      <h3>Coordinate</h3>
+      <p>
+        Scegli il formato sul timbro: N/E, decimali o gradi, minuti e secondi.
+      </p>
+    </li>
+    <li>
+      <h3>Galleria</h3>
+      <p>Tre colonne in verticale, cinque in orizzontale.</p>
+    </li>
+    <li>
+      <h3>Permessi</h3>
+      <p>
+        L’accesso a Foto viene chiesto subito dopo la fotocamera, per
+        sincronizzare l’album «AIB Camera».
+      </p>
+    </li>
+    <li>
+      <h3>Zoom</h3>
+      <p>Livelli e gesto di zoom più affidabili su Android.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.2.0</h2>
+    <p>5 novembre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Mappa</h3>
+      <p>
+        Nuova scheda con la tua posizione o il punto mirato, da copiare,
+        condividere o aprire nelle mappe del telefono.
+      </p>
+    </li>
+    <li>
+      <h3>Punto mirato</h3>
+      <p>
+        Trascina il pin rosso sulla mappa per aggiornare distanza e direzione.
+      </p>
+    </li>
+    <li>
+      <h3>Visualizzatore foto</h3>
+      <p>Scorri tra gli scatti, condividili o eliminali.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.1.0</h2>
+    <p>3 novembre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Rotazione</h3>
+      <p>
+        L’app funziona in verticale e in orizzontale, con i controlli ai lati
+        del mirino.
+      </p>
+    </li>
+    <li>
+      <h3>Bussola</h3>
+      <p>La direzione sul timbro segue la fotocamera anche in orizzontale.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.0.2</h2>
+    <p>3 novembre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Interfaccia</h3>
+      <p>Stessa barra di navigazione e stesse icone su iPhone e Android.</p>
+    </li>
+    <li>
+      <h3>Icona</h3>
+      <p>Aggiornata l’icona dell’app su Android.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.0.1</h2>
+    <p>29 ottobre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Punto mirato</h3>
+      <p>
+        Stima le coordinate di ciò che inquadri da distanza, GPS e bussola. Sul
+        timbro è indicato come stimato.
+      </p>
+    </li>
+    <li>
+      <h3>Inglese</h3>
+      <p>L’interfaccia è disponibile anche in inglese, dalle Impostazioni.</p>
+    </li>
+    <li>
+      <h3>Condivisione</h3>
+      <p>Condividi più foto insieme dalla galleria.</p>
+    </li>
+    <li>
+      <h3>Posizione</h3>
+      <p>Direzione e nome del luogo più stabili.</p>
+    </li>
+    <li>
+      <h3>Termini</h3>
+      <p>I termini di utilizzo sono pubblicati sul sito.</p>
+    </li>
+  </ul>
+</section>
+<section>
+  <header>
+    <h2>1.0.0</h2>
+    <p>23 ottobre 2026</p>
+  </header>
+  <ul>
+    <li>
+      <h3>Prima versione</h3>
+      <p>
+        Fotocamera da campo che funziona senza account e anche senza rete o GPS.
+      </p>
+    </li>
+    <li>
+      <h3>Timbro</h3>
+      <p>
+        Data, ora, coordinate, altitudine, direzione, luogo e testo libero,
+        visibili nel mirino e impressi sulla foto. Scegli i campi nelle
+        Impostazioni.
+      </p>
+    </li>
+    <li>
+      <h3>Galleria</h3>
+      <p>
+        Le foto restano nell’app, con copia facoltativa nell’album «AIB Camera».
+      </p>
+    </li>
+    <li>
+      <h3>Registro scatti</h3>
+      <p>Elenco degli scatti sul telefono, esportabile in CSV.</p>
+    </li>
+    <li>
+      <h3>Zoom</h3>
+      <p>Si regola con due dita sul mirino.</p>
+    </li>
+  </ul>
+</section>
