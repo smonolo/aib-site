@@ -195,7 +195,7 @@ const it = {
     description:
       'Quali dati salva AIB SITAC, quali sono pubblici, cosa resta nel browser e come funziona la password opzionale.',
     heading: 'Privacy',
-    updated: 'Ultimo aggiornamento: 26 dicembre 2026',
+    updated: 'Ultimo aggiornamento: 1 gennaio 2027',
     intro:
       'AIB SITAC è uno strumento per mappe di situazione tattica su incendi boschivi: stanze condivise, segni con timestamp e timeline.',
     sourceBodyHtml: `Puoi controllare come l’app tratta i dati nel <a href="${products.sitac.repo}" class="aib-link">codice sorgente</a>, che è pubblico.`,
@@ -206,7 +206,7 @@ const it = {
       'Per evitare abusi, l’API tiene in memoria gli indirizzi IP dei visitatori per circa un giorno, per contare le richieste; non vengono salvati nel database.',
       'Alcuni avvisi arrivano a chi gestisce il servizio tramite Discord, un servizio esterno: richieste di nuova password, registrazioni sospette e creazione insolitamente rapida di account, interventi o segni. Contengono solo il motivo e il codice interno dell’account o dell’intervento, che solo chi gestisce il servizio può collegare a una persona: mai nomi, email, titoli, password o indirizzi IP.',
       'Gli interventi non scadono: restano finché non vengono eliminati l’intervento o il suo account.',
-      'Per creare un intervento serve un account; per aprirne uno e disegnare no. Dell’account salviamo nome completo, email, hash della password, date di creazione, ultimo accesso e conferma dell’email (quando usi un link per la password). Il nome completo è pubblico: compare sugli interventi che crei e sui segni che aggiungi. L’email non è pubblica e viene usata per scriverti solo se chiedi una nuova password; chi gestisce il servizio può vedere email, nome e interventi degli account e correggere email e nome.',
+      'Per creare un intervento serve un account; per aprirne uno e disegnare no. Dell’account salviamo nome completo, email, hash della password, date di creazione, ultimo accesso e conferma dell’email (quando usi un link per la password) e, se l’account viene bloccato, la data del blocco. Il nome completo è pubblico: compare sugli interventi che crei e sui segni che aggiungi. L’email non è pubblica e viene usata per scriverti solo se chiedi una nuova password; chi gestisce il servizio può vedere email, nome e interventi degli account, correggere email e nome e bloccare un account.',
       'Chi gestisce il servizio può anche rinominare un intervento, collegarlo a un altro account e sostituirne o toglierne la password. Non può leggere la password esistente, ma sostituendola può aprire l’intervento.',
       'Puoi eliminare l’account dalle impostazioni: vengono eliminati anche tutti i suoi interventi. I segni che hai aggiunto a interventi di altri restano, con il nome che avevi.',
       'L’app non include SDK di analytics di default.',
@@ -252,7 +252,7 @@ const it = {
         why: 'Permettere a chi li ha creati di salvarli in un account',
       },
       {
-        data: 'Account: nome completo, email, hash della password, date di creazione, ultimo accesso e conferma dell’email',
+        data: 'Account: nome completo, email, hash della password, date di creazione, ultimo accesso, conferma dell’email ed eventuale blocco',
         where: 'Database',
         why: 'Accedere, gestire i propri interventi e firmare i segni',
       },
@@ -336,7 +336,7 @@ const it = {
     ],
     rightsTitle: 'I tuoi diritti',
     rights:
-      'Puoi chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei tuoi dati e opporti al trattamento basato sul legittimo interesse, scrivendo all’indirizzo qui sotto. Nome e password si cambiano, e l’account si elimina, anche da Impostazioni. Puoi presentare un reclamo al Garante per la protezione dei dati personali o all’autorità del tuo Paese.',
+      'Puoi chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei tuoi dati e opporti al trattamento basato sul legittimo interesse, scrivendo all’indirizzo qui sotto. Nome e password si cambiano, e l’account si elimina, anche da Impostazioni; se il tuo account è bloccato, scrivi all’indirizzo qui sotto. Puoi presentare un reclamo al Garante per la protezione dei dati personali o all’autorità del tuo Paese.',
     minorsTitle: 'Minori',
     minors:
       'L’app non è rivolta ai minori e non raccoglie consapevolmente i loro dati personali.',
@@ -347,7 +347,7 @@ const it = {
     description:
       'Termini di utilizzo di AIB SITAC: strumento non ufficiale in versione di prova, licenza e uso responsabile.',
     heading: 'Termini di utilizzo',
-    updated: 'Ultimo aggiornamento: 26 dicembre 2026',
+    updated: 'Ultimo aggiornamento: 1 gennaio 2027',
     intro:
       'AIB SITAC è uno strumento di volontariato non ufficiale per la mappa tattica di incendi boschivi. Non sostituisce i numeri di emergenza, i canali ufficiali né i sistemi istituzionali.',
     items: [
@@ -359,7 +359,7 @@ const it = {
       'Per creare un intervento serve un account: conserva bene la password. Se la dimentichi, le richieste sono gestite a mano, senza tempi garantiti.',
       'Il nome completo dell’account è pubblico. Senza password, chiunque può aprire un intervento e modificarne la mappa.',
       'Se elimini l’account vengono eliminati anche i suoi interventi, per tutti e senza possibilità di recupero. I segni aggiunti a interventi di altri restano, con il nome che avevi.',
-      'Interventi e account usati per abusi possono essere eliminati senza preavviso e la creazione è soggetta a limiti.',
+      'Interventi e account usati per abusi possono essere eliminati senza preavviso e gli account possono essere bloccati: un account bloccato può solo accedere e uscire. La creazione è soggetta a limiti.',
       'Non scrivere nei titoli, nei testi o nelle note dati personali di altri, come nomi di persone coinvolte, numeri di telefono o informazioni sulla salute.',
       'Non abusare dell’API (scraping automatico, spam di stanze, tentativi di forzare la password).',
     ],
@@ -561,7 +561,7 @@ const en = {
     description:
       'What data AIB SITAC stores, what is public, what stays in the browser and how the optional password works.',
     heading: 'Privacy',
-    updated: 'Last updated: 26 December 2026',
+    updated: 'Last updated: 1 January 2027',
     intro:
       'AIB SITAC is a tool for tactical situation maps on wildfires: shared rooms, timestamped marks, and a timeline.',
     sourceBodyHtml: `You can check how the app handles data in the <a href="${products.sitac.repo}" class="aib-link">source code</a>, which is public.`,
@@ -572,7 +572,7 @@ const en = {
       'To prevent abuse, the API keeps visitors’ IP addresses in memory for about a day to count requests; they are not saved in the database.',
       'Some alerts reach the service operator through Discord, an external service: requests for a new password, suspicious sign-ups, and unusually fast creation of accounts, incidents or marks. They contain only the reason and the internal code of the account or incident, which only the service operator can connect to a person: never names, emails, titles, passwords or IP addresses.',
       'Incidents do not expire: they stay until the incident or its account is deleted.',
-      'Creating an incident requires an account; opening one and drawing does not. For an account we store your full name, email, password hash, and the dates of creation, last sign-in and email confirmation (when you use a password link). Your full name is public: it appears on the incidents you create and the marks you add. The email is not public and is used to write to you only if you ask for a new password; the service operator can see the email, name and incidents of accounts, and correct the email and name.',
+      'Creating an incident requires an account; opening one and drawing does not. For an account we store your full name, email, password hash, and the dates of creation, last sign-in and email confirmation (when you use a password link) and, if the account is blocked, of the block. Your full name is public: it appears on the incidents you create and the marks you add. The email is not public and is used to write to you only if you ask for a new password; the service operator can see the email, name and incidents of accounts, correct the email and name, and block an account.',
       'The service operator can also rename an incident, connect it to another account, and replace or remove its password. They cannot read the existing password, but replacing it lets them open the incident.',
       'You can delete the account from its settings: all its incidents are deleted too. Marks you added to other people’s incidents stay, with the name you had.',
       'The app includes no analytics SDK by default.',
@@ -618,7 +618,7 @@ const en = {
         why: 'Let their creator save them to an account',
       },
       {
-        data: 'Account: full name, email, password hash, dates of creation, last sign-in and email confirmation',
+        data: 'Account: full name, email, password hash, dates of creation, last sign-in, email confirmation and any block',
         where: 'Database',
         why: 'Sign in, manage your incidents and sign your marks',
       },
@@ -702,7 +702,7 @@ const en = {
     ],
     rightsTitle: 'Your rights',
     rights:
-      'You can ask to access, correct, delete, restrict or port your data, and object to processing based on legitimate interest, by writing to the address below. You can also change your name and password, and delete the account, from Settings. You can lodge a complaint with the Italian data protection authority (Garante) or the one in your country.',
+      'You can ask to access, correct, delete, restrict or port your data, and object to processing based on legitimate interest, by writing to the address below. You can also change your name and password, and delete the account, from Settings; if your account is blocked, write to the address below instead. You can lodge a complaint with the Italian data protection authority (Garante) or the one in your country.',
     minorsTitle: 'Children',
     minors:
       'The app is not directed at children and does not knowingly collect their personal data.',
@@ -713,7 +713,7 @@ const en = {
     description:
       'AIB SITAC terms of use: an unofficial tool in testing, its license and responsible use.',
     heading: 'Terms of use',
-    updated: 'Last updated: 26 December 2026',
+    updated: 'Last updated: 1 January 2027',
     intro:
       'AIB SITAC is an unofficial volunteer tool for wildfire tactical mapping. It does not replace emergency numbers, official channels, or institutional systems.',
     items: [
@@ -725,7 +725,7 @@ const en = {
       'Creating an incident requires an account; keep its password safe. If you forget it, requests are handled by hand, with no guaranteed time.',
       'The full name on the account is public. Without a password, anyone can open an incident and edit its map.',
       'Deleting your account also deletes its incidents, for everyone and permanently. Marks added to other people’s incidents stay, with the name you had.',
-      'Incidents and accounts used for abuse may be deleted without notice, and creation limits apply.',
+      'Incidents and accounts used for abuse may be deleted without notice, and accounts may be blocked: a blocked account can only sign in and out. Creation limits apply.',
       'Do not put other people’s personal data, such as names of those involved, phone numbers or health information, in titles, texts or notes.',
       'Do not abuse the API (automated scraping, room spam, password-guessing attempts).',
     ],
